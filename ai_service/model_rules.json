@@ -1,0 +1,7 @@
+{
+  "Simvastatin_vs_Isotretinoin": {
+    "prediction": "SAFE",
+    "confidence": 0.98,
+    "reason": "Learned from Doctor Feedback (Retrained)"
+  }
+}

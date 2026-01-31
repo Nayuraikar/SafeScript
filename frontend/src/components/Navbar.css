@@ -1,0 +1,77 @@
+.nova-navbar {
+    background-color: #E7DCCF;
+    /* Sand */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+.nova-navbar-container {
+    max-width: 1400px;
+    /* Match standard max-width */
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 6rem;
+    /* Match Hero padding */
+}
+
+.nova-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    /* Unified */
+}
+
+
+
+.nova-nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--accent);
+}
+
+.nova-btn-primary {
+    background: linear-gradient(135deg, #1F2A36 0%, #2A3B4C 100%);
+    /* Navy Gradient */
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 6px rgba(31, 42, 54, 0.2);
+}
+
+.nova-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(31, 42, 54, 0.3);
+}
+
+@media (max-width: 900px) {
+    .nova-navbar-container {
+        padding: 0 20px;
+    }
+
+    .nova-nav-links {
+        display: none;
+        /* simple mobile hide for now */
+    }
+}

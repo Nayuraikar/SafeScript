@@ -1,0 +1,311 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// 1. USERS & PATIENTS
+// ==========================================
+
+// 1. DOCTORS (Care Providers)
+model Doctor {
+  id        String   @id @default(uuid())
+  email     String   @unique  // LOGIN ID
+  password  String   // ENCRYPTED PASSWORD
+  name      String
+  specialty String
+  hospital  String   // "Johns Hopkins", "Mayo Clinic", etc.
+  
+  prescriptions Prescription[]
+  feedback      Feedback[]     // <--- Relation Field Here
+  careTeam      CareTeam[]
+  emergencyOverrides EmergencyOverride[]
+  supervisorReviews  EmergencyOverride[] @relation("SupervisorReviews")
+  
+  // Cross-Doctor Notifications
+  notificationsReceived Notification[] @relation("ReceivedNotifications")
+  notificationsSent     Notification[] @relation("SentNotifications")
+  emergencyContact      String?  // Phone or email for urgent alerts
+}
+
+// 2. PATIENTS (Care Receivers)
+model Patient {
+  id              String   @id @default(uuid())
+  email           String   @unique // LOGIN ID (New!)
+  password        String   // ENCRYPTED PASSWORD (New!)
+  name            String
+  dateOfBirth     DateTime
+  kidneyFunction  String
+  liverFunction   String
+  admissionStatus String
+  currentLocation String
+  nextAppointment DateTime? // NEW: Track upcoming visits
+  
+  prescriptions   Prescription[]
+  allergies       Allergy[]
+  careTeam        CareTeam[]
+  notifications   Notification[]
+}
+
+// 3. ADMINS (System Overseers)
+model Admin {
+  id       String @id @default(uuid())
+  email    String @unique
+  password String
+  name     String
+  role     String @default("HOSPITAL_ADMIN")
+}
+
+// ... Keep Prescription, Medicine, Allergy, etc. exactly as they were.
+model CareTeam {
+  id        String   @id @default(uuid())
+  doctorId  String
+  patientId String
+  role      String   // "PRIMARY", "SPECIALIST", "EMERGENCY"
+  active    Boolean  @default(true)
+  
+  doctor    Doctor   @relation(fields: [doctorId], references: [id])
+  patient   Patient  @relation(fields: [patientId], references: [id])
+}
+
+// ==========================================
+// 2. MEDICINE & DRUGS (The New Architecture)
+// ==========================================
+
+// The Active Ingredient (e.g., "Paracetamol")
+model Drug {
+  id               String   @id @default(uuid())
+  name             String   @unique
+  drugClass        String   // e.g. "Analgesic"
+  metabolicPathway String   // e.g. "Liver"
+  maxDailyDosage   String?  // e.g. "4000mg"
+  
+  // A drug is used in many Medicines
+  usedInMedicines  MedicineIngredient[]
+
+  // Relations for Known Interactions (Still tracked at Drug level)
+  interactionsAsA  Interaction[] @relation("DrugA")
+  interactionsAsB  Interaction[] @relation("DrugB")
+}
+
+// The Brand Name Product (e.g., "DayQuil")
+model Medicine {
+  id          String   @id @default(uuid())
+  name        String   // e.g. "Augmentin 625mg"
+  
+  // A medicine contains ingredients
+  ingredients MedicineIngredient[]
+  
+  // Doctors prescribe MEDICINES, not raw drugs
+  prescriptions Prescription[]
+}
+
+// The Link Table (Medicine <-> Drug)
+model MedicineIngredient {
+  id          String   @id @default(uuid())
+  
+  medicineId  String
+  medicine    Medicine @relation(fields: [medicineId], references: [id])
+  
+  drugId      String
+  drug        Drug     @relation(fields: [drugId], references: [id])
+  
+  strength    String   // e.g. "500mg"
+}
+
+// ==========================================
+// 3. PRESCRIPTIONS & SAFETY
+// ==========================================
+
+model Prescription {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  
+  // NEW FIELDS FOR HISTORY
+  status    String   @default("ACTIVE") // "ACTIVE", "STOPPED", "COMPLETED"
+  startDate DateTime @default(now())
+  endDate   DateTime?
+  reason    String?  // e.g. "Muscle pain side effect" or "Course finished"
+  
+  // Dosage & Duration
+  dosage    String?  // "500mg", "10mg", "5/325mg"
+  frequency String?  // "Once daily", "Twice daily", "As needed"
+  duration  Int?     // Number of days for treatment
+
+  doctorId  String
+  doctor    Doctor   @relation(fields: [doctorId], references: [id])
+
+  patientId String
+  patient   Patient  @relation(fields: [patientId], references: [id])
+
+  medicineId String
+  medicine   Medicine @relation(fields: [medicineId], references: [id])
+  
+  emergencyOverride EmergencyOverride?
+  notifications     Notification[]
+  
+  // (Remove the old 'active' boolean if it exists, or just ignore it. 
+  // We will use 'status' from now on.)
+}
+
+model Interaction {
+  id          String @id @default(uuid())
+  severity    String // "MAJOR", "MODERATE", "MINOR"
+  description String
+  
+  // Interactions happen between DRUGS (Ingredients), not Medicines
+  drugAId     String
+  drugBId     String
+  
+  drugA       Drug   @relation("DrugA", fields: [drugAId], references: [id])
+  drugB       Drug   @relation("DrugB", fields: [drugBId], references: [id])
+}
+
+model Allergy {
+  id        String   @id @default(uuid())
+  substance String   // "Penicillin"
+  severity  String   // "SEVERE"
+  patientId String
+  
+  patient   Patient  @relation(fields: [patientId], references: [id])
+}
+
+// ==========================================
+// 4. AI LEARNING
+// ==========================================
+
+model Feedback {
+  id                String   @id @default(uuid())
+  createdAt         DateTime @default(now())
+  
+  doctorId          String
+  // 👇 ADD THIS RELATION DEFINITION
+  doctor            Doctor   @relation(fields: [doctorId], references: [id]) 
+  
+  drugA             String   
+  drugB             String    
+  
+  aiPrediction      String    
+  doctorCorrection  String  
+  reason            String    
+
+  // NEW: Context for Retraining
+  patientAge        Int      @default(0)
+  kidneyFunction    String   @default("UNKNOWN")
+  liverFunction     String   @default("UNKNOWN")
+  isAdmitted        Boolean  @default(false)
+  
+  usedForRetraining Boolean @default(false)
+}
+
+// 📋 NEW: Logs every safety check (Safe, Warning, or Block)
+model AlertLog {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now())
+  
+  doctorId    String
+  patientId   String
+  medicineId  String
+  
+  status      String   // "SAFE", "WARNING", "BLOCK"
+  riskType    String?  // "AI_INTERACTION", "ALLERGY", "NONE"
+  description String?  // "Warfarin + Aspirin"
+}
+
+// ==========================================
+// 5. EMERGENCY OVERRIDE PROTOCOL
+// ==========================================
+
+// Tracks emergency overrides with supervisor approval
+model EmergencyOverride {
+  id                String   @id @default(uuid())
+  createdAt         DateTime @default(now())
+  
+  prescriptionId    String   @unique
+  prescription      Prescription @relation(fields: [prescriptionId], references: [id])
+  
+  doctorId          String
+  doctor            Doctor   @relation(fields: [doctorId], references: [id])
+  
+  supervisorId      String?
+  supervisor        Doctor?  @relation("SupervisorReviews", fields: [supervisorId], references: [id])
+  
+  // Emergency Details
+  justification     String   // Why emergency override needed
+  patientCondition  String   // "Life-threatening", "Urgent", "Critical"
+  alternativesConsidered String? // What alternatives were evaluated
+  
+  // Approval Workflow
+  approvalStatus    String   @default("PENDING") // "PENDING", "APPROVED", "REJECTED"
+  reviewedAt        DateTime?
+  reviewNotes       String?
+  
+  // Flags
+  isEmergency       Boolean  @default(true)
+}
+
+// ==========================================
+// 6. AI MODEL VERSIONING & TRACKING
+// ==========================================
+
+// Tracks AI model versions with performance metrics
+model ModelVersion {
+  id            String   @id @default(uuid())
+  version       String   @unique  // "v1.0.0", "v1.1.0"
+  createdAt     DateTime @default(now())
+  
+  // Performance Metrics
+  accuracy      Float    // Test set accuracy (0.0 to 1.0)
+  trainingSize  Int      // Number of examples used
+  feedbackCount Int      // New feedback entries since last version
+  
+  // Status
+  isActive      Boolean  @default(false)  // Only one can be active
+  modelPath     String   // Path to .pkl file (e.g., "ai_brain_v1.1.0.pkl")
+  
+  // Metadata
+  notes         String?  // Training notes, rollback reasons, etc.
+  trainedBy     String   @default("SYSTEM")  // "SYSTEM" or "MANUAL"
+}
+
+// ==========================================
+// 7. CROSS-DOCTOR NOTIFICATIONS
+// ==========================================
+
+// Tracks notifications between doctors for shared patients
+model Notification {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now())
+  
+  // Recipient & Sender
+  recipientId String
+  recipient   Doctor   @relation("ReceivedNotifications", fields: [recipientId], references: [id])
+  
+  senderId    String?
+  sender      Doctor?  @relation("SentNotifications", fields: [senderId], references: [id])
+  
+  // Type & Priority
+  type        String   // "NEW_PRESCRIPTION", "CONFLICT_WARNING", "MESSAGE", "EMERGENCY"
+  priority    String   @default("NORMAL") // "NORMAL", "HIGH", "URGENT"
+  
+  // Content
+  title       String
+  message     String
+  
+  // Context (Optional References)
+  patientId   String?
+  patient     Patient? @relation(fields: [patientId], references: [id])
+  
+  prescriptionId String?
+  prescription   Prescription? @relation(fields: [prescriptionId], references: [id])
+  
+  // Read Status
+  isRead      Boolean  @default(false)
+  readAt      DateTime?
+}

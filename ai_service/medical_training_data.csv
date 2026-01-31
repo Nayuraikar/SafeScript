@@ -1,0 +1,1001 @@
+Age,Kidney,Liver,Admitted,DrugA_Class,Pathway_A,Dose_A,DrugB_Class,Pathway_B,Dose_B,Risk_Label
+61,NORMAL,CIRRHOSIS,Outpatient,Retinoid,CYP2D6,MEDIUM,Painkiller,Liver_Enzyme_X,MEDIUM,SAFE
+61,NORMAL,NORMAL,Admitted,Statin,CYP2D6,LOW,Decongestant,CYP3A4,MEDIUM,SAFE
+71,LOW,NORMAL,Admitted,Decongestant,Liver_Enzyme_X,HIGH,Retinoid,CYP3A4,LOW,MODERATE_RISK
+41,FAILURE,NORMAL,Outpatient,Decongestant,CYP2C9,MEDIUM,Painkiller,CYP2D6,MEDIUM,MODERATE_RISK
+37,LOW,CIRRHOSIS,Admitted,Statin,CYP2D6,LOW,BetaBlocker,CYP2D6,LOW,SAFE
+32,NORMAL,CIRRHOSIS,Outpatient,Anticoagulant,CYP3A4,LOW,Beta-Lactamase Inhibitor,CYP2D6,HIGH,SAFE
+70,FAILURE,NORMAL,Outpatient,Statin,CYP2C9,LOW,Retinoid,CYP3A4,MEDIUM,SAFE
+39,LOW,NORMAL,Outpatient,Retinoid,CYP2C9,LOW,Retinoid,Liver_Enzyme_X,LOW,SAFE
+86,FAILURE,FATTY,Admitted,Retinoid,Liver_Enzyme_X,LOW,Antifungal,Liver,HIGH,SAFE
+32,FAILURE,FATTY,Outpatient,Antibiotic,Liver,LOW,Anticoagulant,CYP2C9,HIGH,MAJOR_RISK
+86,NORMAL,CIRRHOSIS,Admitted,Statin,Liver,MEDIUM,Anticoagulant,Liver_Enzyme_X,LOW,MODERATE_RISK
+48,NORMAL,CIRRHOSIS,Admitted,BetaBlocker,CYP3A4,MEDIUM,Retinoid,Liver,LOW,SAFE
+53,FAILURE,CIRRHOSIS,Outpatient,Decongestant,Liver_Enzyme_X,MEDIUM,BetaBlocker,Liver,MEDIUM,MODERATE_RISK
+54,NORMAL,CIRRHOSIS,Outpatient,Statin,CYP2C9,LOW,BetaBlocker,CYP3A4,HIGH,SAFE
+37,NORMAL,FATTY,Outpatient,Decongestant,Liver_Enzyme_X,LOW,Decongestant,CYP2D6,HIGH,MODERATE_RISK
+64,FAILURE,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,Liver,HIGH,Analgesic,Renal,MEDIUM,MAJOR_RISK
+61,LOW,FATTY,Admitted,Statin,Liver_Enzyme_X,LOW,Antifungal,CYP3A4,LOW,SAFE
+84,FAILURE,CIRRHOSIS,Outpatient,Anticoagulant,CYP2D6,MEDIUM,Anticoagulant,CYP2C9,LOW,SAFE
+59,FAILURE,NORMAL,Outpatient,Antibiotic,CYP3A4,MEDIUM,Retinoid,CYP2D6,MEDIUM,SAFE
+46,FAILURE,CIRRHOSIS,Outpatient,Statin,CYP2C9,LOW,Painkiller,CYP2D6,LOW,SAFE
+48,FAILURE,NORMAL,Outpatient,Painkiller,CYP2C9,LOW,Antifungal,CYP3A4,LOW,SAFE
+65,LOW,CIRRHOSIS,Admitted,Statin,CYP2C9,MEDIUM,Beta-Lactamase Inhibitor,Liver,MEDIUM,SAFE
+71,LOW,FATTY,Admitted,Statin,Liver,LOW,Analgesic,Renal,HIGH,SAFE
+51,LOW,FATTY,Outpatient,Beta-Lactamase Inhibitor,CYP2D6,HIGH,Anticoagulant,Liver_Enzyme_X,MEDIUM,SAFE
+27,FAILURE,CIRRHOSIS,Outpatient,Retinoid,Liver_Enzyme_X,MEDIUM,Anticoagulant,Liver_Enzyme_X,LOW,SAFE
+24,LOW,FATTY,Outpatient,Antibiotic,Liver,LOW,Painkiller,CYP2D6,MEDIUM,SAFE
+78,NORMAL,CIRRHOSIS,Outpatient,Antibiotic,Liver,HIGH,Painkiller,Liver_Enzyme_X,HIGH,SAFE
+22,NORMAL,CIRRHOSIS,Outpatient,Retinoid,Liver,HIGH,Antibiotic,CYP3A4,LOW,SAFE
+90,LOW,CIRRHOSIS,Admitted,Anticoagulant,CYP2D6,HIGH,Statin,CYP2D6,HIGH,MAJOR_RISK
+53,NORMAL,CIRRHOSIS,Admitted,Analgesic,CYP2C9,MEDIUM,Anticoagulant,CYP3A4,LOW,MODERATE_RISK
+63,FAILURE,CIRRHOSIS,Outpatient,Anticoagulant,Renal,LOW,Painkiller,CYP3A4,HIGH,MAJOR_RISK
+42,NORMAL,CIRRHOSIS,Admitted,Decongestant,CYP3A4,MEDIUM,Antifungal,Liver,LOW,MODERATE_RISK
+40,FAILURE,FATTY,Outpatient,Beta-Lactamase Inhibitor,CYP2C9,LOW,Analgesic,CYP3A4,MEDIUM,SAFE
+22,NORMAL,FATTY,Outpatient,Decongestant,Renal,LOW,Beta-Lactamase Inhibitor,CYP2C9,MEDIUM,MODERATE_RISK
+63,FAILURE,CIRRHOSIS,Admitted,Antifungal,CYP2D6,HIGH,Statin,Liver_Enzyme_X,HIGH,SAFE
+38,LOW,NORMAL,Outpatient,Retinoid,CYP2D6,LOW,Antifungal,CYP2C9,MEDIUM,SAFE
+41,LOW,CIRRHOSIS,Outpatient,Analgesic,CYP3A4,HIGH,Analgesic,Liver,HIGH,SAFE
+34,FAILURE,NORMAL,Outpatient,Painkiller,Renal,HIGH,Antibiotic,CYP2D6,HIGH,MAJOR_RISK
+26,LOW,NORMAL,Outpatient,Retinoid,Renal,HIGH,Decongestant,CYP2D6,MEDIUM,MODERATE_RISK
+64,NORMAL,FATTY,Admitted,Statin,Liver_Enzyme_X,HIGH,Antibiotic,CYP3A4,HIGH,SAFE
+87,LOW,CIRRHOSIS,Outpatient,Statin,CYP2C9,HIGH,Anticoagulant,Liver_Enzyme_X,MEDIUM,SAFE
+41,FAILURE,NORMAL,Outpatient,Painkiller,CYP2C9,LOW,Painkiller,Liver,MEDIUM,SAFE
+59,LOW,NORMAL,Admitted,Analgesic,Liver,HIGH,Analgesic,CYP2C9,HIGH,SAFE
+21,FAILURE,NORMAL,Outpatient,Analgesic,Liver,LOW,Antibiotic,Liver,LOW,SAFE
+57,FAILURE,CIRRHOSIS,Outpatient,Statin,Renal,HIGH,Antibiotic,Liver,HIGH,MAJOR_RISK
+72,NORMAL,NORMAL,Outpatient,Statin,CYP3A4,MEDIUM,Retinoid,Liver_Enzyme_X,HIGH,SAFE
+38,NORMAL,CIRRHOSIS,Outpatient,Antibiotic,Liver_Enzyme_X,MEDIUM,Painkiller,CYP2C9,LOW,SAFE
+58,FAILURE,FATTY,Admitted,Antifungal,Liver_Enzyme_X,LOW,Retinoid,CYP2D6,LOW,SAFE
+70,FAILURE,NORMAL,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,LOW,Antifungal,CYP2D6,MEDIUM,SAFE
+68,NORMAL,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,Renal,MEDIUM,Decongestant,CYP2C9,MEDIUM,MODERATE_RISK
+29,FAILURE,NORMAL,Admitted,Painkiller,CYP2D6,MEDIUM,Beta-Lactamase Inhibitor,Liver_Enzyme_X,HIGH,SAFE
+23,LOW,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,Liver,MEDIUM,Retinoid,CYP2C9,HIGH,SAFE
+46,LOW,NORMAL,Admitted,Retinoid,CYP2D6,MEDIUM,Analgesic,Liver,LOW,SAFE
+38,FAILURE,NORMAL,Outpatient,Analgesic,CYP2C9,LOW,Analgesic,Renal,LOW,MAJOR_RISK
+66,NORMAL,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,Retinoid,CYP2D6,LOW,SAFE
+35,LOW,CIRRHOSIS,Outpatient,Antifungal,Liver_Enzyme_X,MEDIUM,Statin,Liver,HIGH,SAFE
+22,LOW,CIRRHOSIS,Admitted,Statin,CYP3A4,HIGH,Anticoagulant,CYP2D6,MEDIUM,MODERATE_RISK
+48,LOW,CIRRHOSIS,Outpatient,Statin,CYP2C9,MEDIUM,Anticoagulant,Renal,HIGH,SAFE
+26,FAILURE,NORMAL,Outpatient,Statin,CYP2C9,LOW,Beta-Lactamase Inhibitor,CYP2C9,HIGH,MAJOR_RISK
+56,FAILURE,CIRRHOSIS,Admitted,Retinoid,CYP3A4,LOW,Analgesic,CYP2C9,HIGH,SAFE
+32,FAILURE,NORMAL,Outpatient,Decongestant,Renal,MEDIUM,Decongestant,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+89,NORMAL,NORMAL,Outpatient,Statin,CYP2D6,LOW,BetaBlocker,Liver,HIGH,SAFE
+54,LOW,CIRRHOSIS,Outpatient,Anticoagulant,CYP2C9,HIGH,Analgesic,Renal,LOW,SAFE
+55,FAILURE,CIRRHOSIS,Outpatient,Anticoagulant,Renal,LOW,Antibiotic,CYP2C9,LOW,MAJOR_RISK
+52,FAILURE,FATTY,Outpatient,Anticoagulant,Renal,MEDIUM,Retinoid,CYP2D6,HIGH,MAJOR_RISK
+71,LOW,FATTY,Admitted,Analgesic,CYP2D6,LOW,Painkiller,Liver_Enzyme_X,HIGH,SAFE
+66,FAILURE,CIRRHOSIS,Admitted,Statin,CYP3A4,HIGH,Anticoagulant,CYP3A4,MEDIUM,MAJOR_RISK
+78,FAILURE,NORMAL,Admitted,Analgesic,Liver,LOW,Antibiotic,Renal,LOW,MAJOR_RISK
+80,LOW,FATTY,Outpatient,Antibiotic,Renal,HIGH,Analgesic,Liver,MEDIUM,SAFE
+56,FAILURE,FATTY,Admitted,Anticoagulant,CYP2D6,HIGH,Antifungal,CYP3A4,LOW,MODERATE_RISK
+58,LOW,FATTY,Admitted,Analgesic,CYP3A4,LOW,Antifungal,CYP2D6,MEDIUM,SAFE
+53,LOW,NORMAL,Outpatient,Beta-Lactamase Inhibitor,Liver,MEDIUM,Statin,Liver_Enzyme_X,HIGH,SAFE
+79,LOW,CIRRHOSIS,Admitted,Anticoagulant,Renal,LOW,Antifungal,CYP2C9,LOW,MODERATE_RISK
+57,NORMAL,CIRRHOSIS,Admitted,Decongestant,CYP2D6,HIGH,Beta-Lactamase Inhibitor,Renal,MEDIUM,MODERATE_RISK
+39,LOW,FATTY,Outpatient,Antifungal,Liver_Enzyme_X,MEDIUM,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+87,FAILURE,NORMAL,Outpatient,Painkiller,Liver_Enzyme_X,HIGH,BetaBlocker,Liver,MEDIUM,SAFE
+71,FAILURE,NORMAL,Admitted,Antibiotic,Renal,LOW,Beta-Lactamase Inhibitor,CYP2C9,HIGH,MAJOR_RISK
+33,LOW,NORMAL,Admitted,Retinoid,Renal,MEDIUM,Antifungal,CYP2D6,LOW,SAFE
+26,LOW,NORMAL,Admitted,Antifungal,CYP3A4,MEDIUM,Analgesic,CYP3A4,MEDIUM,MODERATE_RISK
+51,FAILURE,NORMAL,Admitted,Anticoagulant,Liver,MEDIUM,Beta-Lactamase Inhibitor,Liver,MEDIUM,MODERATE_RISK
+71,LOW,FATTY,Outpatient,Painkiller,CYP2D6,HIGH,Analgesic,Liver,MEDIUM,SAFE
+45,NORMAL,CIRRHOSIS,Admitted,Painkiller,Liver_Enzyme_X,MEDIUM,Analgesic,CYP3A4,LOW,SAFE
+48,NORMAL,NORMAL,Outpatient,Decongestant,CYP2D6,MEDIUM,Decongestant,CYP2C9,LOW,SAFE
+33,FAILURE,FATTY,Admitted,Beta-Lactamase Inhibitor,Renal,LOW,BetaBlocker,CYP2D6,MEDIUM,MAJOR_RISK
+32,NORMAL,NORMAL,Admitted,Analgesic,Liver_Enzyme_X,LOW,Beta-Lactamase Inhibitor,Liver_Enzyme_X,LOW,SAFE
+31,NORMAL,NORMAL,Admitted,Beta-Lactamase Inhibitor,CYP2D6,LOW,Statin,CYP2C9,LOW,SAFE
+61,NORMAL,FATTY,Outpatient,Painkiller,CYP2D6,LOW,Antifungal,Liver,HIGH,SAFE
+20,LOW,FATTY,Outpatient,Anticoagulant,CYP3A4,MEDIUM,Antibiotic,Renal,HIGH,MAJOR_RISK
+71,NORMAL,NORMAL,Outpatient,Decongestant,Liver_Enzyme_X,MEDIUM,BetaBlocker,Renal,LOW,SAFE
+60,FAILURE,CIRRHOSIS,Admitted,Antibiotic,CYP2D6,MEDIUM,Beta-Lactamase Inhibitor,CYP2D6,HIGH,MAJOR_RISK
+44,LOW,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,Renal,MEDIUM,Painkiller,Renal,LOW,SAFE
+59,FAILURE,NORMAL,Admitted,Antibiotic,Renal,LOW,BetaBlocker,CYP2D6,MEDIUM,MAJOR_RISK
+88,FAILURE,FATTY,Outpatient,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,Painkiller,Renal,MEDIUM,MAJOR_RISK
+43,NORMAL,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,Antifungal,Liver,LOW,SAFE
+57,NORMAL,NORMAL,Admitted,Antibiotic,Liver,HIGH,Painkiller,Renal,HIGH,SAFE
+74,FAILURE,NORMAL,Outpatient,Antifungal,Liver,LOW,Statin,Liver,HIGH,MAJOR_RISK
+56,LOW,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,HIGH,Analgesic,Liver_Enzyme_X,LOW,MAJOR_RISK
+56,NORMAL,FATTY,Admitted,Anticoagulant,CYP3A4,LOW,Statin,Liver_Enzyme_X,LOW,MODERATE_RISK
+66,FAILURE,NORMAL,Admitted,Painkiller,CYP2C9,LOW,Statin,Liver,LOW,SAFE
+69,NORMAL,FATTY,Outpatient,Antifungal,CYP2C9,HIGH,Antifungal,Renal,LOW,SAFE
+36,NORMAL,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,Renal,MEDIUM,Painkiller,Renal,MEDIUM,MODERATE_RISK
+58,FAILURE,NORMAL,Admitted,Retinoid,CYP3A4,LOW,Beta-Lactamase Inhibitor,Liver,LOW,SAFE
+45,FAILURE,FATTY,Admitted,Painkiller,CYP3A4,HIGH,Retinoid,Liver_Enzyme_X,LOW,SAFE
+51,NORMAL,FATTY,Admitted,Antifungal,CYP2C9,MEDIUM,BetaBlocker,CYP2C9,MEDIUM,MODERATE_RISK
+67,NORMAL,FATTY,Outpatient,Anticoagulant,Liver,MEDIUM,Retinoid,CYP2D6,HIGH,SAFE
+64,FAILURE,FATTY,Outpatient,Painkiller,Liver_Enzyme_X,MEDIUM,BetaBlocker,CYP3A4,LOW,SAFE
+67,NORMAL,FATTY,Admitted,Statin,Liver_Enzyme_X,HIGH,Anticoagulant,Liver_Enzyme_X,MEDIUM,MAJOR_RISK
+33,NORMAL,FATTY,Admitted,Beta-Lactamase Inhibitor,Liver,HIGH,Decongestant,CYP3A4,LOW,MODERATE_RISK
+56,NORMAL,NORMAL,Outpatient,Antifungal,Renal,LOW,Decongestant,Liver,HIGH,SAFE
+26,NORMAL,FATTY,Admitted,Painkiller,Liver_Enzyme_X,MEDIUM,BetaBlocker,CYP2D6,HIGH,SAFE
+48,LOW,NORMAL,Admitted,Analgesic,Liver,HIGH,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,SAFE
+73,NORMAL,FATTY,Admitted,Decongestant,Liver_Enzyme_X,HIGH,Beta-Lactamase Inhibitor,Liver_Enzyme_X,LOW,MODERATE_RISK
+41,NORMAL,FATTY,Outpatient,Statin,CYP2C9,HIGH,Retinoid,CYP2C9,MEDIUM,MAJOR_RISK
+54,LOW,CIRRHOSIS,Admitted,Statin,Renal,MEDIUM,Retinoid,Renal,MEDIUM,MODERATE_RISK
+63,FAILURE,NORMAL,Outpatient,Statin,CYP2D6,MEDIUM,Statin,Liver,HIGH,SAFE
+37,FAILURE,NORMAL,Outpatient,Antibiotic,CYP2C9,LOW,Decongestant,CYP2D6,HIGH,MODERATE_RISK
+44,FAILURE,CIRRHOSIS,Admitted,Antibiotic,CYP3A4,MEDIUM,Antifungal,Renal,HIGH,MAJOR_RISK
+67,NORMAL,FATTY,Admitted,Anticoagulant,CYP3A4,LOW,Decongestant,Liver_Enzyme_X,LOW,MODERATE_RISK
+77,NORMAL,FATTY,Admitted,Retinoid,CYP2D6,MEDIUM,BetaBlocker,CYP2C9,MEDIUM,SAFE
+86,NORMAL,NORMAL,Admitted,Antifungal,CYP2C9,LOW,Anticoagulant,Liver,LOW,MODERATE_RISK
+20,NORMAL,CIRRHOSIS,Outpatient,Painkiller,CYP2C9,HIGH,Beta-Lactamase Inhibitor,CYP2C9,LOW,MAJOR_RISK
+37,FAILURE,CIRRHOSIS,Admitted,Anticoagulant,CYP3A4,LOW,Painkiller,CYP3A4,HIGH,MAJOR_RISK
+43,NORMAL,CIRRHOSIS,Outpatient,Statin,Liver_Enzyme_X,MEDIUM,Retinoid,Renal,HIGH,SAFE
+34,NORMAL,CIRRHOSIS,Admitted,Statin,CYP2D6,MEDIUM,Analgesic,CYP3A4,MEDIUM,SAFE
+63,FAILURE,NORMAL,Outpatient,Antibiotic,CYP3A4,MEDIUM,BetaBlocker,Liver_Enzyme_X,LOW,SAFE
+76,FAILURE,FATTY,Admitted,Statin,Liver,HIGH,BetaBlocker,CYP2C9,LOW,SAFE
+59,LOW,NORMAL,Admitted,Decongestant,CYP2C9,HIGH,Retinoid,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+52,LOW,CIRRHOSIS,Outpatient,Decongestant,CYP2D6,MEDIUM,Decongestant,Liver,HIGH,MODERATE_RISK
+61,LOW,FATTY,Outpatient,Decongestant,Liver,LOW,Antibiotic,Liver_Enzyme_X,LOW,MODERATE_RISK
+30,FAILURE,NORMAL,Admitted,Analgesic,Renal,LOW,BetaBlocker,CYP2C9,LOW,MAJOR_RISK
+43,LOW,NORMAL,Outpatient,Antibiotic,Liver,HIGH,Retinoid,Renal,LOW,SAFE
+23,FAILURE,CIRRHOSIS,Outpatient,Statin,CYP2D6,HIGH,Antifungal,Liver_Enzyme_X,LOW,SAFE
+62,NORMAL,FATTY,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,BetaBlocker,CYP2C9,LOW,SAFE
+54,FAILURE,NORMAL,Outpatient,Analgesic,Liver,LOW,Decongestant,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+67,FAILURE,CIRRHOSIS,Admitted,Decongestant,Renal,LOW,Retinoid,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+20,FAILURE,CIRRHOSIS,Admitted,Anticoagulant,Liver_Enzyme_X,LOW,BetaBlocker,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+58,FAILURE,CIRRHOSIS,Outpatient,Anticoagulant,CYP2D6,LOW,Painkiller,Liver_Enzyme_X,HIGH,SAFE
+76,LOW,FATTY,Admitted,Antifungal,Liver,HIGH,Anticoagulant,Liver,MEDIUM,MAJOR_RISK
+56,LOW,CIRRHOSIS,Outpatient,Decongestant,CYP3A4,MEDIUM,Statin,Liver,LOW,MODERATE_RISK
+90,NORMAL,CIRRHOSIS,Outpatient,Antibiotic,Liver,LOW,Antibiotic,Liver,HIGH,MAJOR_RISK
+87,LOW,FATTY,Outpatient,BetaBlocker,Renal,LOW,Decongestant,CYP3A4,MEDIUM,MODERATE_RISK
+26,NORMAL,FATTY,Admitted,Antifungal,CYP3A4,HIGH,Antibiotic,Renal,HIGH,SAFE
+25,NORMAL,FATTY,Admitted,Antibiotic,CYP2C9,MEDIUM,Statin,Renal,LOW,SAFE
+54,NORMAL,FATTY,Admitted,BetaBlocker,CYP3A4,HIGH,Decongestant,Liver,HIGH,MODERATE_RISK
+71,LOW,FATTY,Outpatient,Painkiller,Liver,LOW,BetaBlocker,Renal,LOW,SAFE
+41,NORMAL,CIRRHOSIS,Outpatient,Antibiotic,Liver,MEDIUM,Analgesic,CYP2C9,HIGH,SAFE
+40,NORMAL,CIRRHOSIS,Outpatient,Decongestant,CYP3A4,LOW,Analgesic,CYP3A4,LOW,MODERATE_RISK
+78,NORMAL,FATTY,Admitted,Decongestant,CYP2D6,MEDIUM,BetaBlocker,CYP3A4,MEDIUM,MODERATE_RISK
+73,FAILURE,NORMAL,Admitted,Decongestant,CYP3A4,HIGH,Beta-Lactamase Inhibitor,CYP2C9,LOW,MODERATE_RISK
+69,LOW,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,CYP2C9,HIGH,Antifungal,Renal,LOW,SAFE
+58,NORMAL,NORMAL,Admitted,Decongestant,Liver,MEDIUM,Painkiller,Renal,HIGH,SAFE
+26,LOW,FATTY,Outpatient,BetaBlocker,CYP2D6,LOW,Anticoagulant,Renal,MEDIUM,SAFE
+61,FAILURE,CIRRHOSIS,Admitted,Antifungal,Liver_Enzyme_X,LOW,Statin,Liver,HIGH,SAFE
+37,LOW,FATTY,Outpatient,Decongestant,CYP2C9,MEDIUM,Anticoagulant,CYP2C9,HIGH,MODERATE_RISK
+38,FAILURE,CIRRHOSIS,Admitted,Painkiller,CYP2D6,LOW,Antifungal,CYP2C9,MEDIUM,SAFE
+35,LOW,FATTY,Outpatient,Painkiller,CYP2C9,LOW,Statin,Liver,LOW,SAFE
+87,LOW,FATTY,Admitted,Antibiotic,CYP3A4,HIGH,BetaBlocker,CYP2C9,MEDIUM,SAFE
+70,LOW,NORMAL,Admitted,Statin,CYP2D6,MEDIUM,BetaBlocker,Renal,HIGH,SAFE
+57,LOW,FATTY,Outpatient,Decongestant,CYP2C9,HIGH,Antibiotic,Liver,MEDIUM,MODERATE_RISK
+42,FAILURE,NORMAL,Outpatient,Retinoid,Renal,MEDIUM,Statin,CYP2C9,MEDIUM,MAJOR_RISK
+44,NORMAL,FATTY,Outpatient,Retinoid,CYP2D6,HIGH,Retinoid,CYP2D6,HIGH,MAJOR_RISK
+78,LOW,CIRRHOSIS,Outpatient,Statin,Renal,LOW,Antifungal,CYP2D6,HIGH,SAFE
+53,FAILURE,NORMAL,Outpatient,Anticoagulant,Renal,HIGH,Statin,Renal,MEDIUM,MAJOR_RISK
+73,NORMAL,FATTY,Outpatient,Painkiller,Liver_Enzyme_X,HIGH,Decongestant,Liver_Enzyme_X,HIGH,MODERATE_RISK
+61,NORMAL,FATTY,Outpatient,Beta-Lactamase Inhibitor,CYP2C9,HIGH,Statin,CYP2D6,HIGH,SAFE
+78,NORMAL,CIRRHOSIS,Admitted,Retinoid,CYP3A4,LOW,Antifungal,CYP3A4,LOW,SAFE
+87,FAILURE,NORMAL,Outpatient,BetaBlocker,CYP3A4,LOW,Antifungal,Renal,LOW,MAJOR_RISK
+29,FAILURE,FATTY,Admitted,Decongestant,Liver_Enzyme_X,HIGH,Analgesic,CYP2C9,LOW,MODERATE_RISK
+60,LOW,NORMAL,Admitted,Analgesic,Liver,LOW,Analgesic,CYP2C9,MEDIUM,SAFE
+28,NORMAL,CIRRHOSIS,Admitted,Anticoagulant,CYP3A4,LOW,Anticoagulant,CYP3A4,MEDIUM,MODERATE_RISK
+38,LOW,FATTY,Admitted,Statin,Liver,LOW,BetaBlocker,Liver_Enzyme_X,LOW,SAFE
+62,FAILURE,NORMAL,Admitted,Antifungal,Liver_Enzyme_X,LOW,Antifungal,CYP3A4,LOW,SAFE
+58,NORMAL,NORMAL,Admitted,Antifungal,CYP2D6,LOW,Beta-Lactamase Inhibitor,Renal,LOW,SAFE
+38,FAILURE,FATTY,Outpatient,Analgesic,Liver_Enzyme_X,MEDIUM,Analgesic,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+54,FAILURE,NORMAL,Admitted,Anticoagulant,CYP3A4,HIGH,Analgesic,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+27,LOW,NORMAL,Admitted,Antibiotic,CYP2D6,HIGH,Antibiotic,CYP3A4,LOW,SAFE
+55,NORMAL,FATTY,Admitted,Painkiller,Renal,MEDIUM,Statin,CYP2D6,HIGH,SAFE
+76,FAILURE,CIRRHOSIS,Admitted,Retinoid,Liver_Enzyme_X,MEDIUM,Antifungal,CYP2D6,HIGH,SAFE
+81,FAILURE,NORMAL,Admitted,Decongestant,Liver,MEDIUM,Painkiller,CYP2D6,HIGH,MODERATE_RISK
+45,LOW,NORMAL,Admitted,BetaBlocker,Renal,LOW,Decongestant,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+60,FAILURE,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,Liver,HIGH,Analgesic,Renal,MEDIUM,MAJOR_RISK
+27,LOW,FATTY,Outpatient,Painkiller,CYP2C9,HIGH,BetaBlocker,CYP3A4,LOW,SAFE
+22,FAILURE,FATTY,Outpatient,Retinoid,Liver,HIGH,BetaBlocker,CYP2D6,MEDIUM,SAFE
+90,LOW,FATTY,Admitted,BetaBlocker,CYP2D6,HIGH,Antifungal,CYP3A4,MEDIUM,SAFE
+36,NORMAL,NORMAL,Admitted,Antifungal,Renal,MEDIUM,Antifungal,Renal,MEDIUM,MODERATE_RISK
+45,LOW,CIRRHOSIS,Admitted,Antifungal,Liver_Enzyme_X,HIGH,Antibiotic,CYP2D6,LOW,SAFE
+50,LOW,NORMAL,Admitted,Painkiller,CYP3A4,LOW,Analgesic,Liver,HIGH,SAFE
+75,LOW,FATTY,Admitted,Statin,Liver,HIGH,Antibiotic,CYP2C9,LOW,SAFE
+37,NORMAL,FATTY,Admitted,Antifungal,Liver,LOW,Beta-Lactamase Inhibitor,Liver_Enzyme_X,HIGH,SAFE
+82,FAILURE,CIRRHOSIS,Outpatient,Anticoagulant,Liver_Enzyme_X,HIGH,BetaBlocker,Liver,HIGH,SAFE
+57,FAILURE,FATTY,Outpatient,Decongestant,CYP2D6,LOW,Statin,Renal,MEDIUM,MODERATE_RISK
+23,LOW,CIRRHOSIS,Outpatient,Anticoagulant,CYP2D6,LOW,Statin,Liver_Enzyme_X,LOW,SAFE
+64,LOW,FATTY,Outpatient,BetaBlocker,Renal,HIGH,Analgesic,CYP2D6,MEDIUM,SAFE
+74,NORMAL,NORMAL,Admitted,BetaBlocker,CYP3A4,HIGH,Anticoagulant,CYP2D6,MEDIUM,MODERATE_RISK
+75,NORMAL,NORMAL,Admitted,Analgesic,Liver_Enzyme_X,HIGH,BetaBlocker,Renal,HIGH,SAFE
+57,NORMAL,CIRRHOSIS,Admitted,Statin,CYP3A4,LOW,BetaBlocker,CYP2D6,HIGH,SAFE
+68,FAILURE,FATTY,Admitted,Statin,CYP2D6,HIGH,Decongestant,Liver,MEDIUM,MODERATE_RISK
+58,NORMAL,CIRRHOSIS,Outpatient,Painkiller,CYP2C9,MEDIUM,Analgesic,CYP2C9,LOW,SAFE
+62,NORMAL,FATTY,Outpatient,Antifungal,Liver,LOW,Painkiller,CYP2C9,MEDIUM,SAFE
+47,LOW,CIRRHOSIS,Admitted,Antibiotic,Liver,HIGH,BetaBlocker,CYP2D6,MEDIUM,SAFE
+79,LOW,FATTY,Outpatient,Analgesic,CYP2D6,MEDIUM,Anticoagulant,CYP2C9,HIGH,SAFE
+70,NORMAL,FATTY,Admitted,Antifungal,Renal,HIGH,Anticoagulant,Liver_Enzyme_X,HIGH,MODERATE_RISK
+82,LOW,CIRRHOSIS,Admitted,Antifungal,Liver_Enzyme_X,MEDIUM,Painkiller,CYP2D6,MEDIUM,SAFE
+38,NORMAL,NORMAL,Outpatient,Retinoid,CYP2D6,LOW,Beta-Lactamase Inhibitor,CYP3A4,LOW,SAFE
+47,FAILURE,NORMAL,Admitted,Anticoagulant,CYP3A4,LOW,Retinoid,CYP3A4,MEDIUM,MODERATE_RISK
+60,LOW,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,CYP2D6,HIGH,BetaBlocker,Liver,MEDIUM,SAFE
+87,NORMAL,CIRRHOSIS,Admitted,Antifungal,CYP2C9,MEDIUM,Antibiotic,CYP2D6,LOW,SAFE
+51,FAILURE,CIRRHOSIS,Outpatient,Antifungal,Liver_Enzyme_X,MEDIUM,Statin,Renal,LOW,MAJOR_RISK
+36,FAILURE,NORMAL,Outpatient,Antibiotic,CYP2C9,HIGH,Retinoid,CYP2C9,HIGH,MAJOR_RISK
+42,FAILURE,CIRRHOSIS,Outpatient,Antibiotic,CYP3A4,MEDIUM,Statin,CYP2D6,LOW,SAFE
+34,FAILURE,FATTY,Outpatient,BetaBlocker,Renal,HIGH,Decongestant,Renal,HIGH,MODERATE_RISK
+41,FAILURE,FATTY,Admitted,Antibiotic,CYP2D6,HIGH,Analgesic,Liver_Enzyme_X,MEDIUM,SAFE
+34,FAILURE,NORMAL,Admitted,Decongestant,CYP3A4,LOW,Analgesic,CYP3A4,MEDIUM,MODERATE_RISK
+73,NORMAL,CIRRHOSIS,Admitted,Retinoid,CYP2D6,HIGH,Painkiller,CYP2C9,HIGH,SAFE
+80,LOW,CIRRHOSIS,Admitted,Antibiotic,CYP2C9,MEDIUM,Painkiller,CYP2C9,HIGH,MAJOR_RISK
+25,NORMAL,CIRRHOSIS,Outpatient,Retinoid,CYP3A4,MEDIUM,Antifungal,Liver_Enzyme_X,HIGH,SAFE
+40,FAILURE,NORMAL,Outpatient,Antifungal,CYP3A4,HIGH,BetaBlocker,Liver,HIGH,SAFE
+76,FAILURE,FATTY,Admitted,Anticoagulant,Liver,LOW,Antifungal,CYP2D6,HIGH,MODERATE_RISK
+71,FAILURE,CIRRHOSIS,Outpatient,Anticoagulant,Renal,LOW,Beta-Lactamase Inhibitor,CYP3A4,LOW,MAJOR_RISK
+28,NORMAL,FATTY,Outpatient,Statin,CYP3A4,MEDIUM,Antibiotic,CYP3A4,MEDIUM,MODERATE_RISK
+33,NORMAL,FATTY,Outpatient,Antifungal,CYP2C9,MEDIUM,Painkiller,Liver,HIGH,SAFE
+54,NORMAL,FATTY,Outpatient,Decongestant,CYP3A4,HIGH,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,MODERATE_RISK
+39,FAILURE,CIRRHOSIS,Admitted,Statin,Liver,LOW,Painkiller,CYP3A4,LOW,SAFE
+30,NORMAL,FATTY,Admitted,Analgesic,CYP3A4,HIGH,Antifungal,CYP2C9,LOW,SAFE
+23,FAILURE,CIRRHOSIS,Outpatient,Analgesic,Renal,HIGH,Painkiller,CYP2C9,HIGH,MAJOR_RISK
+24,FAILURE,FATTY,Admitted,Decongestant,CYP2D6,LOW,Anticoagulant,Liver_Enzyme_X,LOW,MODERATE_RISK
+58,FAILURE,FATTY,Admitted,Statin,Renal,LOW,BetaBlocker,CYP2D6,HIGH,MAJOR_RISK
+69,LOW,FATTY,Admitted,Beta-Lactamase Inhibitor,CYP3A4,LOW,Beta-Lactamase Inhibitor,CYP3A4,LOW,SAFE
+24,LOW,CIRRHOSIS,Admitted,Painkiller,CYP2D6,HIGH,Antibiotic,CYP2C9,MEDIUM,SAFE
+34,FAILURE,CIRRHOSIS,Admitted,Retinoid,Liver,LOW,Antifungal,CYP2D6,HIGH,SAFE
+28,FAILURE,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,LOW,Retinoid,Renal,MEDIUM,MAJOR_RISK
+60,NORMAL,CIRRHOSIS,Outpatient,Analgesic,Liver_Enzyme_X,MEDIUM,Decongestant,CYP3A4,MEDIUM,MODERATE_RISK
+56,NORMAL,NORMAL,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,Beta-Lactamase Inhibitor,CYP2D6,MEDIUM,SAFE
+28,NORMAL,FATTY,Outpatient,Antibiotic,Renal,HIGH,Retinoid,CYP2D6,MEDIUM,SAFE
+88,NORMAL,NORMAL,Admitted,Statin,Renal,LOW,Anticoagulant,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+48,FAILURE,FATTY,Admitted,Decongestant,CYP2C9,LOW,Anticoagulant,Renal,LOW,MODERATE_RISK
+85,LOW,NORMAL,Admitted,Beta-Lactamase Inhibitor,CYP2C9,LOW,Retinoid,CYP2D6,LOW,SAFE
+51,LOW,NORMAL,Outpatient,Beta-Lactamase Inhibitor,CYP2D6,MEDIUM,Analgesic,CYP2D6,MEDIUM,MODERATE_RISK
+77,NORMAL,NORMAL,Admitted,Statin,Liver_Enzyme_X,MEDIUM,Painkiller,CYP2C9,LOW,SAFE
+61,LOW,NORMAL,Outpatient,Beta-Lactamase Inhibitor,CYP2C9,LOW,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,SAFE
+75,LOW,CIRRHOSIS,Admitted,Statin,CYP3A4,MEDIUM,Beta-Lactamase Inhibitor,CYP2C9,HIGH,SAFE
+46,LOW,NORMAL,Outpatient,Retinoid,Liver_Enzyme_X,HIGH,Painkiller,CYP2C9,LOW,SAFE
+39,LOW,FATTY,Admitted,Antibiotic,Liver,LOW,Decongestant,CYP2D6,HIGH,MODERATE_RISK
+34,FAILURE,FATTY,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,LOW,Decongestant,CYP3A4,MEDIUM,MODERATE_RISK
+80,NORMAL,NORMAL,Outpatient,BetaBlocker,Liver_Enzyme_X,MEDIUM,Painkiller,Liver,LOW,SAFE
+58,LOW,FATTY,Outpatient,Antibiotic,Liver,MEDIUM,Painkiller,Liver,LOW,SAFE
+69,LOW,CIRRHOSIS,Admitted,Analgesic,Renal,MEDIUM,Antibiotic,CYP3A4,MEDIUM,SAFE
+47,FAILURE,NORMAL,Outpatient,Analgesic,CYP2D6,HIGH,Painkiller,Liver_Enzyme_X,MEDIUM,SAFE
+83,FAILURE,NORMAL,Outpatient,Decongestant,CYP2C9,HIGH,Painkiller,Liver_Enzyme_X,HIGH,MODERATE_RISK
+69,FAILURE,FATTY,Admitted,Antibiotic,CYP2D6,LOW,Painkiller,Liver_Enzyme_X,LOW,SAFE
+54,NORMAL,NORMAL,Outpatient,Antibiotic,CYP3A4,MEDIUM,Retinoid,Liver,LOW,SAFE
+34,FAILURE,FATTY,Outpatient,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,Decongestant,CYP2D6,MEDIUM,MODERATE_RISK
+31,NORMAL,CIRRHOSIS,Admitted,BetaBlocker,Liver,LOW,Statin,CYP2D6,MEDIUM,SAFE
+21,LOW,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,Liver,MEDIUM,Statin,CYP2D6,MEDIUM,SAFE
+84,NORMAL,NORMAL,Admitted,Antibiotic,CYP2D6,HIGH,Antifungal,CYP2D6,MEDIUM,MAJOR_RISK
+23,NORMAL,FATTY,Admitted,Antifungal,CYP2D6,LOW,BetaBlocker,Renal,LOW,SAFE
+54,NORMAL,CIRRHOSIS,Admitted,Antifungal,CYP3A4,HIGH,Statin,Liver,MEDIUM,SAFE
+81,LOW,CIRRHOSIS,Admitted,Retinoid,Liver,MEDIUM,Beta-Lactamase Inhibitor,Liver,LOW,SAFE
+83,NORMAL,CIRRHOSIS,Admitted,Retinoid,CYP3A4,MEDIUM,Retinoid,CYP2C9,HIGH,SAFE
+33,NORMAL,NORMAL,Outpatient,Antibiotic,CYP2D6,HIGH,Painkiller,CYP3A4,LOW,SAFE
+60,NORMAL,CIRRHOSIS,Admitted,Statin,Liver_Enzyme_X,LOW,Beta-Lactamase Inhibitor,CYP3A4,LOW,SAFE
+49,NORMAL,FATTY,Outpatient,Retinoid,CYP2D6,MEDIUM,Anticoagulant,CYP2C9,LOW,SAFE
+57,FAILURE,FATTY,Admitted,Analgesic,CYP3A4,MEDIUM,Antifungal,CYP2C9,HIGH,SAFE
+33,NORMAL,CIRRHOSIS,Outpatient,BetaBlocker,Liver_Enzyme_X,HIGH,Decongestant,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+37,NORMAL,NORMAL,Admitted,Painkiller,Renal,LOW,Retinoid,CYP2D6,LOW,SAFE
+35,FAILURE,NORMAL,Admitted,Painkiller,Liver,MEDIUM,Painkiller,CYP3A4,HIGH,SAFE
+49,FAILURE,NORMAL,Outpatient,Decongestant,CYP2C9,LOW,Painkiller,CYP2C9,HIGH,MODERATE_RISK
+34,NORMAL,NORMAL,Admitted,BetaBlocker,Liver,MEDIUM,Analgesic,Liver,MEDIUM,MODERATE_RISK
+77,NORMAL,NORMAL,Admitted,Analgesic,Liver,LOW,BetaBlocker,CYP2D6,HIGH,SAFE
+71,LOW,FATTY,Admitted,Painkiller,Liver,MEDIUM,Analgesic,Renal,HIGH,SAFE
+28,FAILURE,FATTY,Admitted,Statin,Liver,MEDIUM,Anticoagulant,CYP2C9,MEDIUM,MODERATE_RISK
+31,NORMAL,CIRRHOSIS,Outpatient,BetaBlocker,CYP3A4,HIGH,Analgesic,Liver_Enzyme_X,MEDIUM,SAFE
+73,NORMAL,FATTY,Admitted,Decongestant,CYP2C9,LOW,Antibiotic,Renal,HIGH,MODERATE_RISK
+64,FAILURE,CIRRHOSIS,Admitted,Analgesic,Renal,LOW,Retinoid,Liver_Enzyme_X,MEDIUM,MAJOR_RISK
+21,FAILURE,NORMAL,Outpatient,Analgesic,Renal,LOW,Painkiller,CYP3A4,LOW,MAJOR_RISK
+25,FAILURE,NORMAL,Admitted,Anticoagulant,Liver,LOW,BetaBlocker,Liver_Enzyme_X,HIGH,MODERATE_RISK
+76,LOW,FATTY,Outpatient,Beta-Lactamase Inhibitor,CYP3A4,HIGH,Statin,CYP2C9,MEDIUM,SAFE
+77,NORMAL,FATTY,Outpatient,Painkiller,Liver_Enzyme_X,LOW,Statin,CYP2D6,HIGH,SAFE
+36,LOW,NORMAL,Admitted,Decongestant,CYP2D6,MEDIUM,Statin,CYP3A4,HIGH,MODERATE_RISK
+43,LOW,NORMAL,Admitted,BetaBlocker,Liver_Enzyme_X,HIGH,Antibiotic,CYP2C9,HIGH,SAFE
+69,FAILURE,CIRRHOSIS,Outpatient,Decongestant,Liver_Enzyme_X,MEDIUM,Decongestant,CYP2D6,HIGH,MODERATE_RISK
+80,FAILURE,NORMAL,Admitted,Decongestant,CYP2D6,HIGH,Painkiller,CYP2C9,LOW,MODERATE_RISK
+60,NORMAL,NORMAL,Outpatient,Analgesic,Liver_Enzyme_X,MEDIUM,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,SAFE
+85,NORMAL,NORMAL,Outpatient,Statin,Liver_Enzyme_X,MEDIUM,Decongestant,CYP2C9,LOW,SAFE
+66,NORMAL,NORMAL,Admitted,Anticoagulant,CYP2D6,MEDIUM,Antifungal,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+25,LOW,CIRRHOSIS,Admitted,Painkiller,Liver_Enzyme_X,HIGH,Antibiotic,Renal,MEDIUM,SAFE
+60,LOW,CIRRHOSIS,Outpatient,Decongestant,Liver_Enzyme_X,LOW,Antifungal,Liver,LOW,MODERATE_RISK
+23,FAILURE,FATTY,Outpatient,Anticoagulant,CYP2D6,MEDIUM,Retinoid,Liver,MEDIUM,SAFE
+55,NORMAL,CIRRHOSIS,Admitted,BetaBlocker,CYP2D6,LOW,Antibiotic,CYP2C9,MEDIUM,SAFE
+61,FAILURE,NORMAL,Admitted,Antibiotic,CYP3A4,MEDIUM,BetaBlocker,Liver,HIGH,SAFE
+70,NORMAL,NORMAL,Outpatient,Analgesic,Liver_Enzyme_X,MEDIUM,Anticoagulant,CYP2D6,MEDIUM,SAFE
+51,LOW,NORMAL,Admitted,Anticoagulant,Liver_Enzyme_X,HIGH,Beta-Lactamase Inhibitor,Renal,LOW,MODERATE_RISK
+90,LOW,NORMAL,Admitted,Retinoid,Liver_Enzyme_X,HIGH,Antibiotic,Liver,MEDIUM,SAFE
+60,FAILURE,NORMAL,Outpatient,Antibiotic,CYP2C9,LOW,Painkiller,Liver_Enzyme_X,MEDIUM,SAFE
+27,NORMAL,CIRRHOSIS,Outpatient,Analgesic,CYP3A4,MEDIUM,Antifungal,CYP2C9,LOW,SAFE
+54,LOW,NORMAL,Outpatient,Antifungal,CYP2C9,LOW,Statin,CYP2D6,LOW,SAFE
+56,LOW,NORMAL,Admitted,Painkiller,CYP2C9,HIGH,Anticoagulant,Renal,HIGH,MODERATE_RISK
+30,NORMAL,NORMAL,Outpatient,Decongestant,Liver_Enzyme_X,LOW,Retinoid,CYP2D6,HIGH,SAFE
+84,NORMAL,FATTY,Outpatient,Statin,Liver_Enzyme_X,LOW,Antibiotic,CYP3A4,LOW,SAFE
+85,FAILURE,CIRRHOSIS,Admitted,Painkiller,CYP2D6,LOW,Beta-Lactamase Inhibitor,CYP2C9,LOW,SAFE
+76,LOW,CIRRHOSIS,Admitted,Anticoagulant,Liver,HIGH,Antifungal,Liver_Enzyme_X,LOW,MODERATE_RISK
+55,NORMAL,NORMAL,Outpatient,Antibiotic,Renal,LOW,Beta-Lactamase Inhibitor,Renal,HIGH,MAJOR_RISK
+35,LOW,NORMAL,Admitted,Anticoagulant,CYP3A4,MEDIUM,Decongestant,Liver,HIGH,MODERATE_RISK
+25,LOW,FATTY,Admitted,Decongestant,Renal,HIGH,Statin,CYP3A4,MEDIUM,MODERATE_RISK
+53,FAILURE,FATTY,Outpatient,Decongestant,CYP3A4,HIGH,BetaBlocker,Liver,HIGH,MODERATE_RISK
+27,NORMAL,CIRRHOSIS,Outpatient,Antibiotic,CYP2C9,LOW,Antibiotic,Renal,LOW,SAFE
+77,FAILURE,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,CYP2C9,HIGH,Decongestant,CYP2C9,HIGH,MODERATE_RISK
+70,NORMAL,CIRRHOSIS,Admitted,Painkiller,Liver_Enzyme_X,MEDIUM,BetaBlocker,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+67,LOW,CIRRHOSIS,Admitted,Anticoagulant,CYP2D6,MEDIUM,Antifungal,CYP2C9,HIGH,MODERATE_RISK
+50,LOW,NORMAL,Admitted,Retinoid,Liver_Enzyme_X,LOW,Antifungal,Liver_Enzyme_X,LOW,SAFE
+29,FAILURE,CIRRHOSIS,Outpatient,Statin,CYP3A4,LOW,Statin,CYP3A4,HIGH,MAJOR_RISK
+66,LOW,FATTY,Outpatient,Retinoid,CYP2D6,HIGH,Decongestant,CYP2C9,LOW,MODERATE_RISK
+40,LOW,NORMAL,Admitted,Anticoagulant,CYP2C9,HIGH,Antifungal,CYP2D6,HIGH,MODERATE_RISK
+55,FAILURE,CIRRHOSIS,Admitted,Anticoagulant,CYP2C9,HIGH,Antifungal,Renal,LOW,MAJOR_RISK
+46,NORMAL,NORMAL,Outpatient,Beta-Lactamase Inhibitor,CYP2C9,HIGH,Decongestant,Liver_Enzyme_X,MEDIUM,SAFE
+79,FAILURE,CIRRHOSIS,Outpatient,Decongestant,Liver_Enzyme_X,MEDIUM,Painkiller,CYP3A4,HIGH,MODERATE_RISK
+87,NORMAL,FATTY,Admitted,Decongestant,Liver_Enzyme_X,LOW,Analgesic,CYP3A4,HIGH,MODERATE_RISK
+42,LOW,NORMAL,Outpatient,Statin,Liver_Enzyme_X,MEDIUM,Decongestant,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+64,LOW,FATTY,Admitted,Antibiotic,CYP3A4,MEDIUM,BetaBlocker,CYP2C9,MEDIUM,SAFE
+49,LOW,FATTY,Outpatient,Retinoid,CYP2C9,HIGH,Analgesic,CYP2D6,HIGH,SAFE
+46,FAILURE,NORMAL,Admitted,Analgesic,CYP2D6,HIGH,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,SAFE
+79,NORMAL,NORMAL,Admitted,Antibiotic,CYP2C9,LOW,Anticoagulant,CYP2D6,MEDIUM,MAJOR_RISK
+23,LOW,CIRRHOSIS,Admitted,Retinoid,CYP3A4,MEDIUM,Anticoagulant,Liver,MEDIUM,MODERATE_RISK
+85,FAILURE,NORMAL,Outpatient,Statin,CYP2D6,HIGH,Retinoid,Liver_Enzyme_X,HIGH,SAFE
+42,NORMAL,FATTY,Outpatient,Painkiller,Liver,LOW,Antifungal,CYP2C9,LOW,SAFE
+30,FAILURE,CIRRHOSIS,Outpatient,BetaBlocker,CYP2D6,MEDIUM,Painkiller,CYP2D6,HIGH,MAJOR_RISK
+34,LOW,CIRRHOSIS,Admitted,Anticoagulant,Liver,MEDIUM,Beta-Lactamase Inhibitor,CYP3A4,HIGH,MODERATE_RISK
+24,NORMAL,CIRRHOSIS,Admitted,Antibiotic,CYP3A4,HIGH,Antibiotic,CYP2C9,HIGH,SAFE
+81,NORMAL,FATTY,Admitted,BetaBlocker,Liver,HIGH,Beta-Lactamase Inhibitor,Liver,LOW,MAJOR_RISK
+26,FAILURE,NORMAL,Outpatient,Antifungal,Liver_Enzyme_X,MEDIUM,Decongestant,Liver,LOW,MODERATE_RISK
+73,LOW,FATTY,Admitted,Beta-Lactamase Inhibitor,CYP3A4,HIGH,Antibiotic,CYP2C9,LOW,SAFE
+53,FAILURE,FATTY,Admitted,Antifungal,Renal,HIGH,Antibiotic,Renal,LOW,MAJOR_RISK
+70,NORMAL,NORMAL,Admitted,Antifungal,CYP2C9,HIGH,Statin,CYP3A4,HIGH,SAFE
+59,FAILURE,CIRRHOSIS,Admitted,Painkiller,Liver_Enzyme_X,MEDIUM,Statin,Liver_Enzyme_X,LOW,SAFE
+34,FAILURE,NORMAL,Outpatient,Retinoid,CYP3A4,LOW,BetaBlocker,CYP3A4,HIGH,MAJOR_RISK
+51,LOW,FATTY,Admitted,BetaBlocker,CYP3A4,MEDIUM,Statin,CYP2D6,MEDIUM,SAFE
+35,FAILURE,FATTY,Outpatient,Antifungal,CYP2C9,HIGH,BetaBlocker,CYP2C9,HIGH,MAJOR_RISK
+87,FAILURE,CIRRHOSIS,Admitted,BetaBlocker,CYP3A4,LOW,Analgesic,CYP3A4,MEDIUM,SAFE
+76,FAILURE,FATTY,Admitted,BetaBlocker,CYP3A4,LOW,Retinoid,Liver,LOW,SAFE
+33,NORMAL,NORMAL,Admitted,Retinoid,CYP2D6,LOW,Antibiotic,CYP3A4,HIGH,SAFE
+40,LOW,FATTY,Outpatient,Decongestant,Liver,HIGH,Painkiller,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+21,NORMAL,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,Renal,LOW,Decongestant,CYP3A4,LOW,MODERATE_RISK
+25,LOW,CIRRHOSIS,Admitted,Retinoid,CYP2D6,MEDIUM,Antibiotic,Liver,MEDIUM,SAFE
+40,LOW,FATTY,Outpatient,Decongestant,CYP3A4,MEDIUM,Anticoagulant,Renal,MEDIUM,MODERATE_RISK
+85,NORMAL,NORMAL,Outpatient,Painkiller,CYP2C9,LOW,Analgesic,Renal,LOW,SAFE
+29,NORMAL,NORMAL,Admitted,Retinoid,Liver,LOW,Antifungal,Liver,LOW,SAFE
+32,LOW,CIRRHOSIS,Admitted,Statin,Liver_Enzyme_X,MEDIUM,Statin,Liver,HIGH,SAFE
+74,LOW,NORMAL,Outpatient,Beta-Lactamase Inhibitor,Liver,MEDIUM,Painkiller,CYP2C9,HIGH,SAFE
+67,NORMAL,CIRRHOSIS,Outpatient,Antibiotic,CYP2C9,LOW,Decongestant,CYP2C9,MEDIUM,MODERATE_RISK
+29,NORMAL,FATTY,Outpatient,Decongestant,Renal,LOW,Painkiller,CYP2D6,HIGH,MODERATE_RISK
+47,LOW,FATTY,Admitted,Painkiller,CYP2C9,MEDIUM,BetaBlocker,Liver_Enzyme_X,LOW,SAFE
+44,NORMAL,FATTY,Admitted,Antifungal,Liver,MEDIUM,Analgesic,Renal,LOW,SAFE
+56,LOW,FATTY,Admitted,Painkiller,Liver_Enzyme_X,MEDIUM,Decongestant,CYP2C9,HIGH,MODERATE_RISK
+74,LOW,CIRRHOSIS,Outpatient,BetaBlocker,Liver_Enzyme_X,MEDIUM,Decongestant,Renal,MEDIUM,MODERATE_RISK
+43,LOW,FATTY,Admitted,Beta-Lactamase Inhibitor,CYP2D6,LOW,Beta-Lactamase Inhibitor,Liver,LOW,SAFE
+87,NORMAL,NORMAL,Outpatient,Antifungal,CYP3A4,HIGH,Decongestant,CYP2D6,LOW,SAFE
+55,LOW,CIRRHOSIS,Admitted,Antifungal,Liver_Enzyme_X,LOW,Painkiller,CYP3A4,HIGH,SAFE
+46,LOW,FATTY,Outpatient,Retinoid,CYP3A4,HIGH,Antibiotic,CYP3A4,MEDIUM,MAJOR_RISK
+89,NORMAL,FATTY,Outpatient,Analgesic,CYP2C9,HIGH,Beta-Lactamase Inhibitor,CYP3A4,LOW,SAFE
+76,NORMAL,FATTY,Outpatient,Antibiotic,CYP3A4,LOW,Antifungal,CYP3A4,HIGH,MAJOR_RISK
+34,LOW,NORMAL,Admitted,Antibiotic,Renal,HIGH,Analgesic,Liver_Enzyme_X,MEDIUM,SAFE
+38,LOW,FATTY,Outpatient,BetaBlocker,Liver_Enzyme_X,LOW,Decongestant,Renal,LOW,MODERATE_RISK
+81,FAILURE,FATTY,Outpatient,Anticoagulant,CYP2C9,MEDIUM,Antifungal,CYP2C9,HIGH,MAJOR_RISK
+72,NORMAL,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,CYP3A4,LOW,Analgesic,Renal,LOW,SAFE
+49,NORMAL,NORMAL,Outpatient,Antibiotic,CYP3A4,MEDIUM,Analgesic,Liver,HIGH,SAFE
+57,LOW,NORMAL,Admitted,Beta-Lactamase Inhibitor,Renal,HIGH,Painkiller,CYP2C9,LOW,SAFE
+62,FAILURE,NORMAL,Outpatient,Antifungal,CYP2D6,LOW,Painkiller,CYP2D6,LOW,SAFE
+65,LOW,CIRRHOSIS,Outpatient,Antifungal,CYP2C9,MEDIUM,Statin,Liver_Enzyme_X,LOW,SAFE
+32,NORMAL,NORMAL,Admitted,Painkiller,CYP2D6,MEDIUM,Retinoid,CYP2C9,LOW,SAFE
+47,LOW,FATTY,Admitted,Retinoid,CYP2C9,MEDIUM,Antibiotic,CYP2C9,HIGH,MAJOR_RISK
+58,LOW,FATTY,Admitted,Retinoid,Renal,LOW,Antifungal,CYP3A4,MEDIUM,SAFE
+35,FAILURE,CIRRHOSIS,Admitted,Analgesic,CYP2C9,LOW,Beta-Lactamase Inhibitor,CYP2D6,MEDIUM,SAFE
+76,LOW,NORMAL,Outpatient,Painkiller,Renal,LOW,BetaBlocker,CYP2C9,MEDIUM,SAFE
+29,FAILURE,FATTY,Admitted,Antibiotic,Renal,HIGH,Retinoid,CYP2D6,MEDIUM,MAJOR_RISK
+76,NORMAL,FATTY,Admitted,Retinoid,Renal,HIGH,Analgesic,Liver_Enzyme_X,HIGH,SAFE
+28,LOW,NORMAL,Admitted,Decongestant,CYP3A4,MEDIUM,Decongestant,CYP2C9,HIGH,MODERATE_RISK
+86,NORMAL,FATTY,Admitted,BetaBlocker,CYP2C9,LOW,Beta-Lactamase Inhibitor,Liver,LOW,SAFE
+30,FAILURE,FATTY,Outpatient,BetaBlocker,Renal,HIGH,Retinoid,Liver_Enzyme_X,HIGH,MAJOR_RISK
+24,LOW,FATTY,Admitted,Painkiller,Liver,LOW,Antibiotic,CYP2D6,LOW,SAFE
+48,NORMAL,FATTY,Admitted,Analgesic,CYP3A4,MEDIUM,Antifungal,CYP3A4,MEDIUM,MODERATE_RISK
+48,LOW,FATTY,Outpatient,Beta-Lactamase Inhibitor,CYP2C9,HIGH,Antibiotic,Renal,MEDIUM,SAFE
+61,LOW,FATTY,Admitted,Statin,CYP2D6,HIGH,Anticoagulant,Renal,HIGH,MODERATE_RISK
+45,NORMAL,FATTY,Admitted,Anticoagulant,Liver_Enzyme_X,LOW,Anticoagulant,Liver,LOW,MODERATE_RISK
+76,LOW,NORMAL,Outpatient,Analgesic,Liver,MEDIUM,BetaBlocker,CYP3A4,HIGH,SAFE
+36,FAILURE,NORMAL,Outpatient,Analgesic,Renal,MEDIUM,Analgesic,CYP2D6,HIGH,MAJOR_RISK
+79,NORMAL,FATTY,Outpatient,Retinoid,CYP3A4,LOW,Painkiller,Liver_Enzyme_X,MEDIUM,SAFE
+40,FAILURE,FATTY,Outpatient,Analgesic,Renal,HIGH,Decongestant,CYP2C9,MEDIUM,MODERATE_RISK
+67,NORMAL,CIRRHOSIS,Outpatient,Antibiotic,Liver_Enzyme_X,MEDIUM,Painkiller,CYP3A4,HIGH,SAFE
+35,FAILURE,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,CYP3A4,HIGH,Decongestant,Renal,LOW,MODERATE_RISK
+45,FAILURE,CIRRHOSIS,Outpatient,Antifungal,Liver,HIGH,Anticoagulant,Renal,LOW,MAJOR_RISK
+88,FAILURE,NORMAL,Outpatient,Anticoagulant,CYP2C9,MEDIUM,Painkiller,CYP2C9,MEDIUM,MODERATE_RISK
+63,LOW,FATTY,Outpatient,BetaBlocker,Liver_Enzyme_X,LOW,Beta-Lactamase Inhibitor,CYP2C9,HIGH,SAFE
+71,FAILURE,CIRRHOSIS,Admitted,Analgesic,Liver,MEDIUM,BetaBlocker,CYP2D6,HIGH,SAFE
+78,NORMAL,NORMAL,Admitted,Anticoagulant,Renal,HIGH,BetaBlocker,Renal,LOW,MAJOR_RISK
+50,FAILURE,NORMAL,Outpatient,Statin,CYP2D6,LOW,Beta-Lactamase Inhibitor,CYP3A4,LOW,SAFE
+84,NORMAL,CIRRHOSIS,Admitted,Anticoagulant,Liver,LOW,Antifungal,Renal,LOW,MODERATE_RISK
+84,LOW,CIRRHOSIS,Outpatient,Analgesic,CYP2D6,HIGH,Decongestant,CYP2C9,HIGH,MODERATE_RISK
+53,NORMAL,FATTY,Outpatient,Antifungal,Renal,LOW,Beta-Lactamase Inhibitor,CYP2C9,LOW,SAFE
+77,NORMAL,NORMAL,Outpatient,Statin,Renal,MEDIUM,Beta-Lactamase Inhibitor,CYP2C9,LOW,SAFE
+25,NORMAL,NORMAL,Admitted,Antifungal,CYP3A4,LOW,Painkiller,CYP3A4,HIGH,MAJOR_RISK
+73,NORMAL,CIRRHOSIS,Admitted,Analgesic,CYP3A4,MEDIUM,Antibiotic,Liver_Enzyme_X,HIGH,SAFE
+39,FAILURE,CIRRHOSIS,Admitted,BetaBlocker,Renal,LOW,Anticoagulant,CYP2D6,LOW,MAJOR_RISK
+41,FAILURE,CIRRHOSIS,Outpatient,Decongestant,CYP2C9,HIGH,Retinoid,CYP3A4,MEDIUM,MODERATE_RISK
+43,NORMAL,FATTY,Outpatient,Analgesic,CYP3A4,HIGH,Analgesic,CYP2D6,HIGH,SAFE
+86,NORMAL,CIRRHOSIS,Outpatient,Statin,Liver_Enzyme_X,MEDIUM,BetaBlocker,Liver,LOW,SAFE
+73,LOW,NORMAL,Admitted,Painkiller,Liver,LOW,BetaBlocker,Liver_Enzyme_X,HIGH,SAFE
+80,LOW,NORMAL,Admitted,Antifungal,CYP2C9,LOW,Analgesic,CYP2C9,HIGH,MAJOR_RISK
+28,NORMAL,NORMAL,Admitted,Retinoid,Liver,MEDIUM,BetaBlocker,CYP3A4,MEDIUM,SAFE
+35,NORMAL,CIRRHOSIS,Outpatient,Statin,CYP2C9,MEDIUM,BetaBlocker,Renal,LOW,SAFE
+22,LOW,CIRRHOSIS,Admitted,Painkiller,CYP2D6,MEDIUM,Antibiotic,CYP2C9,MEDIUM,SAFE
+43,FAILURE,FATTY,Outpatient,Antibiotic,Liver_Enzyme_X,HIGH,Decongestant,Renal,MEDIUM,MODERATE_RISK
+56,LOW,FATTY,Outpatient,Analgesic,CYP2C9,LOW,Painkiller,Liver_Enzyme_X,HIGH,SAFE
+30,LOW,NORMAL,Admitted,Decongestant,CYP2C9,LOW,Painkiller,CYP2C9,LOW,MODERATE_RISK
+50,LOW,NORMAL,Admitted,Decongestant,CYP2C9,LOW,Painkiller,CYP2D6,HIGH,MODERATE_RISK
+77,FAILURE,FATTY,Outpatient,Decongestant,CYP3A4,MEDIUM,Decongestant,Liver,LOW,MODERATE_RISK
+43,LOW,FATTY,Outpatient,Anticoagulant,CYP3A4,MEDIUM,Analgesic,Renal,LOW,SAFE
+59,NORMAL,FATTY,Admitted,Analgesic,CYP2C9,HIGH,Anticoagulant,Liver,HIGH,MODERATE_RISK
+68,NORMAL,FATTY,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,HIGH,Beta-Lactamase Inhibitor,Renal,HIGH,SAFE
+61,NORMAL,CIRRHOSIS,Outpatient,Analgesic,Renal,LOW,Painkiller,Liver,HIGH,SAFE
+64,LOW,CIRRHOSIS,Admitted,BetaBlocker,Renal,LOW,Beta-Lactamase Inhibitor,Renal,MEDIUM,SAFE
+26,NORMAL,CIRRHOSIS,Admitted,Anticoagulant,CYP2C9,HIGH,Beta-Lactamase Inhibitor,Liver,LOW,MODERATE_RISK
+28,FAILURE,CIRRHOSIS,Admitted,BetaBlocker,CYP2C9,HIGH,Antibiotic,CYP2C9,MEDIUM,MAJOR_RISK
+80,NORMAL,CIRRHOSIS,Admitted,Antibiotic,Renal,LOW,Anticoagulant,Liver_Enzyme_X,HIGH,MAJOR_RISK
+25,FAILURE,NORMAL,Outpatient,Antifungal,Liver,MEDIUM,Antibiotic,CYP2D6,LOW,SAFE
+23,FAILURE,NORMAL,Admitted,Retinoid,Liver,LOW,BetaBlocker,Renal,HIGH,MAJOR_RISK
+50,NORMAL,NORMAL,Outpatient,Antibiotic,CYP2C9,MEDIUM,Anticoagulant,CYP2D6,HIGH,MAJOR_RISK
+49,FAILURE,NORMAL,Outpatient,Anticoagulant,Liver_Enzyme_X,LOW,BetaBlocker,Liver,MEDIUM,SAFE
+27,LOW,NORMAL,Admitted,Painkiller,CYP2D6,HIGH,Beta-Lactamase Inhibitor,Renal,LOW,SAFE
+82,NORMAL,FATTY,Outpatient,Painkiller,Liver_Enzyme_X,LOW,BetaBlocker,Liver_Enzyme_X,MEDIUM,SAFE
+27,FAILURE,NORMAL,Outpatient,Analgesic,Renal,HIGH,Antifungal,Renal,HIGH,MAJOR_RISK
+62,LOW,FATTY,Outpatient,Antifungal,Renal,HIGH,Painkiller,CYP3A4,HIGH,SAFE
+44,FAILURE,NORMAL,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,LOW,Antibiotic,CYP2D6,HIGH,SAFE
+60,NORMAL,FATTY,Outpatient,Statin,CYP3A4,MEDIUM,Painkiller,CYP2C9,LOW,SAFE
+70,NORMAL,CIRRHOSIS,Admitted,Antifungal,CYP2C9,LOW,Beta-Lactamase Inhibitor,Liver,HIGH,SAFE
+29,NORMAL,CIRRHOSIS,Outpatient,Retinoid,Liver_Enzyme_X,MEDIUM,Retinoid,CYP3A4,LOW,SAFE
+38,FAILURE,FATTY,Admitted,Decongestant,Liver_Enzyme_X,LOW,Painkiller,Renal,MEDIUM,MODERATE_RISK
+85,FAILURE,CIRRHOSIS,Admitted,BetaBlocker,Renal,MEDIUM,Antibiotic,CYP2D6,HIGH,MAJOR_RISK
+56,NORMAL,CIRRHOSIS,Admitted,Statin,Liver_Enzyme_X,HIGH,Analgesic,Liver,LOW,SAFE
+41,FAILURE,FATTY,Admitted,Painkiller,CYP3A4,LOW,Statin,CYP2D6,HIGH,SAFE
+51,FAILURE,CIRRHOSIS,Admitted,Painkiller,Liver_Enzyme_X,LOW,Painkiller,Renal,LOW,MAJOR_RISK
+23,FAILURE,CIRRHOSIS,Admitted,Painkiller,Renal,MEDIUM,Analgesic,Liver,HIGH,MAJOR_RISK
+83,LOW,FATTY,Outpatient,Antibiotic,Liver,HIGH,Retinoid,Liver,MEDIUM,MAJOR_RISK
+32,LOW,NORMAL,Admitted,Antifungal,CYP2D6,HIGH,Decongestant,Liver_Enzyme_X,LOW,MODERATE_RISK
+25,NORMAL,FATTY,Outpatient,Beta-Lactamase Inhibitor,Renal,LOW,Statin,Liver_Enzyme_X,MEDIUM,SAFE
+46,FAILURE,FATTY,Outpatient,Decongestant,CYP2C9,MEDIUM,Antifungal,CYP2C9,HIGH,MODERATE_RISK
+49,NORMAL,CIRRHOSIS,Outpatient,Anticoagulant,CYP2C9,MEDIUM,Antifungal,CYP2D6,LOW,SAFE
+77,LOW,FATTY,Outpatient,Anticoagulant,Liver,HIGH,Beta-Lactamase Inhibitor,CYP3A4,LOW,SAFE
+69,FAILURE,FATTY,Admitted,Anticoagulant,Renal,LOW,Statin,Liver_Enzyme_X,MEDIUM,MAJOR_RISK
+80,FAILURE,NORMAL,Admitted,Decongestant,CYP2D6,LOW,Decongestant,Renal,LOW,MODERATE_RISK
+54,LOW,FATTY,Admitted,BetaBlocker,CYP2C9,HIGH,Statin,Renal,LOW,SAFE
+59,FAILURE,NORMAL,Outpatient,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,Statin,CYP3A4,LOW,SAFE
+82,FAILURE,CIRRHOSIS,Admitted,Anticoagulant,CYP2C9,HIGH,Beta-Lactamase Inhibitor,Liver,HIGH,MODERATE_RISK
+46,FAILURE,FATTY,Outpatient,Beta-Lactamase Inhibitor,CYP2D6,LOW,Antifungal,Liver,HIGH,SAFE
+40,FAILURE,FATTY,Admitted,BetaBlocker,CYP2D6,LOW,BetaBlocker,CYP3A4,MEDIUM,SAFE
+46,NORMAL,NORMAL,Admitted,Decongestant,CYP2D6,HIGH,Analgesic,Renal,MEDIUM,SAFE
+32,NORMAL,NORMAL,Admitted,Anticoagulant,CYP3A4,MEDIUM,Antifungal,CYP2C9,LOW,MODERATE_RISK
+34,FAILURE,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,Liver_Enzyme_X,HIGH,Beta-Lactamase Inhibitor,CYP2D6,LOW,SAFE
+64,LOW,FATTY,Outpatient,Retinoid,Liver,MEDIUM,Antibiotic,Liver_Enzyme_X,HIGH,SAFE
+89,LOW,NORMAL,Admitted,Beta-Lactamase Inhibitor,CYP2C9,LOW,Anticoagulant,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+84,LOW,NORMAL,Admitted,Antibiotic,Liver_Enzyme_X,LOW,Statin,CYP2C9,LOW,SAFE
+61,FAILURE,CIRRHOSIS,Admitted,Statin,CYP2D6,HIGH,Retinoid,CYP2C9,MEDIUM,SAFE
+42,LOW,CIRRHOSIS,Admitted,Statin,CYP2D6,HIGH,Antibiotic,CYP3A4,HIGH,SAFE
+24,NORMAL,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,CYP2C9,MEDIUM,Beta-Lactamase Inhibitor,CYP2D6,MEDIUM,SAFE
+47,LOW,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,Anticoagulant,Renal,LOW,MODERATE_RISK
+60,LOW,FATTY,Admitted,Beta-Lactamase Inhibitor,Renal,HIGH,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,SAFE
+75,NORMAL,NORMAL,Admitted,Analgesic,CYP2D6,HIGH,Beta-Lactamase Inhibitor,CYP3A4,LOW,SAFE
+62,NORMAL,NORMAL,Outpatient,BetaBlocker,Liver_Enzyme_X,LOW,Analgesic,CYP2C9,LOW,SAFE
+67,NORMAL,CIRRHOSIS,Admitted,BetaBlocker,CYP3A4,LOW,Analgesic,CYP2D6,HIGH,SAFE
+65,NORMAL,CIRRHOSIS,Admitted,Statin,CYP3A4,LOW,Retinoid,CYP2D6,LOW,SAFE
+72,NORMAL,NORMAL,Admitted,Painkiller,Liver_Enzyme_X,LOW,Beta-Lactamase Inhibitor,Renal,LOW,SAFE
+78,FAILURE,FATTY,Admitted,Antibiotic,CYP2C9,HIGH,BetaBlocker,Liver_Enzyme_X,HIGH,SAFE
+84,LOW,CIRRHOSIS,Outpatient,Anticoagulant,CYP2C9,MEDIUM,BetaBlocker,CYP2C9,HIGH,MAJOR_RISK
+26,FAILURE,NORMAL,Admitted,Painkiller,CYP2C9,MEDIUM,Decongestant,Liver,LOW,MODERATE_RISK
+36,NORMAL,CIRRHOSIS,Admitted,Retinoid,Liver,LOW,BetaBlocker,Liver,MEDIUM,SAFE
+78,FAILURE,FATTY,Outpatient,BetaBlocker,Liver_Enzyme_X,MEDIUM,Retinoid,CYP2C9,HIGH,SAFE
+65,NORMAL,FATTY,Admitted,Statin,CYP3A4,MEDIUM,Antibiotic,Liver_Enzyme_X,MEDIUM,SAFE
+38,LOW,FATTY,Admitted,Painkiller,Liver,LOW,BetaBlocker,CYP2D6,MEDIUM,SAFE
+43,NORMAL,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,Liver,MEDIUM,Statin,CYP2D6,LOW,SAFE
+29,FAILURE,NORMAL,Admitted,BetaBlocker,CYP3A4,LOW,Beta-Lactamase Inhibitor,CYP2D6,MEDIUM,SAFE
+41,NORMAL,FATTY,Admitted,Statin,CYP3A4,HIGH,Retinoid,CYP2D6,LOW,SAFE
+32,NORMAL,CIRRHOSIS,Admitted,Analgesic,CYP2C9,MEDIUM,Beta-Lactamase Inhibitor,Liver,LOW,SAFE
+41,FAILURE,FATTY,Admitted,Analgesic,Liver,HIGH,Painkiller,Liver,HIGH,MAJOR_RISK
+85,LOW,NORMAL,Admitted,Painkiller,CYP3A4,HIGH,Decongestant,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+46,FAILURE,NORMAL,Admitted,Antifungal,CYP2C9,HIGH,Anticoagulant,CYP2D6,LOW,MODERATE_RISK
+58,FAILURE,FATTY,Outpatient,Antibiotic,CYP2D6,MEDIUM,Analgesic,CYP3A4,HIGH,SAFE
+50,NORMAL,NORMAL,Outpatient,Painkiller,Liver_Enzyme_X,MEDIUM,Antibiotic,CYP2C9,LOW,SAFE
+40,NORMAL,FATTY,Admitted,Analgesic,Liver_Enzyme_X,LOW,Statin,Liver_Enzyme_X,LOW,SAFE
+20,FAILURE,FATTY,Outpatient,Painkiller,CYP2D6,MEDIUM,Painkiller,CYP2D6,HIGH,MAJOR_RISK
+69,FAILURE,CIRRHOSIS,Outpatient,Decongestant,CYP2C9,MEDIUM,Decongestant,CYP2C9,MEDIUM,MODERATE_RISK
+32,NORMAL,NORMAL,Outpatient,Statin,CYP3A4,LOW,Statin,Liver_Enzyme_X,MEDIUM,SAFE
+77,NORMAL,NORMAL,Admitted,Decongestant,CYP3A4,LOW,Painkiller,CYP2D6,MEDIUM,SAFE
+85,NORMAL,CIRRHOSIS,Admitted,BetaBlocker,CYP2D6,LOW,Decongestant,CYP3A4,MEDIUM,MODERATE_RISK
+51,LOW,FATTY,Admitted,Antifungal,CYP2C9,LOW,Antibiotic,Liver_Enzyme_X,MEDIUM,SAFE
+51,LOW,CIRRHOSIS,Outpatient,BetaBlocker,Liver,HIGH,Painkiller,CYP3A4,MEDIUM,SAFE
+55,NORMAL,NORMAL,Admitted,Anticoagulant,Liver_Enzyme_X,MEDIUM,Painkiller,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+68,NORMAL,CIRRHOSIS,Admitted,BetaBlocker,Liver_Enzyme_X,LOW,Beta-Lactamase Inhibitor,Liver,LOW,SAFE
+38,FAILURE,NORMAL,Admitted,Statin,CYP3A4,HIGH,BetaBlocker,Renal,LOW,MAJOR_RISK
+30,FAILURE,CIRRHOSIS,Admitted,Painkiller,Liver_Enzyme_X,HIGH,Anticoagulant,CYP3A4,HIGH,MODERATE_RISK
+20,NORMAL,FATTY,Outpatient,Painkiller,Liver_Enzyme_X,MEDIUM,Anticoagulant,CYP2C9,HIGH,SAFE
+50,LOW,NORMAL,Admitted,Antifungal,Renal,LOW,Antifungal,CYP2D6,MEDIUM,SAFE
+62,LOW,CIRRHOSIS,Outpatient,Statin,CYP3A4,LOW,Statin,CYP2C9,MEDIUM,SAFE
+65,LOW,NORMAL,Admitted,BetaBlocker,CYP2D6,LOW,Beta-Lactamase Inhibitor,Liver,LOW,SAFE
+40,LOW,NORMAL,Outpatient,Antibiotic,CYP3A4,MEDIUM,Antifungal,Renal,MEDIUM,SAFE
+68,NORMAL,NORMAL,Admitted,Antibiotic,Liver_Enzyme_X,MEDIUM,Anticoagulant,CYP3A4,LOW,MAJOR_RISK
+75,FAILURE,FATTY,Outpatient,BetaBlocker,CYP2D6,HIGH,Antibiotic,Renal,MEDIUM,MAJOR_RISK
+71,NORMAL,FATTY,Outpatient,Statin,Liver_Enzyme_X,MEDIUM,Statin,CYP3A4,MEDIUM,SAFE
+54,LOW,NORMAL,Admitted,Analgesic,CYP3A4,LOW,Retinoid,Liver,LOW,SAFE
+69,FAILURE,FATTY,Admitted,Antibiotic,Renal,HIGH,Antibiotic,Liver,LOW,MAJOR_RISK
+84,NORMAL,CIRRHOSIS,Admitted,Anticoagulant,Renal,HIGH,BetaBlocker,CYP3A4,MEDIUM,MODERATE_RISK
+31,LOW,FATTY,Outpatient,Antifungal,Liver,MEDIUM,Antifungal,CYP2C9,LOW,SAFE
+48,FAILURE,NORMAL,Outpatient,Decongestant,Renal,MEDIUM,Retinoid,CYP3A4,HIGH,MODERATE_RISK
+32,FAILURE,CIRRHOSIS,Admitted,Decongestant,Liver_Enzyme_X,MEDIUM,Analgesic,Liver,HIGH,MODERATE_RISK
+39,LOW,FATTY,Outpatient,Anticoagulant,CYP2C9,LOW,Anticoagulant,Renal,LOW,SAFE
+63,NORMAL,FATTY,Outpatient,Statin,CYP3A4,HIGH,Retinoid,Liver,HIGH,SAFE
+86,LOW,NORMAL,Admitted,Anticoagulant,CYP2C9,LOW,Analgesic,CYP3A4,HIGH,MODERATE_RISK
+20,FAILURE,FATTY,Admitted,Retinoid,CYP2D6,LOW,Antibiotic,Liver,HIGH,SAFE
+39,FAILURE,NORMAL,Outpatient,Antibiotic,CYP3A4,LOW,Anticoagulant,Liver_Enzyme_X,HIGH,MAJOR_RISK
+55,NORMAL,FATTY,Admitted,Statin,CYP3A4,HIGH,Analgesic,Renal,HIGH,SAFE
+59,LOW,CIRRHOSIS,Outpatient,Retinoid,CYP2C9,LOW,Analgesic,CYP3A4,HIGH,SAFE
+20,FAILURE,FATTY,Outpatient,Decongestant,CYP3A4,HIGH,Decongestant,CYP2C9,HIGH,MODERATE_RISK
+66,FAILURE,FATTY,Outpatient,Antifungal,Renal,MEDIUM,Anticoagulant,CYP3A4,LOW,MAJOR_RISK
+90,FAILURE,FATTY,Admitted,BetaBlocker,Liver,LOW,Decongestant,Liver_Enzyme_X,LOW,MODERATE_RISK
+29,NORMAL,CIRRHOSIS,Outpatient,Antifungal,CYP2D6,LOW,Painkiller,Renal,MEDIUM,SAFE
+33,FAILURE,FATTY,Outpatient,BetaBlocker,CYP2D6,HIGH,Statin,CYP2D6,LOW,MAJOR_RISK
+25,NORMAL,CIRRHOSIS,Admitted,Anticoagulant,Liver,LOW,Antibiotic,Liver_Enzyme_X,HIGH,MAJOR_RISK
+64,FAILURE,CIRRHOSIS,Outpatient,BetaBlocker,Liver_Enzyme_X,MEDIUM,Statin,CYP2D6,MEDIUM,SAFE
+76,NORMAL,CIRRHOSIS,Outpatient,Analgesic,Liver,HIGH,Antibiotic,CYP2D6,LOW,SAFE
+58,LOW,NORMAL,Admitted,Beta-Lactamase Inhibitor,Renal,LOW,Antifungal,CYP2D6,HIGH,SAFE
+31,LOW,CIRRHOSIS,Admitted,BetaBlocker,CYP2C9,MEDIUM,Retinoid,CYP3A4,MEDIUM,SAFE
+53,NORMAL,FATTY,Outpatient,Statin,CYP2D6,LOW,Painkiller,Renal,LOW,SAFE
+42,NORMAL,NORMAL,Outpatient,BetaBlocker,CYP2C9,HIGH,Antifungal,CYP2D6,LOW,SAFE
+81,FAILURE,NORMAL,Outpatient,BetaBlocker,Liver,LOW,Antifungal,Renal,HIGH,MAJOR_RISK
+29,FAILURE,NORMAL,Outpatient,BetaBlocker,CYP3A4,HIGH,Antifungal,CYP2D6,MEDIUM,SAFE
+76,LOW,FATTY,Outpatient,Antibiotic,Liver_Enzyme_X,MEDIUM,Decongestant,Liver_Enzyme_X,LOW,MODERATE_RISK
+62,LOW,CIRRHOSIS,Admitted,BetaBlocker,CYP3A4,LOW,Antibiotic,CYP2C9,HIGH,SAFE
+22,NORMAL,CIRRHOSIS,Admitted,Painkiller,CYP3A4,LOW,BetaBlocker,Liver,MEDIUM,SAFE
+50,NORMAL,CIRRHOSIS,Outpatient,Analgesic,Liver,HIGH,Antifungal,Liver,HIGH,MAJOR_RISK
+87,FAILURE,CIRRHOSIS,Admitted,Statin,CYP2D6,HIGH,Painkiller,Liver_Enzyme_X,LOW,SAFE
+88,LOW,FATTY,Admitted,Analgesic,CYP3A4,LOW,BetaBlocker,CYP2C9,MEDIUM,SAFE
+77,NORMAL,NORMAL,Outpatient,Decongestant,CYP2D6,MEDIUM,BetaBlocker,CYP2D6,MEDIUM,MODERATE_RISK
+23,NORMAL,FATTY,Outpatient,Analgesic,CYP3A4,LOW,Analgesic,Renal,HIGH,SAFE
+88,FAILURE,NORMAL,Admitted,BetaBlocker,CYP2D6,LOW,Anticoagulant,CYP2C9,HIGH,MODERATE_RISK
+82,FAILURE,FATTY,Outpatient,Analgesic,CYP2D6,HIGH,Retinoid,Renal,MEDIUM,MAJOR_RISK
+64,NORMAL,FATTY,Outpatient,Analgesic,Renal,LOW,Analgesic,CYP2C9,MEDIUM,SAFE
+39,FAILURE,NORMAL,Admitted,Analgesic,CYP2D6,LOW,Painkiller,Renal,HIGH,MAJOR_RISK
+48,NORMAL,CIRRHOSIS,Outpatient,Antifungal,Liver,LOW,Decongestant,CYP2C9,MEDIUM,MODERATE_RISK
+78,NORMAL,NORMAL,Outpatient,BetaBlocker,Liver_Enzyme_X,MEDIUM,Anticoagulant,CYP2D6,LOW,SAFE
+62,LOW,NORMAL,Admitted,Anticoagulant,CYP3A4,MEDIUM,Antibiotic,Renal,LOW,MAJOR_RISK
+58,NORMAL,CIRRHOSIS,Outpatient,Painkiller,CYP3A4,HIGH,Analgesic,Liver,HIGH,SAFE
+67,NORMAL,FATTY,Outpatient,Antibiotic,Liver,HIGH,Anticoagulant,Renal,HIGH,MAJOR_RISK
+82,FAILURE,NORMAL,Outpatient,BetaBlocker,Liver_Enzyme_X,HIGH,Antifungal,Liver,HIGH,SAFE
+85,LOW,CIRRHOSIS,Admitted,Retinoid,CYP3A4,MEDIUM,Beta-Lactamase Inhibitor,Renal,LOW,SAFE
+47,LOW,NORMAL,Admitted,Decongestant,CYP3A4,MEDIUM,BetaBlocker,CYP3A4,MEDIUM,MODERATE_RISK
+49,FAILURE,FATTY,Admitted,Decongestant,CYP2D6,MEDIUM,Antifungal,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+61,LOW,NORMAL,Admitted,Analgesic,CYP3A4,LOW,Analgesic,CYP2C9,LOW,SAFE
+39,NORMAL,FATTY,Admitted,Statin,CYP2D6,HIGH,BetaBlocker,Renal,HIGH,SAFE
+71,NORMAL,FATTY,Outpatient,Anticoagulant,Renal,MEDIUM,Decongestant,CYP2C9,LOW,MODERATE_RISK
+28,FAILURE,NORMAL,Admitted,Analgesic,CYP2C9,MEDIUM,Decongestant,Liver,HIGH,MODERATE_RISK
+46,FAILURE,NORMAL,Admitted,Painkiller,Liver_Enzyme_X,MEDIUM,Antibiotic,CYP2D6,HIGH,SAFE
+47,LOW,NORMAL,Outpatient,Decongestant,Renal,HIGH,Antibiotic,CYP2D6,LOW,MODERATE_RISK
+31,FAILURE,NORMAL,Outpatient,Statin,CYP3A4,HIGH,BetaBlocker,Liver,HIGH,SAFE
+62,LOW,FATTY,Admitted,BetaBlocker,CYP2D6,LOW,Retinoid,Liver,HIGH,SAFE
+78,FAILURE,NORMAL,Outpatient,Statin,Renal,HIGH,Decongestant,CYP2C9,MEDIUM,MODERATE_RISK
+82,FAILURE,FATTY,Outpatient,Analgesic,Liver,MEDIUM,Statin,CYP3A4,MEDIUM,SAFE
+59,LOW,CIRRHOSIS,Outpatient,Antibiotic,CYP2D6,LOW,Anticoagulant,CYP2D6,MEDIUM,MAJOR_RISK
+83,NORMAL,CIRRHOSIS,Outpatient,Analgesic,CYP2C9,HIGH,Beta-Lactamase Inhibitor,CYP3A4,HIGH,SAFE
+73,FAILURE,FATTY,Outpatient,BetaBlocker,Liver,MEDIUM,Retinoid,Liver,LOW,SAFE
+53,LOW,NORMAL,Admitted,Antibiotic,CYP2D6,MEDIUM,Decongestant,Liver_Enzyme_X,LOW,MODERATE_RISK
+89,FAILURE,CIRRHOSIS,Admitted,Painkiller,Renal,HIGH,Anticoagulant,CYP2D6,MEDIUM,MAJOR_RISK
+77,LOW,FATTY,Admitted,Antibiotic,CYP3A4,MEDIUM,Painkiller,Liver_Enzyme_X,LOW,SAFE
+70,NORMAL,NORMAL,Admitted,Decongestant,CYP3A4,MEDIUM,Retinoid,CYP3A4,LOW,SAFE
+53,FAILURE,CIRRHOSIS,Outpatient,Antibiotic,Liver,MEDIUM,BetaBlocker,CYP3A4,HIGH,SAFE
+86,LOW,NORMAL,Admitted,Painkiller,Liver_Enzyme_X,MEDIUM,Antibiotic,CYP3A4,LOW,SAFE
+69,FAILURE,FATTY,Outpatient,Painkiller,CYP3A4,LOW,Analgesic,CYP3A4,LOW,SAFE
+64,LOW,NORMAL,Admitted,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,Beta-Lactamase Inhibitor,CYP2C9,LOW,SAFE
+58,FAILURE,CIRRHOSIS,Admitted,Decongestant,CYP2D6,HIGH,Analgesic,CYP2D6,LOW,MODERATE_RISK
+79,NORMAL,FATTY,Outpatient,Painkiller,CYP3A4,MEDIUM,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,SAFE
+34,FAILURE,CIRRHOSIS,Admitted,Antifungal,Liver_Enzyme_X,LOW,Painkiller,Liver,HIGH,SAFE
+54,FAILURE,NORMAL,Outpatient,Painkiller,CYP2D6,HIGH,Analgesic,Liver,LOW,SAFE
+20,NORMAL,CIRRHOSIS,Admitted,Antibiotic,CYP2D6,MEDIUM,Statin,Liver_Enzyme_X,HIGH,SAFE
+60,FAILURE,NORMAL,Admitted,Analgesic,CYP2C9,HIGH,BetaBlocker,Liver,MEDIUM,SAFE
+87,FAILURE,FATTY,Admitted,Statin,Renal,LOW,Statin,CYP2C9,HIGH,MAJOR_RISK
+76,NORMAL,NORMAL,Admitted,Antibiotic,Liver_Enzyme_X,LOW,Anticoagulant,CYP2D6,HIGH,MAJOR_RISK
+50,FAILURE,CIRRHOSIS,Admitted,Decongestant,Liver_Enzyme_X,MEDIUM,Beta-Lactamase Inhibitor,CYP2C9,LOW,MODERATE_RISK
+87,NORMAL,CIRRHOSIS,Outpatient,Decongestant,CYP2D6,MEDIUM,Antibiotic,CYP2D6,MEDIUM,MODERATE_RISK
+61,LOW,FATTY,Admitted,Anticoagulant,Liver,HIGH,Antifungal,Renal,HIGH,MODERATE_RISK
+57,NORMAL,CIRRHOSIS,Admitted,Statin,Liver,HIGH,Antibiotic,CYP3A4,LOW,SAFE
+83,LOW,NORMAL,Admitted,Painkiller,Liver_Enzyme_X,MEDIUM,Analgesic,Liver_Enzyme_X,LOW,SAFE
+50,NORMAL,CIRRHOSIS,Outpatient,Decongestant,Renal,HIGH,Antifungal,Liver_Enzyme_X,LOW,MODERATE_RISK
+31,LOW,CIRRHOSIS,Outpatient,Analgesic,Liver,MEDIUM,Decongestant,Renal,LOW,MODERATE_RISK
+41,FAILURE,CIRRHOSIS,Outpatient,Retinoid,Renal,MEDIUM,Painkiller,CYP3A4,LOW,MAJOR_RISK
+54,NORMAL,NORMAL,Outpatient,BetaBlocker,CYP2D6,HIGH,Retinoid,Liver_Enzyme_X,MEDIUM,SAFE
+25,FAILURE,CIRRHOSIS,Admitted,Retinoid,CYP2C9,MEDIUM,Painkiller,CYP2D6,MEDIUM,SAFE
+86,FAILURE,FATTY,Admitted,Anticoagulant,Renal,LOW,Statin,Liver,MEDIUM,MAJOR_RISK
+84,LOW,FATTY,Admitted,BetaBlocker,CYP2C9,LOW,Analgesic,Liver,LOW,SAFE
+73,LOW,CIRRHOSIS,Admitted,Statin,Liver_Enzyme_X,LOW,Analgesic,Liver,HIGH,SAFE
+57,NORMAL,NORMAL,Outpatient,BetaBlocker,Liver_Enzyme_X,MEDIUM,Anticoagulant,CYP3A4,HIGH,SAFE
+22,FAILURE,FATTY,Outpatient,BetaBlocker,Renal,MEDIUM,BetaBlocker,Renal,MEDIUM,MAJOR_RISK
+88,FAILURE,CIRRHOSIS,Admitted,Analgesic,CYP2D6,LOW,BetaBlocker,Liver_Enzyme_X,MEDIUM,SAFE
+47,FAILURE,NORMAL,Outpatient,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,Antibiotic,CYP3A4,LOW,SAFE
+90,NORMAL,NORMAL,Admitted,Antibiotic,CYP2D6,MEDIUM,Beta-Lactamase Inhibitor,CYP2C9,HIGH,SAFE
+66,NORMAL,FATTY,Admitted,Anticoagulant,CYP3A4,LOW,Retinoid,Liver,MEDIUM,MODERATE_RISK
+57,NORMAL,FATTY,Admitted,Decongestant,CYP2D6,HIGH,Retinoid,Liver,LOW,MODERATE_RISK
+57,LOW,FATTY,Admitted,Retinoid,Liver,HIGH,Antibiotic,CYP2C9,LOW,SAFE
+82,LOW,CIRRHOSIS,Outpatient,Decongestant,CYP2C9,HIGH,Painkiller,CYP2C9,LOW,MODERATE_RISK
+38,NORMAL,NORMAL,Outpatient,Antifungal,Liver,MEDIUM,Beta-Lactamase Inhibitor,CYP3A4,LOW,SAFE
+77,LOW,FATTY,Admitted,Antibiotic,CYP2C9,LOW,BetaBlocker,CYP2D6,HIGH,SAFE
+77,LOW,NORMAL,Outpatient,Analgesic,Liver_Enzyme_X,LOW,Painkiller,Liver_Enzyme_X,HIGH,MAJOR_RISK
+48,NORMAL,NORMAL,Admitted,BetaBlocker,Liver_Enzyme_X,MEDIUM,Antibiotic,CYP2D6,MEDIUM,SAFE
+39,FAILURE,NORMAL,Admitted,Painkiller,CYP3A4,MEDIUM,BetaBlocker,Renal,HIGH,MAJOR_RISK
+52,LOW,FATTY,Outpatient,Anticoagulant,CYP2D6,LOW,Antibiotic,CYP3A4,MEDIUM,MAJOR_RISK
+81,FAILURE,CIRRHOSIS,Outpatient,Analgesic,CYP2C9,HIGH,Statin,Renal,MEDIUM,MAJOR_RISK
+53,FAILURE,NORMAL,Admitted,Painkiller,CYP2C9,LOW,Anticoagulant,CYP2D6,HIGH,MODERATE_RISK
+81,LOW,NORMAL,Outpatient,Painkiller,Liver_Enzyme_X,LOW,Decongestant,CYP2D6,HIGH,MODERATE_RISK
+41,LOW,FATTY,Admitted,Statin,CYP2D6,MEDIUM,Beta-Lactamase Inhibitor,Renal,HIGH,SAFE
+60,LOW,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,Liver,LOW,Analgesic,Renal,MEDIUM,SAFE
+25,NORMAL,CIRRHOSIS,Outpatient,Retinoid,Renal,HIGH,BetaBlocker,Renal,MEDIUM,MAJOR_RISK
+22,NORMAL,FATTY,Admitted,Analgesic,Liver,MEDIUM,Decongestant,CYP2C9,HIGH,MODERATE_RISK
+74,FAILURE,NORMAL,Outpatient,Antifungal,Liver_Enzyme_X,HIGH,Analgesic,CYP2C9,HIGH,SAFE
+23,LOW,FATTY,Outpatient,Antifungal,CYP2D6,LOW,Painkiller,Liver_Enzyme_X,LOW,SAFE
+54,LOW,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,Antibiotic,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+34,NORMAL,NORMAL,Outpatient,Anticoagulant,Liver,LOW,BetaBlocker,CYP2C9,MEDIUM,SAFE
+27,FAILURE,CIRRHOSIS,Admitted,Statin,Liver_Enzyme_X,LOW,Analgesic,Liver,LOW,SAFE
+75,NORMAL,CIRRHOSIS,Admitted,Statin,Liver_Enzyme_X,LOW,Beta-Lactamase Inhibitor,CYP2C9,LOW,SAFE
+42,LOW,CIRRHOSIS,Outpatient,Antifungal,Renal,HIGH,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,SAFE
+36,FAILURE,NORMAL,Admitted,BetaBlocker,CYP2C9,LOW,Anticoagulant,Renal,HIGH,MAJOR_RISK
+83,LOW,FATTY,Admitted,Analgesic,CYP2D6,MEDIUM,Statin,Liver_Enzyme_X,LOW,SAFE
+47,LOW,FATTY,Outpatient,Statin,Renal,MEDIUM,Beta-Lactamase Inhibitor,Liver_Enzyme_X,HIGH,SAFE
+40,FAILURE,NORMAL,Admitted,Antifungal,CYP3A4,HIGH,Retinoid,CYP2D6,MEDIUM,SAFE
+35,FAILURE,FATTY,Admitted,Painkiller,CYP3A4,LOW,Antibiotic,CYP3A4,LOW,SAFE
+84,LOW,NORMAL,Admitted,Analgesic,CYP2D6,LOW,BetaBlocker,Liver,MEDIUM,SAFE
+22,NORMAL,CIRRHOSIS,Admitted,Decongestant,CYP2D6,HIGH,Decongestant,CYP2C9,LOW,MODERATE_RISK
+55,NORMAL,CIRRHOSIS,Outpatient,BetaBlocker,CYP2D6,HIGH,BetaBlocker,Liver,MEDIUM,SAFE
+67,FAILURE,FATTY,Outpatient,Antifungal,CYP2D6,HIGH,BetaBlocker,CYP3A4,MEDIUM,SAFE
+46,FAILURE,CIRRHOSIS,Outpatient,Statin,Liver,LOW,BetaBlocker,Liver_Enzyme_X,MEDIUM,SAFE
+69,NORMAL,NORMAL,Outpatient,Antifungal,CYP2C9,MEDIUM,Painkiller,Liver,LOW,SAFE
+67,FAILURE,FATTY,Admitted,Antifungal,Liver_Enzyme_X,HIGH,Decongestant,CYP3A4,HIGH,MODERATE_RISK
+33,NORMAL,CIRRHOSIS,Outpatient,Painkiller,Liver_Enzyme_X,LOW,Beta-Lactamase Inhibitor,CYP2D6,MEDIUM,SAFE
+40,FAILURE,NORMAL,Admitted,Painkiller,CYP2D6,HIGH,Antibiotic,Liver,HIGH,SAFE
+72,LOW,FATTY,Admitted,Antibiotic,Renal,LOW,Beta-Lactamase Inhibitor,Liver,LOW,SAFE
+85,NORMAL,CIRRHOSIS,Admitted,Antifungal,Liver,MEDIUM,BetaBlocker,Renal,LOW,SAFE
+40,NORMAL,NORMAL,Admitted,BetaBlocker,CYP2D6,HIGH,Antibiotic,CYP2C9,HIGH,SAFE
+90,LOW,FATTY,Outpatient,BetaBlocker,CYP3A4,LOW,Retinoid,CYP3A4,MEDIUM,SAFE
+39,NORMAL,NORMAL,Outpatient,Antifungal,Liver_Enzyme_X,LOW,Statin,CYP2C9,LOW,SAFE
+41,FAILURE,NORMAL,Admitted,Statin,CYP2C9,HIGH,BetaBlocker,Liver,LOW,SAFE
+32,FAILURE,CIRRHOSIS,Outpatient,Retinoid,CYP2C9,MEDIUM,Anticoagulant,CYP3A4,MEDIUM,SAFE
+78,NORMAL,FATTY,Outpatient,Antifungal,Liver,LOW,Retinoid,CYP2C9,HIGH,SAFE
+83,NORMAL,FATTY,Outpatient,Antibiotic,Renal,MEDIUM,Decongestant,CYP2C9,LOW,MODERATE_RISK
+89,LOW,FATTY,Outpatient,Beta-Lactamase Inhibitor,Liver,MEDIUM,Painkiller,CYP3A4,HIGH,SAFE
+51,NORMAL,FATTY,Outpatient,BetaBlocker,CYP3A4,LOW,Antifungal,Renal,HIGH,SAFE
+42,LOW,FATTY,Admitted,Antifungal,CYP2C9,HIGH,Statin,CYP3A4,HIGH,SAFE
+25,NORMAL,NORMAL,Admitted,Antibiotic,CYP3A4,HIGH,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,MAJOR_RISK
+41,FAILURE,NORMAL,Admitted,Analgesic,Liver_Enzyme_X,HIGH,BetaBlocker,Renal,LOW,MAJOR_RISK
+63,FAILURE,FATTY,Admitted,Decongestant,Liver,LOW,Retinoid,Liver_Enzyme_X,LOW,MODERATE_RISK
+34,NORMAL,NORMAL,Outpatient,Analgesic,Liver_Enzyme_X,LOW,Statin,Liver,MEDIUM,SAFE
+37,FAILURE,FATTY,Admitted,Statin,Liver,LOW,Analgesic,Liver,LOW,SAFE
+27,FAILURE,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,CYP2C9,MEDIUM,Painkiller,Liver_Enzyme_X,LOW,SAFE
+64,NORMAL,CIRRHOSIS,Admitted,Statin,Liver,HIGH,Anticoagulant,CYP2D6,HIGH,MODERATE_RISK
+78,LOW,CIRRHOSIS,Admitted,Statin,CYP2C9,HIGH,Antifungal,CYP2D6,LOW,SAFE
+26,NORMAL,FATTY,Outpatient,Antifungal,CYP3A4,MEDIUM,Antifungal,CYP3A4,HIGH,MAJOR_RISK
+42,NORMAL,FATTY,Admitted,Antifungal,Liver,MEDIUM,Antifungal,CYP3A4,HIGH,SAFE
+28,FAILURE,CIRRHOSIS,Admitted,Decongestant,Liver_Enzyme_X,LOW,Antibiotic,Renal,MEDIUM,MODERATE_RISK
+52,FAILURE,FATTY,Admitted,Statin,Liver,MEDIUM,Analgesic,Renal,LOW,MAJOR_RISK
+40,FAILURE,FATTY,Admitted,Beta-Lactamase Inhibitor,Renal,LOW,Analgesic,Liver_Enzyme_X,HIGH,MAJOR_RISK
+52,NORMAL,CIRRHOSIS,Admitted,Antifungal,CYP2D6,HIGH,Analgesic,CYP3A4,LOW,SAFE
+84,FAILURE,FATTY,Outpatient,Analgesic,Liver,HIGH,Anticoagulant,Liver,HIGH,MAJOR_RISK
+74,LOW,NORMAL,Outpatient,Analgesic,Liver_Enzyme_X,MEDIUM,Anticoagulant,CYP2D6,HIGH,SAFE
+45,NORMAL,CIRRHOSIS,Outpatient,Decongestant,Renal,HIGH,Retinoid,CYP2C9,HIGH,MODERATE_RISK
+85,LOW,NORMAL,Admitted,BetaBlocker,Renal,HIGH,Analgesic,Liver,LOW,SAFE
+77,LOW,NORMAL,Outpatient,Statin,Liver,MEDIUM,Beta-Lactamase Inhibitor,Liver,LOW,SAFE
+38,LOW,CIRRHOSIS,Admitted,Retinoid,Liver,LOW,Decongestant,CYP2D6,MEDIUM,MODERATE_RISK
+48,LOW,FATTY,Admitted,Statin,CYP3A4,LOW,Antibiotic,CYP2D6,LOW,SAFE
+33,NORMAL,NORMAL,Outpatient,BetaBlocker,CYP2C9,HIGH,Decongestant,Liver_Enzyme_X,HIGH,SAFE
+83,NORMAL,FATTY,Admitted,Anticoagulant,CYP2C9,HIGH,Retinoid,CYP3A4,MEDIUM,MODERATE_RISK
+54,FAILURE,CIRRHOSIS,Outpatient,Decongestant,CYP2C9,LOW,Statin,CYP3A4,MEDIUM,MODERATE_RISK
+33,FAILURE,CIRRHOSIS,Outpatient,Decongestant,CYP3A4,LOW,Retinoid,Liver,LOW,MODERATE_RISK
+79,NORMAL,NORMAL,Admitted,Decongestant,CYP2D6,HIGH,Statin,CYP2D6,MEDIUM,MAJOR_RISK
+82,LOW,NORMAL,Admitted,Statin,Liver_Enzyme_X,LOW,Anticoagulant,Liver_Enzyme_X,HIGH,MAJOR_RISK
+24,NORMAL,NORMAL,Admitted,Painkiller,Liver_Enzyme_X,LOW,Antifungal,Renal,MEDIUM,SAFE
+42,FAILURE,NORMAL,Outpatient,Decongestant,Renal,LOW,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+80,NORMAL,NORMAL,Outpatient,Statin,CYP2C9,LOW,Antifungal,CYP3A4,HIGH,SAFE
+76,LOW,NORMAL,Admitted,Statin,Renal,MEDIUM,Antibiotic,CYP2C9,HIGH,SAFE
+40,FAILURE,NORMAL,Admitted,Analgesic,CYP2C9,MEDIUM,Antifungal,Renal,MEDIUM,MAJOR_RISK
+38,LOW,CIRRHOSIS,Admitted,BetaBlocker,CYP2C9,HIGH,Painkiller,Liver,HIGH,SAFE
+77,NORMAL,NORMAL,Admitted,Painkiller,Liver_Enzyme_X,MEDIUM,Beta-Lactamase Inhibitor,Liver,HIGH,SAFE
+63,NORMAL,FATTY,Outpatient,Statin,Renal,LOW,Analgesic,Liver_Enzyme_X,MEDIUM,SAFE
+35,FAILURE,CIRRHOSIS,Admitted,Antifungal,Renal,HIGH,Analgesic,Liver_Enzyme_X,MEDIUM,MAJOR_RISK
+48,LOW,FATTY,Outpatient,Antifungal,CYP3A4,LOW,Antifungal,Liver_Enzyme_X,LOW,SAFE
+60,FAILURE,CIRRHOSIS,Admitted,Statin,Liver_Enzyme_X,HIGH,Statin,Liver,MEDIUM,SAFE
+77,NORMAL,FATTY,Admitted,Statin,CYP3A4,LOW,Antifungal,CYP3A4,HIGH,MAJOR_RISK
+66,LOW,NORMAL,Admitted,BetaBlocker,CYP2D6,LOW,Retinoid,Renal,LOW,SAFE
+43,LOW,NORMAL,Admitted,Retinoid,CYP2D6,LOW,Anticoagulant,CYP3A4,HIGH,MODERATE_RISK
+42,NORMAL,FATTY,Outpatient,Analgesic,Renal,MEDIUM,Retinoid,Liver_Enzyme_X,LOW,SAFE
+84,FAILURE,NORMAL,Admitted,Anticoagulant,Liver,MEDIUM,BetaBlocker,CYP2D6,HIGH,MODERATE_RISK
+21,LOW,CIRRHOSIS,Admitted,Antifungal,Liver_Enzyme_X,LOW,Decongestant,CYP3A4,MEDIUM,MODERATE_RISK
+56,FAILURE,NORMAL,Outpatient,Anticoagulant,Liver_Enzyme_X,LOW,Antibiotic,Renal,LOW,MAJOR_RISK
+39,LOW,CIRRHOSIS,Admitted,Decongestant,CYP2D6,HIGH,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,MODERATE_RISK
+82,NORMAL,NORMAL,Admitted,Antibiotic,Liver,LOW,Anticoagulant,Liver_Enzyme_X,LOW,MAJOR_RISK
+86,FAILURE,CIRRHOSIS,Admitted,Decongestant,CYP2C9,HIGH,Painkiller,Renal,MEDIUM,MODERATE_RISK
+83,NORMAL,FATTY,Admitted,Beta-Lactamase Inhibitor,CYP3A4,LOW,Beta-Lactamase Inhibitor,CYP2C9,LOW,SAFE
+54,LOW,FATTY,Admitted,Anticoagulant,CYP2D6,HIGH,Analgesic,CYP3A4,LOW,MODERATE_RISK
+76,NORMAL,CIRRHOSIS,Outpatient,Decongestant,CYP3A4,LOW,Decongestant,CYP2C9,LOW,MODERATE_RISK
+43,NORMAL,CIRRHOSIS,Outpatient,Painkiller,CYP2C9,LOW,Analgesic,Renal,LOW,SAFE
+27,LOW,NORMAL,Outpatient,Analgesic,CYP2D6,MEDIUM,Painkiller,CYP2D6,MEDIUM,MODERATE_RISK
+31,LOW,CIRRHOSIS,Admitted,Antibiotic,CYP2C9,MEDIUM,Anticoagulant,CYP3A4,HIGH,MAJOR_RISK
+21,NORMAL,CIRRHOSIS,Admitted,Painkiller,CYP3A4,MEDIUM,Retinoid,Renal,LOW,SAFE
+33,LOW,FATTY,Outpatient,Analgesic,CYP3A4,HIGH,Retinoid,CYP2D6,LOW,SAFE
+42,LOW,CIRRHOSIS,Outpatient,Statin,Renal,HIGH,Decongestant,Liver,LOW,MODERATE_RISK
+28,FAILURE,FATTY,Outpatient,Statin,Liver_Enzyme_X,LOW,Retinoid,CYP3A4,LOW,SAFE
+31,FAILURE,FATTY,Outpatient,Decongestant,CYP3A4,HIGH,Antibiotic,CYP2D6,LOW,MODERATE_RISK
+45,FAILURE,FATTY,Outpatient,Anticoagulant,Liver_Enzyme_X,MEDIUM,BetaBlocker,CYP3A4,LOW,SAFE
+88,NORMAL,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,CYP2C9,MEDIUM,BetaBlocker,CYP3A4,LOW,SAFE
+29,LOW,CIRRHOSIS,Outpatient,BetaBlocker,Liver_Enzyme_X,HIGH,Beta-Lactamase Inhibitor,CYP3A4,LOW,SAFE
+87,NORMAL,NORMAL,Admitted,Retinoid,CYP3A4,LOW,Anticoagulant,CYP2D6,LOW,MODERATE_RISK
+20,FAILURE,FATTY,Admitted,BetaBlocker,CYP2C9,HIGH,Decongestant,Renal,LOW,MODERATE_RISK
+23,NORMAL,NORMAL,Outpatient,Antifungal,Liver_Enzyme_X,HIGH,Analgesic,CYP2D6,MEDIUM,SAFE
+75,LOW,FATTY,Outpatient,Statin,Renal,MEDIUM,Antifungal,Renal,MEDIUM,MODERATE_RISK
+33,FAILURE,NORMAL,Admitted,Anticoagulant,Liver,HIGH,Beta-Lactamase Inhibitor,Renal,LOW,MAJOR_RISK
+21,FAILURE,CIRRHOSIS,Admitted,Statin,Liver_Enzyme_X,MEDIUM,Antibiotic,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+41,LOW,CIRRHOSIS,Admitted,Decongestant,Liver,LOW,Anticoagulant,CYP2C9,LOW,MODERATE_RISK
+63,FAILURE,CIRRHOSIS,Admitted,Decongestant,CYP2C9,HIGH,Antifungal,Renal,MEDIUM,MODERATE_RISK
+39,NORMAL,FATTY,Outpatient,Painkiller,CYP3A4,HIGH,Antifungal,CYP2C9,MEDIUM,SAFE
+50,FAILURE,CIRRHOSIS,Admitted,Analgesic,Liver_Enzyme_X,LOW,Retinoid,CYP2D6,MEDIUM,SAFE
+80,NORMAL,FATTY,Admitted,Analgesic,CYP2D6,MEDIUM,Analgesic,CYP2C9,MEDIUM,SAFE
+84,NORMAL,NORMAL,Admitted,Beta-Lactamase Inhibitor,Liver,HIGH,Antibiotic,CYP2D6,LOW,SAFE
+89,FAILURE,NORMAL,Outpatient,Analgesic,Liver_Enzyme_X,MEDIUM,Antibiotic,Liver_Enzyme_X,HIGH,MAJOR_RISK
+77,LOW,FATTY,Outpatient,Painkiller,CYP2C9,MEDIUM,Decongestant,CYP2D6,HIGH,MODERATE_RISK
+81,LOW,FATTY,Admitted,Anticoagulant,CYP2D6,LOW,Painkiller,Renal,HIGH,MODERATE_RISK
+34,LOW,NORMAL,Admitted,Analgesic,CYP2D6,LOW,Analgesic,CYP2C9,LOW,SAFE
+43,LOW,FATTY,Admitted,Anticoagulant,CYP2D6,MEDIUM,Statin,Liver,MEDIUM,MODERATE_RISK
+89,LOW,CIRRHOSIS,Outpatient,Anticoagulant,CYP2D6,LOW,Retinoid,Renal,HIGH,SAFE
+38,FAILURE,NORMAL,Admitted,Antifungal,Renal,MEDIUM,BetaBlocker,CYP2C9,MEDIUM,MAJOR_RISK
+69,LOW,FATTY,Outpatient,Analgesic,CYP2C9,LOW,BetaBlocker,Renal,HIGH,SAFE
+52,NORMAL,NORMAL,Admitted,Antifungal,Liver,LOW,Beta-Lactamase Inhibitor,Renal,MEDIUM,SAFE
+37,LOW,FATTY,Admitted,Statin,Renal,MEDIUM,Retinoid,Liver,LOW,SAFE
+84,LOW,FATTY,Admitted,Statin,Liver_Enzyme_X,HIGH,Statin,Liver_Enzyme_X,MEDIUM,MAJOR_RISK
+26,FAILURE,NORMAL,Outpatient,Retinoid,CYP2D6,MEDIUM,BetaBlocker,CYP2D6,HIGH,MAJOR_RISK
+60,FAILURE,CIRRHOSIS,Admitted,Analgesic,Liver_Enzyme_X,HIGH,BetaBlocker,Liver,LOW,SAFE
+59,LOW,FATTY,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,LOW,Antibiotic,CYP2D6,MEDIUM,SAFE
+43,FAILURE,CIRRHOSIS,Outpatient,BetaBlocker,CYP2C9,HIGH,Decongestant,Liver_Enzyme_X,HIGH,MODERATE_RISK
+81,NORMAL,FATTY,Admitted,Beta-Lactamase Inhibitor,CYP2C9,LOW,Retinoid,CYP2C9,MEDIUM,SAFE
+43,FAILURE,NORMAL,Admitted,Anticoagulant,Renal,HIGH,Analgesic,Liver,MEDIUM,MAJOR_RISK
+31,NORMAL,FATTY,Admitted,Retinoid,CYP2D6,HIGH,Decongestant,CYP2D6,LOW,MODERATE_RISK
+61,NORMAL,CIRRHOSIS,Admitted,Antifungal,Renal,MEDIUM,Painkiller,CYP2C9,LOW,SAFE
+61,NORMAL,FATTY,Admitted,Antifungal,Renal,MEDIUM,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,SAFE
+83,NORMAL,FATTY,Admitted,Antifungal,CYP3A4,LOW,Antibiotic,Renal,HIGH,SAFE
+43,LOW,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,LOW,Analgesic,Renal,LOW,SAFE
+77,FAILURE,CIRRHOSIS,Admitted,Analgesic,Liver_Enzyme_X,HIGH,Statin,CYP3A4,MEDIUM,SAFE
+86,NORMAL,NORMAL,Admitted,Statin,Liver,MEDIUM,Statin,Liver,HIGH,MAJOR_RISK
+80,LOW,NORMAL,Outpatient,BetaBlocker,Liver,HIGH,Retinoid,CYP2C9,HIGH,SAFE
+75,FAILURE,NORMAL,Admitted,Retinoid,Renal,HIGH,Beta-Lactamase Inhibitor,CYP3A4,HIGH,MAJOR_RISK
+80,NORMAL,NORMAL,Outpatient,Antifungal,CYP2D6,MEDIUM,Anticoagulant,CYP2C9,LOW,SAFE
+43,LOW,NORMAL,Admitted,Antifungal,CYP2C9,LOW,Statin,Renal,MEDIUM,SAFE
+85,LOW,NORMAL,Admitted,Retinoid,Liver_Enzyme_X,MEDIUM,Statin,Liver,HIGH,SAFE
+83,FAILURE,NORMAL,Admitted,Analgesic,CYP2C9,LOW,Antibiotic,Liver_Enzyme_X,MEDIUM,SAFE
+36,LOW,NORMAL,Outpatient,Antibiotic,CYP3A4,HIGH,Painkiller,Liver_Enzyme_X,HIGH,SAFE
+79,NORMAL,FATTY,Admitted,Antibiotic,CYP2C9,HIGH,Beta-Lactamase Inhibitor,Liver,LOW,SAFE
+68,FAILURE,FATTY,Admitted,BetaBlocker,CYP2C9,MEDIUM,Anticoagulant,Liver_Enzyme_X,LOW,MODERATE_RISK
+29,FAILURE,CIRRHOSIS,Admitted,Statin,Liver,LOW,Decongestant,CYP3A4,MEDIUM,MODERATE_RISK
+67,LOW,CIRRHOSIS,Outpatient,Retinoid,Liver_Enzyme_X,LOW,Painkiller,CYP2C9,MEDIUM,SAFE
+44,NORMAL,NORMAL,Outpatient,Painkiller,Liver,MEDIUM,Statin,CYP2C9,LOW,SAFE
+90,LOW,FATTY,Admitted,Anticoagulant,CYP3A4,HIGH,Retinoid,Liver_Enzyme_X,LOW,MODERATE_RISK
+90,NORMAL,CIRRHOSIS,Outpatient,BetaBlocker,CYP2C9,HIGH,Retinoid,Renal,MEDIUM,SAFE
+35,FAILURE,FATTY,Outpatient,Decongestant,CYP3A4,LOW,Painkiller,CYP3A4,LOW,MODERATE_RISK
+62,NORMAL,NORMAL,Outpatient,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,Decongestant,CYP3A4,LOW,SAFE
+49,LOW,FATTY,Outpatient,Decongestant,Renal,MEDIUM,Analgesic,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+21,NORMAL,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,CYP3A4,HIGH,Antibiotic,Renal,HIGH,SAFE
+78,NORMAL,CIRRHOSIS,Admitted,Retinoid,Renal,MEDIUM,Antibiotic,Liver,MEDIUM,SAFE
+29,FAILURE,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,HIGH,Decongestant,Liver,MEDIUM,MODERATE_RISK
+58,NORMAL,CIRRHOSIS,Outpatient,Anticoagulant,CYP2D6,HIGH,BetaBlocker,CYP2C9,HIGH,SAFE
+74,NORMAL,NORMAL,Admitted,Painkiller,Renal,MEDIUM,Statin,CYP3A4,HIGH,SAFE
+83,LOW,NORMAL,Outpatient,Statin,CYP2D6,LOW,Decongestant,Liver_Enzyme_X,HIGH,MODERATE_RISK
+62,LOW,NORMAL,Admitted,Painkiller,Liver,LOW,Painkiller,Liver_Enzyme_X,LOW,SAFE
+45,LOW,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,CYP2C9,HIGH,Antibiotic,CYP3A4,HIGH,SAFE
+64,LOW,CIRRHOSIS,Admitted,Decongestant,CYP2C9,MEDIUM,Antifungal,CYP2D6,MEDIUM,MODERATE_RISK
+71,FAILURE,NORMAL,Outpatient,Antibiotic,CYP2D6,MEDIUM,Decongestant,CYP2C9,MEDIUM,MODERATE_RISK
+62,FAILURE,FATTY,Admitted,Decongestant,Liver_Enzyme_X,MEDIUM,Decongestant,Liver,LOW,MODERATE_RISK
+32,FAILURE,FATTY,Admitted,Beta-Lactamase Inhibitor,CYP2C9,LOW,Decongestant,Liver_Enzyme_X,HIGH,MODERATE_RISK
+40,LOW,FATTY,Outpatient,Statin,CYP3A4,LOW,Retinoid,CYP2D6,LOW,SAFE
+48,FAILURE,CIRRHOSIS,Admitted,Retinoid,Liver,MEDIUM,Analgesic,CYP3A4,LOW,SAFE
+33,FAILURE,FATTY,Outpatient,Decongestant,CYP3A4,LOW,Antibiotic,CYP2C9,MEDIUM,MODERATE_RISK
+67,NORMAL,FATTY,Outpatient,Decongestant,CYP3A4,MEDIUM,Decongestant,Renal,MEDIUM,MODERATE_RISK
+72,FAILURE,FATTY,Admitted,Retinoid,Liver,LOW,Painkiller,CYP2D6,HIGH,SAFE
+88,FAILURE,FATTY,Outpatient,Painkiller,Renal,MEDIUM,Decongestant,Liver_Enzyme_X,LOW,MODERATE_RISK
+87,LOW,FATTY,Admitted,Painkiller,CYP2C9,LOW,Anticoagulant,Liver,HIGH,MODERATE_RISK
+28,FAILURE,FATTY,Admitted,Statin,CYP3A4,MEDIUM,Antibiotic,CYP2D6,MEDIUM,SAFE
+67,NORMAL,FATTY,Outpatient,Beta-Lactamase Inhibitor,Liver,MEDIUM,Painkiller,Renal,LOW,SAFE
+21,FAILURE,CIRRHOSIS,Outpatient,Decongestant,Liver,HIGH,Anticoagulant,CYP2D6,LOW,MODERATE_RISK
+25,FAILURE,CIRRHOSIS,Admitted,Anticoagulant,Liver_Enzyme_X,LOW,Antibiotic,Liver_Enzyme_X,MEDIUM,MAJOR_RISK
+77,LOW,FATTY,Outpatient,Antifungal,CYP2C9,MEDIUM,Anticoagulant,CYP2C9,MEDIUM,MODERATE_RISK
+41,NORMAL,CIRRHOSIS,Outpatient,Retinoid,CYP2C9,MEDIUM,Antibiotic,CYP2C9,LOW,SAFE
+62,FAILURE,NORMAL,Admitted,BetaBlocker,CYP2D6,LOW,Statin,Renal,MEDIUM,MAJOR_RISK
+53,FAILURE,CIRRHOSIS,Admitted,Antifungal,CYP2D6,HIGH,Antibiotic,CYP2D6,LOW,MAJOR_RISK
+43,NORMAL,CIRRHOSIS,Admitted,Anticoagulant,Liver,LOW,Antibiotic,CYP2D6,LOW,MAJOR_RISK
+67,LOW,NORMAL,Outpatient,Decongestant,CYP3A4,LOW,Beta-Lactamase Inhibitor,CYP3A4,HIGH,MODERATE_RISK
+81,NORMAL,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,CYP2C9,HIGH,Analgesic,CYP3A4,LOW,SAFE
+55,LOW,CIRRHOSIS,Outpatient,Decongestant,Liver,HIGH,Anticoagulant,Renal,MEDIUM,MODERATE_RISK
+38,FAILURE,NORMAL,Outpatient,Analgesic,Renal,MEDIUM,Analgesic,CYP2C9,LOW,MAJOR_RISK
+66,FAILURE,NORMAL,Outpatient,Statin,Liver_Enzyme_X,LOW,Statin,CYP3A4,HIGH,SAFE
+42,LOW,NORMAL,Admitted,Beta-Lactamase Inhibitor,CYP2D6,LOW,Antifungal,Liver_Enzyme_X,MEDIUM,SAFE
+69,LOW,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,CYP2C9,HIGH,Antifungal,CYP2C9,LOW,MAJOR_RISK
+77,LOW,NORMAL,Outpatient,Antibiotic,Renal,LOW,Statin,CYP3A4,HIGH,SAFE
+83,NORMAL,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,Liver,MEDIUM,Analgesic,Liver,HIGH,MAJOR_RISK
+78,FAILURE,CIRRHOSIS,Admitted,Painkiller,CYP2C9,LOW,Statin,CYP2C9,LOW,SAFE
+71,LOW,CIRRHOSIS,Outpatient,Analgesic,CYP2C9,HIGH,Retinoid,Liver_Enzyme_X,LOW,SAFE
+78,FAILURE,FATTY,Admitted,Decongestant,CYP2D6,HIGH,Statin,Renal,MEDIUM,MODERATE_RISK
+79,LOW,CIRRHOSIS,Outpatient,BetaBlocker,Liver_Enzyme_X,LOW,Retinoid,CYP2C9,HIGH,SAFE
+30,FAILURE,FATTY,Admitted,Statin,CYP2D6,HIGH,Statin,CYP3A4,LOW,SAFE
+41,NORMAL,CIRRHOSIS,Outpatient,Decongestant,Renal,HIGH,Beta-Lactamase Inhibitor,CYP3A4,HIGH,MODERATE_RISK
+66,NORMAL,FATTY,Outpatient,Anticoagulant,Liver,LOW,Anticoagulant,CYP2D6,HIGH,SAFE
+90,NORMAL,NORMAL,Admitted,Anticoagulant,Liver_Enzyme_X,LOW,Antifungal,CYP3A4,LOW,MODERATE_RISK
+34,FAILURE,FATTY,Admitted,Anticoagulant,CYP2D6,MEDIUM,Antibiotic,CYP3A4,MEDIUM,MAJOR_RISK
+49,LOW,FATTY,Admitted,Antibiotic,Liver,HIGH,Anticoagulant,CYP3A4,MEDIUM,MAJOR_RISK
+26,NORMAL,NORMAL,Outpatient,Anticoagulant,CYP3A4,MEDIUM,Analgesic,CYP2D6,HIGH,SAFE
+82,NORMAL,FATTY,Outpatient,Decongestant,CYP2C9,HIGH,Beta-Lactamase Inhibitor,CYP2D6,LOW,MODERATE_RISK
+73,FAILURE,NORMAL,Admitted,Statin,Liver,LOW,Decongestant,Liver,MEDIUM,MODERATE_RISK
+20,NORMAL,FATTY,Outpatient,Antifungal,Liver,HIGH,Retinoid,Liver_Enzyme_X,MEDIUM,SAFE
+85,FAILURE,CIRRHOSIS,Outpatient,Antibiotic,CYP2D6,LOW,Antifungal,CYP3A4,LOW,SAFE
+75,LOW,FATTY,Outpatient,Analgesic,CYP2C9,HIGH,Antibiotic,CYP2D6,HIGH,SAFE
+85,LOW,CIRRHOSIS,Outpatient,Decongestant,CYP2D6,MEDIUM,Anticoagulant,Liver_Enzyme_X,HIGH,MODERATE_RISK
+66,LOW,NORMAL,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,Statin,Renal,MEDIUM,SAFE
+78,NORMAL,NORMAL,Outpatient,Anticoagulant,CYP3A4,HIGH,BetaBlocker,CYP2D6,HIGH,SAFE
+59,LOW,CIRRHOSIS,Outpatient,Anticoagulant,CYP3A4,MEDIUM,Statin,CYP3A4,MEDIUM,MODERATE_RISK
+86,FAILURE,NORMAL,Admitted,Statin,CYP2C9,HIGH,Antifungal,CYP3A4,HIGH,SAFE
+25,FAILURE,NORMAL,Admitted,Anticoagulant,CYP2D6,HIGH,Statin,Renal,HIGH,MAJOR_RISK
+78,NORMAL,NORMAL,Admitted,Analgesic,CYP3A4,HIGH,Statin,CYP3A4,MEDIUM,MAJOR_RISK
+76,NORMAL,CIRRHOSIS,Admitted,Statin,Liver,HIGH,Painkiller,CYP3A4,HIGH,SAFE
+34,NORMAL,NORMAL,Outpatient,Anticoagulant,CYP3A4,LOW,Painkiller,CYP2D6,MEDIUM,SAFE
+78,LOW,FATTY,Admitted,Painkiller,Liver_Enzyme_X,MEDIUM,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+75,LOW,NORMAL,Outpatient,Painkiller,Renal,LOW,Decongestant,Liver_Enzyme_X,HIGH,MODERATE_RISK
+33,NORMAL,NORMAL,Admitted,Beta-Lactamase Inhibitor,CYP2D6,HIGH,Decongestant,Liver,HIGH,SAFE
+54,FAILURE,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,Liver,HIGH,Decongestant,Renal,LOW,MODERATE_RISK
+60,FAILURE,NORMAL,Outpatient,Retinoid,CYP3A4,MEDIUM,Analgesic,Liver,MEDIUM,SAFE
+39,NORMAL,NORMAL,Outpatient,Decongestant,CYP3A4,MEDIUM,Antibiotic,CYP2D6,MEDIUM,SAFE
+89,FAILURE,CIRRHOSIS,Admitted,Analgesic,CYP2D6,MEDIUM,Antibiotic,CYP2C9,HIGH,SAFE
+63,LOW,CIRRHOSIS,Outpatient,Retinoid,Renal,LOW,Beta-Lactamase Inhibitor,Renal,LOW,SAFE
+30,FAILURE,NORMAL,Admitted,BetaBlocker,Liver,LOW,Anticoagulant,Liver,MEDIUM,MODERATE_RISK
+32,FAILURE,FATTY,Admitted,Antibiotic,CYP2D6,LOW,Retinoid,CYP3A4,MEDIUM,SAFE
+72,NORMAL,FATTY,Outpatient,Analgesic,Renal,HIGH,Retinoid,Renal,HIGH,MAJOR_RISK
+23,LOW,CIRRHOSIS,Outpatient,Antifungal,Renal,HIGH,Anticoagulant,CYP3A4,MEDIUM,SAFE
+40,LOW,FATTY,Admitted,Analgesic,CYP2D6,MEDIUM,Statin,CYP2C9,MEDIUM,SAFE
+65,FAILURE,CIRRHOSIS,Outpatient,Anticoagulant,Liver,HIGH,Beta-Lactamase Inhibitor,Liver,HIGH,MAJOR_RISK
+23,FAILURE,FATTY,Outpatient,Anticoagulant,Liver,MEDIUM,BetaBlocker,Renal,LOW,MAJOR_RISK
+75,LOW,NORMAL,Admitted,BetaBlocker,CYP2C9,HIGH,Antifungal,CYP3A4,MEDIUM,SAFE
+78,NORMAL,NORMAL,Admitted,Antibiotic,CYP2C9,HIGH,Anticoagulant,CYP2C9,MEDIUM,MAJOR_RISK
+69,FAILURE,CIRRHOSIS,Admitted,Retinoid,CYP3A4,LOW,Beta-Lactamase Inhibitor,CYP3A4,HIGH,MAJOR_RISK
+26,LOW,FATTY,Outpatient,Analgesic,Renal,MEDIUM,Retinoid,CYP2D6,MEDIUM,SAFE
+41,FAILURE,FATTY,Admitted,Analgesic,Liver,MEDIUM,Statin,Liver,LOW,SAFE
+90,NORMAL,NORMAL,Admitted,Painkiller,CYP2D6,HIGH,Antibiotic,Liver_Enzyme_X,HIGH,SAFE
+21,NORMAL,NORMAL,Outpatient,Anticoagulant,Liver,LOW,Anticoagulant,CYP2D6,MEDIUM,SAFE
+47,FAILURE,NORMAL,Outpatient,BetaBlocker,CYP3A4,HIGH,Analgesic,CYP2D6,MEDIUM,SAFE
+51,FAILURE,NORMAL,Outpatient,Analgesic,CYP2C9,MEDIUM,Antibiotic,Liver_Enzyme_X,HIGH,SAFE
+41,NORMAL,CIRRHOSIS,Outpatient,Statin,Liver_Enzyme_X,MEDIUM,Retinoid,Renal,HIGH,SAFE
+30,LOW,CIRRHOSIS,Admitted,Antifungal,CYP3A4,LOW,Antifungal,Renal,HIGH,SAFE
+53,FAILURE,CIRRHOSIS,Admitted,Analgesic,CYP2D6,LOW,Analgesic,CYP3A4,MEDIUM,SAFE
+72,NORMAL,CIRRHOSIS,Outpatient,Decongestant,CYP2C9,HIGH,Retinoid,Renal,MEDIUM,MODERATE_RISK
+39,NORMAL,NORMAL,Outpatient,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,Statin,CYP2D6,MEDIUM,SAFE
+25,LOW,NORMAL,Admitted,Antibiotic,Liver_Enzyme_X,LOW,Decongestant,Liver,LOW,MODERATE_RISK
+81,FAILURE,FATTY,Outpatient,Antibiotic,Liver,MEDIUM,Decongestant,CYP2D6,HIGH,MODERATE_RISK
+25,NORMAL,FATTY,Admitted,Painkiller,CYP2C9,LOW,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,SAFE
+61,NORMAL,FATTY,Outpatient,Decongestant,CYP3A4,HIGH,Painkiller,CYP2D6,MEDIUM,MODERATE_RISK
+73,FAILURE,FATTY,Admitted,Statin,Liver,MEDIUM,Retinoid,CYP2C9,MEDIUM,SAFE
+49,NORMAL,FATTY,Outpatient,Retinoid,Renal,MEDIUM,Anticoagulant,Renal,MEDIUM,MODERATE_RISK
+80,LOW,FATTY,Outpatient,Decongestant,CYP2C9,MEDIUM,Painkiller,Liver,LOW,MODERATE_RISK
+31,LOW,CIRRHOSIS,Outpatient,BetaBlocker,Renal,HIGH,Retinoid,CYP2C9,HIGH,SAFE
+34,LOW,CIRRHOSIS,Admitted,Antifungal,CYP2D6,MEDIUM,Analgesic,CYP2D6,HIGH,MAJOR_RISK
+73,NORMAL,CIRRHOSIS,Admitted,BetaBlocker,CYP2C9,HIGH,Statin,Liver_Enzyme_X,MEDIUM,SAFE
+58,NORMAL,CIRRHOSIS,Outpatient,Decongestant,Liver_Enzyme_X,HIGH,Analgesic,CYP2C9,MEDIUM,MODERATE_RISK
+76,FAILURE,FATTY,Admitted,Anticoagulant,Liver,HIGH,Statin,CYP2D6,MEDIUM,MODERATE_RISK
+50,FAILURE,CIRRHOSIS,Admitted,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,Painkiller,Liver_Enzyme_X,LOW,SAFE
+30,NORMAL,NORMAL,Admitted,BetaBlocker,Liver_Enzyme_X,LOW,Painkiller,Renal,HIGH,SAFE
+26,LOW,FATTY,Admitted,Painkiller,Renal,HIGH,Anticoagulant,Liver,LOW,MODERATE_RISK
+63,FAILURE,NORMAL,Outpatient,Painkiller,Liver_Enzyme_X,HIGH,Painkiller,Renal,LOW,MAJOR_RISK
+70,LOW,NORMAL,Outpatient,Anticoagulant,Renal,MEDIUM,Retinoid,CYP2D6,HIGH,SAFE
+74,FAILURE,CIRRHOSIS,Outpatient,Beta-Lactamase Inhibitor,CYP2D6,MEDIUM,Decongestant,Liver,LOW,MODERATE_RISK
+34,NORMAL,NORMAL,Outpatient,Antifungal,CYP2C9,LOW,BetaBlocker,CYP2D6,LOW,SAFE
+23,FAILURE,NORMAL,Admitted,BetaBlocker,Liver_Enzyme_X,HIGH,Antibiotic,Liver,LOW,SAFE
+26,NORMAL,FATTY,Outpatient,Beta-Lactamase Inhibitor,Liver,LOW,Retinoid,CYP2C9,LOW,SAFE
+33,LOW,FATTY,Outpatient,Decongestant,Liver,HIGH,Painkiller,Liver_Enzyme_X,LOW,MODERATE_RISK
+79,FAILURE,CIRRHOSIS,Outpatient,Antibiotic,Renal,LOW,Retinoid,Renal,LOW,MAJOR_RISK
+75,NORMAL,FATTY,Admitted,Decongestant,CYP2C9,LOW,Retinoid,Liver_Enzyme_X,LOW,MODERATE_RISK
+28,NORMAL,NORMAL,Admitted,Statin,Liver,MEDIUM,Anticoagulant,Liver,HIGH,MAJOR_RISK
+53,LOW,FATTY,Outpatient,Statin,CYP2C9,HIGH,Antifungal,CYP2D6,MEDIUM,SAFE
+26,LOW,NORMAL,Admitted,Painkiller,CYP2D6,MEDIUM,Statin,CYP2D6,LOW,SAFE
+49,NORMAL,NORMAL,Outpatient,BetaBlocker,CYP3A4,MEDIUM,Anticoagulant,Liver_Enzyme_X,LOW,SAFE
+40,FAILURE,FATTY,Outpatient,Beta-Lactamase Inhibitor,Renal,MEDIUM,BetaBlocker,CYP3A4,MEDIUM,MAJOR_RISK
+79,FAILURE,FATTY,Outpatient,Painkiller,CYP3A4,MEDIUM,Painkiller,Renal,LOW,MAJOR_RISK
+21,NORMAL,NORMAL,Outpatient,Analgesic,CYP3A4,LOW,Antifungal,CYP2C9,LOW,SAFE
+50,LOW,CIRRHOSIS,Outpatient,Anticoagulant,CYP2D6,MEDIUM,Beta-Lactamase Inhibitor,Renal,MEDIUM,SAFE
+58,NORMAL,NORMAL,Outpatient,Painkiller,CYP2C9,MEDIUM,Beta-Lactamase Inhibitor,CYP2C9,MEDIUM,MODERATE_RISK
+57,LOW,FATTY,Outpatient,BetaBlocker,Renal,HIGH,Anticoagulant,CYP3A4,MEDIUM,SAFE
+41,LOW,NORMAL,Outpatient,Statin,CYP2C9,LOW,Antibiotic,Liver,HIGH,SAFE
+65,FAILURE,NORMAL,Admitted,Antifungal,CYP3A4,MEDIUM,Anticoagulant,Liver_Enzyme_X,LOW,MODERATE_RISK
+37,FAILURE,FATTY,Outpatient,BetaBlocker,CYP3A4,LOW,Antifungal,Liver,MEDIUM,SAFE
+69,LOW,NORMAL,Outpatient,Decongestant,CYP2D6,LOW,Decongestant,CYP3A4,MEDIUM,MODERATE_RISK
+39,NORMAL,NORMAL,Outpatient,BetaBlocker,CYP2C9,HIGH,Decongestant,Liver,LOW,SAFE
+27,LOW,CIRRHOSIS,Outpatient,Statin,Renal,MEDIUM,Beta-Lactamase Inhibitor,Liver_Enzyme_X,MEDIUM,SAFE
+31,LOW,NORMAL,Admitted,Painkiller,CYP2C9,MEDIUM,Analgesic,CYP3A4,HIGH,SAFE
+65,LOW,CIRRHOSIS,Outpatient,Painkiller,Liver_Enzyme_X,LOW,Analgesic,Renal,LOW,SAFE
+47,FAILURE,NORMAL,Admitted,Analgesic,Liver_Enzyme_X,LOW,Painkiller,CYP2D6,LOW,SAFE
+48,LOW,FATTY,Outpatient,Statin,Renal,MEDIUM,Decongestant,CYP2C9,HIGH,MODERATE_RISK
+50,FAILURE,NORMAL,Admitted,Beta-Lactamase Inhibitor,Liver_Enzyme_X,HIGH,Antifungal,Renal,MEDIUM,MAJOR_RISK
+24,NORMAL,NORMAL,Admitted,Analgesic,Liver,HIGH,Antibiotic,CYP2D6,LOW,SAFE
+54,LOW,NORMAL,Admitted,Beta-Lactamase Inhibitor,Liver,LOW,Antifungal,Liver_Enzyme_X,LOW,SAFE
+30,LOW,NORMAL,Admitted,Analgesic,CYP2D6,HIGH,Analgesic,Renal,LOW,SAFE
+49,NORMAL,FATTY,Admitted,Beta-Lactamase Inhibitor,Liver_Enzyme_X,HIGH,Retinoid,CYP2D6,HIGH,SAFE
+39,FAILURE,CIRRHOSIS,Outpatient,Retinoid,CYP2C9,LOW,Analgesic,Renal,LOW,MAJOR_RISK
+29,NORMAL,FATTY,Outpatient,Antifungal,CYP2C9,MEDIUM,Decongestant,CYP3A4,LOW,MODERATE_RISK
+36,LOW,FATTY,Outpatient,Retinoid,Renal,HIGH,Antibiotic,Liver,HIGH,SAFE
+82,LOW,NORMAL,Outpatient,Anticoagulant,CYP2C9,HIGH,Analgesic,CYP3A4,LOW,SAFE
+89,NORMAL,CIRRHOSIS,Admitted,Statin,Liver,MEDIUM,Antifungal,CYP2D6,MEDIUM,SAFE
+73,FAILURE,NORMAL,Outpatient,Decongestant,Liver_Enzyme_X,HIGH,Analgesic,Renal,MEDIUM,MODERATE_RISK
+31,FAILURE,NORMAL,Outpatient,Antibiotic,CYP3A4,LOW,BetaBlocker,Renal,MEDIUM,MAJOR_RISK
+33,FAILURE,NORMAL,Admitted,Antibiotic,Liver_Enzyme_X,HIGH,Analgesic,Liver,HIGH,SAFE
+56,FAILURE,NORMAL,Outpatient,Analgesic,Renal,HIGH,Retinoid,Renal,MEDIUM,MAJOR_RISK
+77,LOW,FATTY,Outpatient,Beta-Lactamase Inhibitor,CYP2D6,HIGH,Antifungal,CYP2D6,MEDIUM,MAJOR_RISK
+29,LOW,NORMAL,Admitted,Anticoagulant,CYP2C9,MEDIUM,Statin,CYP3A4,LOW,MODERATE_RISK
+21,LOW,NORMAL,Admitted,Antibiotic,CYP2C9,HIGH,Retinoid,CYP3A4,HIGH,SAFE
+24,NORMAL,CIRRHOSIS,Admitted,Antibiotic,Liver_Enzyme_X,HIGH,Beta-Lactamase Inhibitor,Renal,LOW,SAFE
+65,FAILURE,NORMAL,Admitted,Anticoagulant,Liver,LOW,Anticoagulant,CYP3A4,HIGH,MODERATE_RISK
+73,NORMAL,NORMAL,Admitted,Decongestant,Renal,MEDIUM,Antifungal,CYP2D6,MEDIUM,SAFE
+21,NORMAL,NORMAL,Admitted,Painkiller,Liver,MEDIUM,Anticoagulant,Liver,HIGH,MAJOR_RISK
+66,FAILURE,NORMAL,Outpatient,Beta-Lactamase Inhibitor,Renal,MEDIUM,Antifungal,CYP2C9,LOW,MAJOR_RISK
+48,FAILURE,NORMAL,Admitted,Antifungal,CYP2D6,HIGH,Antifungal,CYP2D6,HIGH,MAJOR_RISK
+61,LOW,FATTY,Outpatient,Anticoagulant,CYP2C9,LOW,Decongestant,Renal,MEDIUM,MODERATE_RISK
+63,FAILURE,FATTY,Outpatient,Antifungal,Liver,MEDIUM,Beta-Lactamase Inhibitor,CYP2D6,MEDIUM,SAFE
+80,NORMAL,FATTY,Outpatient,Retinoid,Liver,HIGH,Antibiotic,Renal,LOW,SAFE
+45,FAILURE,FATTY,Admitted,Analgesic,Liver_Enzyme_X,HIGH,BetaBlocker,CYP2C9,MEDIUM,SAFE
+86,NORMAL,FATTY,Admitted,Painkiller,CYP2D6,MEDIUM,Antifungal,CYP2D6,HIGH,MAJOR_RISK
+69,LOW,NORMAL,Admitted,BetaBlocker,Liver_Enzyme_X,LOW,Decongestant,CYP2C9,LOW,MODERATE_RISK
+87,NORMAL,CIRRHOSIS,Admitted,Decongestant,CYP2D6,MEDIUM,Antifungal,Liver,HIGH,MODERATE_RISK
+24,FAILURE,FATTY,Outpatient,Decongestant,Liver_Enzyme_X,HIGH,Retinoid,CYP2C9,HIGH,MODERATE_RISK
+21,LOW,FATTY,Outpatient,Anticoagulant,Liver_Enzyme_X,HIGH,Anticoagulant,Renal,HIGH,SAFE
+59,NORMAL,NORMAL,Admitted,BetaBlocker,Liver_Enzyme_X,LOW,Statin,CYP3A4,LOW,SAFE
+78,FAILURE,NORMAL,Admitted,BetaBlocker,Renal,HIGH,Painkiller,CYP2C9,HIGH,MAJOR_RISK
+69,LOW,CIRRHOSIS,Outpatient,Anticoagulant,Liver_Enzyme_X,HIGH,Analgesic,CYP3A4,HIGH,SAFE
+65,LOW,FATTY,Outpatient,Decongestant,Liver_Enzyme_X,MEDIUM,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,MODERATE_RISK
+35,LOW,NORMAL,Admitted,Antifungal,Renal,LOW,Retinoid,CYP3A4,HIGH,SAFE
+60,LOW,NORMAL,Admitted,Antifungal,Liver_Enzyme_X,MEDIUM,Retinoid,CYP2C9,LOW,SAFE
+64,NORMAL,FATTY,Outpatient,BetaBlocker,CYP2C9,LOW,Beta-Lactamase Inhibitor,CYP2D6,LOW,SAFE
+48,LOW,FATTY,Outpatient,Statin,Liver_Enzyme_X,LOW,BetaBlocker,Liver_Enzyme_X,MEDIUM,SAFE
+90,FAILURE,FATTY,Outpatient,Antifungal,Liver,LOW,Beta-Lactamase Inhibitor,CYP2C9,HIGH,SAFE
+65,FAILURE,NORMAL,Outpatient,Decongestant,Liver,MEDIUM,Analgesic,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+35,FAILURE,FATTY,Admitted,Decongestant,CYP2D6,HIGH,Painkiller,CYP2D6,LOW,MODERATE_RISK
+71,LOW,CIRRHOSIS,Outpatient,Anticoagulant,Liver_Enzyme_X,HIGH,Antibiotic,CYP3A4,MEDIUM,MAJOR_RISK
+43,NORMAL,NORMAL,Admitted,Statin,Liver,HIGH,Anticoagulant,CYP2C9,HIGH,MODERATE_RISK
+75,NORMAL,FATTY,Outpatient,BetaBlocker,Liver,LOW,Antifungal,CYP3A4,LOW,SAFE
+35,NORMAL,CIRRHOSIS,Admitted,Retinoid,Renal,HIGH,Beta-Lactamase Inhibitor,CYP3A4,HIGH,SAFE
+75,FAILURE,CIRRHOSIS,Outpatient,Statin,CYP2C9,MEDIUM,Antibiotic,CYP3A4,LOW,SAFE
+35,LOW,FATTY,Outpatient,Retinoid,CYP2C9,LOW,Antibiotic,CYP2C9,LOW,SAFE
+70,NORMAL,CIRRHOSIS,Admitted,Antifungal,Renal,MEDIUM,Decongestant,Liver,LOW,MODERATE_RISK
+23,LOW,CIRRHOSIS,Admitted,Antifungal,Liver_Enzyme_X,LOW,Decongestant,CYP2D6,MEDIUM,MODERATE_RISK
+90,LOW,NORMAL,Outpatient,Decongestant,Liver,MEDIUM,Antifungal,Liver_Enzyme_X,MEDIUM,MODERATE_RISK
+63,FAILURE,FATTY,Outpatient,Statin,Renal,MEDIUM,Anticoagulant,Renal,MEDIUM,MAJOR_RISK
+28,NORMAL,FATTY,Outpatient,Painkiller,Liver,HIGH,Analgesic,CYP3A4,LOW,SAFE
+21,FAILURE,CIRRHOSIS,Admitted,BetaBlocker,CYP3A4,MEDIUM,Antifungal,CYP2D6,MEDIUM,SAFE
+29,LOW,NORMAL,Outpatient,Antifungal,CYP2D6,LOW,Analgesic,Renal,LOW,SAFE
+52,LOW,FATTY,Outpatient,Decongestant,Liver_Enzyme_X,LOW,Painkiller,CYP2C9,MEDIUM,MODERATE_RISK
+74,NORMAL,NORMAL,Outpatient,Painkiller,CYP3A4,HIGH,Antibiotic,CYP2D6,HIGH,SAFE
+29,NORMAL,FATTY,Outpatient,Retinoid,Liver_Enzyme_X,MEDIUM,Analgesic,Renal,HIGH,SAFE
+66,LOW,FATTY,Admitted,Statin,CYP2C9,HIGH,Beta-Lactamase Inhibitor,Liver,HIGH,SAFE
+39,FAILURE,NORMAL,Outpatient,Antifungal,Renal,HIGH,Decongestant,CYP2C9,LOW,MODERATE_RISK
+83,LOW,NORMAL,Admitted,Statin,CYP2C9,LOW,BetaBlocker,Liver,HIGH,SAFE
+65,NORMAL,NORMAL,Outpatient,Antifungal,Liver,MEDIUM,Painkiller,CYP2D6,LOW,SAFE
+21,NORMAL,NORMAL,Admitted,Antibiotic,Liver_Enzyme_X,HIGH,Statin,Liver,LOW,SAFE
+39,NORMAL,FATTY,Admitted,Statin,CYP3A4,MEDIUM,Statin,Renal,LOW,SAFE
+86,LOW,CIRRHOSIS,Admitted,Anticoagulant,CYP3A4,HIGH,Beta-Lactamase Inhibitor,CYP2C9,LOW,MODERATE_RISK
+62,LOW,FATTY,Admitted,Beta-Lactamase Inhibitor,Liver,HIGH,Painkiller,Renal,LOW,SAFE
+45,FAILURE,FATTY,Admitted,Anticoagulant,CYP2D6,HIGH,Antifungal,CYP2C9,HIGH,MODERATE_RISK
+26,FAILURE,NORMAL,Outpatient,Statin,CYP2C9,MEDIUM,Beta-Lactamase Inhibitor,CYP3A4,HIGH,SAFE
+84,LOW,NORMAL,Admitted,Statin,Liver_Enzyme_X,MEDIUM,Beta-Lactamase Inhibitor,Renal,MEDIUM,SAFE
+66,FAILURE,CIRRHOSIS,Admitted,Retinoid,Renal,MEDIUM,BetaBlocker,Renal,HIGH,MAJOR_RISK
+46,FAILURE,NORMAL,Admitted,Analgesic,CYP2C9,HIGH,Analgesic,Liver,HIGH,SAFE
+21,NORMAL,NORMAL,Outpatient,Decongestant,CYP2D6,HIGH,Beta-Lactamase Inhibitor,CYP2C9,MEDIUM,SAFE
+79,NORMAL,NORMAL,Admitted,Antifungal,Renal,LOW,Retinoid,CYP2D6,HIGH,SAFE
+74,NORMAL,NORMAL,Outpatient,Beta-Lactamase Inhibitor,CYP2C9,HIGH,Antibiotic,Liver,LOW,SAFE
+36,FAILURE,FATTY,Admitted,Antifungal,CYP2D6,LOW,Anticoagulant,Liver_Enzyme_X,LOW,MODERATE_RISK
+68,NORMAL,NORMAL,Outpatient,Analgesic,Liver,LOW,Painkiller,Renal,MEDIUM,SAFE
+44,NORMAL,FATTY,Outpatient,Retinoid,CYP2D6,MEDIUM,Decongestant,Liver_Enzyme_X,HIGH,MODERATE_RISK
+30,LOW,CIRRHOSIS,Outpatient,Antibiotic,CYP2D6,LOW,Beta-Lactamase Inhibitor,CYP2D6,LOW,SAFE
+57,LOW,FATTY,Outpatient,Antibiotic,Renal,LOW,Analgesic,Liver_Enzyme_X,MEDIUM,SAFE
+71,FAILURE,FATTY,Admitted,Statin,Liver,LOW,Statin,CYP2D6,HIGH,SAFE
+46,LOW,NORMAL,Outpatient,Statin,CYP2C9,MEDIUM,Decongestant,CYP3A4,HIGH,MODERATE_RISK
+75,LOW,NORMAL,Admitted,Painkiller,CYP2C9,LOW,Decongestant,CYP2D6,HIGH,MODERATE_RISK
+48,NORMAL,CIRRHOSIS,Admitted,Retinoid,CYP2C9,MEDIUM,Antibiotic,Liver,MEDIUM,SAFE
+46,LOW,CIRRHOSIS,Outpatient,Decongestant,CYP2C9,HIGH,Antifungal,CYP3A4,HIGH,MODERATE_RISK
+50,FAILURE,FATTY,Outpatient,Retinoid,CYP3A4,LOW,Retinoid,Renal,LOW,MAJOR_RISK
+71,NORMAL,CIRRHOSIS,Outpatient,Decongestant,CYP2C9,LOW,Antibiotic,Renal,MEDIUM,MODERATE_RISK
+31,NORMAL,NORMAL,Admitted,Antibiotic,CYP2D6,HIGH,Retinoid,CYP3A4,LOW,SAFE
+33,LOW,FATTY,Outpatient,Painkiller,Liver,LOW,Antibiotic,Renal,LOW,SAFE
+89,NORMAL,CIRRHOSIS,Admitted,Painkiller,Liver_Enzyme_X,HIGH,Decongestant,CYP2D6,MEDIUM,MODERATE_RISK
+70,FAILURE,NORMAL,Outpatient,Statin,Liver,MEDIUM,Decongestant,CYP2D6,MEDIUM,MODERATE_RISK
+24,FAILURE,FATTY,Admitted,Beta-Lactamase Inhibitor,CYP3A4,HIGH,Antibiotic,Liver_Enzyme_X,HIGH,SAFE
+30,LOW,NORMAL,Admitted,Antibiotic,Liver,HIGH,Antifungal,CYP2C9,LOW,SAFE
+57,FAILURE,NORMAL,Admitted,Antibiotic,Renal,MEDIUM,BetaBlocker,CYP3A4,MEDIUM,MAJOR_RISK
+39,NORMAL,CIRRHOSIS,Outpatient,Statin,Liver,LOW,Antibiotic,Liver_Enzyme_X,HIGH,SAFE
+37,LOW,NORMAL,Outpatient,Anticoagulant,CYP3A4,HIGH,Beta-Lactamase Inhibitor,CYP3A4,MEDIUM,MAJOR_RISK
+31,NORMAL,NORMAL,Outpatient,Analgesic,Liver,HIGH,BetaBlocker,CYP3A4,HIGH,SAFE
+42,FAILURE,NORMAL,Admitted,Antibiotic,CYP2C9,MEDIUM,BetaBlocker,CYP3A4,MEDIUM,SAFE
+54,FAILURE,FATTY,Outpatient,Antibiotic,CYP2C9,LOW,Statin,CYP3A4,MEDIUM,SAFE

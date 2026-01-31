@@ -1,0 +1,2 @@
+Age,Kidney,Liver,Admitted,DrugA,DrugB,AI_Prediction,Doctor_Correction,Reason
+39,LOW,NORMAL,Outpatient,Prilosec 20mg,Prilosec 20mg,MINOR,SAFE,AI flagged as risky but interactions are actually safe/acceptable for this patient

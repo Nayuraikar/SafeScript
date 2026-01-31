@@ -1,0 +1,43 @@
+.nova-landing-page {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.nova-footer {
+    background-color: #2c3e50;
+    color: #bdc3c7;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    font-size: 0.9rem;
+}
+
+.footer-links span {
+    cursor: pointer;
+}
+
+.footer-links span:hover {
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
