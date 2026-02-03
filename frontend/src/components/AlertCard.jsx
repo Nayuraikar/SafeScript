@@ -5,22 +5,33 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
   if (!breakdown) return null;
 
   const hasWarnings = breakdown.some(item => item.status !== "SAFE");
+  const hasCritical = breakdown.some(item => item.status === "CRITICAL");
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 animate-fade-in my-6">
+    <div className={`bg-white rounded-2xl shadow-xl overflow-hidden border animate-fade-in my-6 ${hasCritical ? "border-red-200 shadow-red-100" : "border-gray-100"}`}>
 
       {/* HEADER */}
-      <div className={`p-5 flex items-center justify-between ${hasWarnings ? "bg-orange-50/80 border-b border-orange-100" : "bg-emerald-50/80 border-b border-emerald-100"}`}>
+      <div className={`p-5 flex items-center justify-between ${hasCritical ? "bg-red-50/80 border-b border-red-100" :
+        hasWarnings ? "bg-orange-50/80 border-b border-orange-100" :
+          "bg-emerald-50/80 border-b border-emerald-100"
+        }`}>
         <div className="flex items-center gap-4">
-          <div className={`p-2 rounded-full ${hasWarnings ? "bg-orange-100 text-orange-600" : "bg-emerald-100 text-emerald-600"}`}>
-            {hasWarnings ? <AlertTriangle size={24} /> : <CheckCircle size={24} />}
+          <div className={`p-2 rounded-full ${hasCritical ? "bg-red-100 text-red-600" :
+            hasWarnings ? "bg-orange-100 text-orange-600" :
+              "bg-emerald-100 text-emerald-600"
+            }`}>
+            {hasCritical || hasWarnings ? <AlertTriangle size={24} /> : <CheckCircle size={24} />}
           </div>
           <div>
-            <h3 className={`font-bold text-lg ${hasWarnings ? "text-orange-900" : "text-emerald-900"}`}>
-              Safety Analysis: {medicineName}
+            <h3 className={`font-bold text-lg ${hasCritical ? "text-red-900" :
+              hasWarnings ? "text-orange-900" :
+                "text-emerald-900"
+              }`}>
+              {hasCritical ? "CRITICAL SAFETY ALERT" : hasWarnings ? `Safety Analysis: ${medicineName}` : `Safety Analysis: ${medicineName}`}
             </h3>
             <p className="text-sm text-gray-500 font-medium">
-              {hasWarnings ? "Potential interactions detected." : "No known interactions found."}
+              {hasCritical ? "Dangerous interaction detected. Override required." :
+                hasWarnings ? "Potential interactions detected." : "No known interactions found."}
             </p>
           </div>
         </div>
@@ -54,7 +65,8 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
             <div className="mt-1">
               {item.status === "SAFE" && <CheckCircle size={20} className="text-emerald-500" />}
               {item.status === "MINOR" && <Info size={20} className="text-orange-400" />}
-              {item.status === "WARNING" && <ShieldAlert size={20} className="text-red-500" />}
+              {item.status === "WARNING" && <AlertTriangle size={20} className="text-orange-500" />}
+              {item.status === "CRITICAL" && <ShieldAlert size={20} className="text-red-500 animate-pulse" />}
             </div>
 
             {/* Content */}
@@ -63,7 +75,8 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
                 <span className="font-bold text-gray-900 text-[15px]">{item.name}</span>
                 <span className={`text-[10px] font-bold px-2 py-1 rounded-full tracking-wide uppercase ${item.status === "SAFE" ? "bg-emerald-100 text-emerald-700" :
                   item.status === "MINOR" ? "bg-orange-100 text-orange-700" :
-                    "bg-red-100 text-red-700"
+                    item.status === "WARNING" ? "bg-orange-100 text-orange-700" :
+                      "bg-red-100 text-red-700"
                   }`}>
                   {item.status}
                 </span>
@@ -73,8 +86,8 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
               {item.interactions.length > 0 ? (
                 <div className="space-y-3">
                   {item.interactions.map((interaction, i) => (
-                    <div key={i} className="bg-gray-50 p-3 rounded-xl border border-gray-100/80 relative overflow-hidden group hover:border-orange-200 transition-colors">
-                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-orange-300"></div>
+                    <div key={i} className={`bg-gray-50 p-3 rounded-xl border relative overflow-hidden group transition-colors ${item.status === "CRITICAL" ? "border-red-100/80 hover:border-red-200" : "border-gray-100/80 hover:border-orange-200"}`}>
+                      <div className={`absolute left-0 top-0 bottom-0 w-1 ${item.status === "CRITICAL" ? "bg-red-400" : "bg-orange-300"}`}></div>
 
                       <div className="flex items-baseline gap-2 mb-1">
                         {interaction.conflict === item.name ? (
@@ -96,8 +109,8 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
                         </div>
                         {interaction.confidence !== undefined && (
                           <div className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${(interaction.source === "AI Service" || interaction.source === "AI Prediction")
-                              ? "bg-orange-50 text-orange-600"
-                              : "bg-emerald-50 text-emerald-600"
+                            ? "bg-orange-50 text-orange-600"
+                            : "bg-emerald-50 text-emerald-600"
                             }`}>
                             {(interaction.source === "AI Service" || interaction.source === "AI Prediction") ? "AI Confidence" : "Certainty"}: {interaction.confidence}%
                           </div>

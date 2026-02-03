@@ -1,0 +1,11 @@
+Type,Name,Email,Password,Role/Condition
+Doctor,Dr. Gregory House,house@jhh.edu,password123,Specialty: undefined
+Doctor,Dr. Kayleigh Nolan,kayleigh.nolan@mount.edu,password123,Specialty: undefined
+Doctor,Dr. Alford Jakubowski,alford.jakubowski@new.edu,password123,Specialty: undefined
+Doctor,Dr. Celine Tromp,celine.tromp@city.edu,password123,Specialty: undefined
+Doctor,Dr. Carlee Nolan,carlee.nolan@massachusetts.edu,password123,Specialty: undefined
+Patient,Adell Bergstrom,adell.bergstrom@gmail.com,password123,ID: 6f6e356e-3e40-4b98-b606-4c78336c3985
+Patient,Natalie Morar,natalie.morar@gmail.com,password123,ID: 3331d008-55ed-40be-9517-6aac0e4bfbfd
+Patient,Isai Walker,isai.walker@gmail.com,password123,ID: 8043229f-dc0c-4eea-9d3b-75cea673fae2
+Patient,Triston King,triston.king@gmail.com,password123,ID: c7732ec3-0a61-4900-8368-56f88ce939f0
+Patient,Keara Weber,keara.weber@gmail.com,password123,ID: 115a8b28-da9d-44c5-9d27-ead3f8a9bc8d

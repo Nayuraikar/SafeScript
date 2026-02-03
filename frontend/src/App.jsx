@@ -14,6 +14,8 @@ import NotificationBell from './components/NotificationBell';
 import RegisterPatientModal from './components/RegisterPatientModal';
 import { Search, ShieldAlert, Settings, Check, CheckCircle, ChevronDown, Activity, Calendar, Building2, UserPlus, LayoutDashboard, LogOut, HeartPulse } from 'lucide-react';
 import CustomSelect from './components/CustomSelect';
+import MedicineDeconstructor from './components/MedicineDeconstructor';
+import AnalyticsDashboard from './components/AnalyticsDashboard';
 
 function App() {
     // 1. UI STATE
@@ -45,6 +47,7 @@ function App() {
     const [showRegisterModal, setShowRegisterModal] = useState(false);
     const [activeAlert, setActiveAlert] = useState(null);
     const [activeTab, setActiveTab] = useState('DASHBOARD'); // 'DASHBOARD', 'PATIENTS', 'LOGS', 'SETTINGS'
+    const [doctorTab, setDoctorTab] = useState('PATIENTS'); // 'PATIENTS', 'LAB'
     const [hospitals, setHospitals] = useState([]);
     const [selectedHospital, setSelectedHospital] = useState("ALL");
 
@@ -335,7 +338,17 @@ function App() {
                             <LayoutDashboard size={20} className={activeTab === 'DASHBOARD' ? 'text-navy' : 'group-hover:text-navy transition-colors'} />
                             <div>
                                 <div className="font-bold text-[15px]">Dashboard</div>
-                                <div className="text-[11px] font-medium text-navy/60 mt-0.5">System Overview</div>
+                            </div>
+                        </button>
+
+                        <button
+                            onClick={() => setActiveTab('ANALYTICS')}
+                            className={`w-full text-left px-6 py-4 rounded-[1.2rem] transition-all duration-300 group relative flex items-center gap-4 ${activeTab === 'ANALYTICS' ? 'bg-white shadow-lg shadow-tan/20 text-navy scale-[1.02]' : 'text-navy/60 hover:bg-white/40 hover:text-navy'}`}
+                        >
+                            <Activity size={20} className={activeTab === 'ANALYTICS' ? 'text-navy' : 'group-hover:text-navy transition-colors'} />
+                            <div>
+                                <div className="font-bold text-[15px]">Safety Analytics</div>
+                                <div className="text-[11px] font-medium text-navy/60 mt-0.5">Risk Telemetry</div>
                             </div>
                         </button>
 
@@ -392,6 +405,7 @@ function App() {
 
                     <div className="flex-1 overflow-auto p-12 bg-[#FBF9F6]">
                         {activeTab === 'DASHBOARD' && <AdminDashboard />}
+                        {activeTab === 'ANALYTICS' && <AnalyticsDashboard />}
                         {activeTab === 'LOGS' && <SecurityLogs />}
                         {activeTab === 'SETTINGS' && <SystemSettings />}
                     </div>
@@ -490,6 +504,22 @@ function App() {
                             <h1 className="text-xl font-bold text-navy leading-none tracking-tight">SafeScript</h1>
                             <p className="text-[11px] text-navy/60 font-bold tracking-widest uppercase mt-1.5">Clinical AI</p>
                         </div>
+                    </div>
+
+                    {/* Navigation Tabs (Doctor) */}
+                    <div className="px-6 mb-2 grid grid-cols-2 gap-2">
+                        <button
+                            onClick={() => setDoctorTab("PATIENTS")}
+                            className={`py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${doctorTab === "PATIENTS" ? "bg-navy text-white shadow-lg" : "text-navy/40 hover:bg-white/50"}`}
+                        >
+                            Patients
+                        </button>
+                        <button
+                            onClick={() => setDoctorTab("LAB")}
+                            className={`py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${doctorTab === "LAB" ? "bg-navy text-white shadow-lg" : "text-navy/40 hover:bg-white/50"}`}
+                        >
+                            Lab
+                        </button>
                     </div>
 
                     {/* Search Pill */}
@@ -614,7 +644,9 @@ function App() {
                     {/* Soft Gradient Blob */}
                     <div className="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-gradient-to-b from-coastal/60 to-transparent rounded-full filter blur-3xl -z-10 opacity-60 pointer-events-none"></div>
 
-                    {selectedPatient ? (
+                    {doctorTab === "LAB" ? (
+                        <MedicineDeconstructor />
+                    ) : selectedPatient ? (
                         <div className="flex-1 overflow-y-auto custom-scrollbar">
                             <div className="max-w-6xl mx-auto p-10 lg:p-14">
                                 {/* Large Fluid Header */}

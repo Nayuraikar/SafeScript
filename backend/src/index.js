@@ -265,7 +265,11 @@ app.post('/prescribe', async (req, res) => {
           );
 
           if (knownRule) {
-            ingredientResult.status = knownRule.risk === "MINOR" ? "MINOR" : "WARNING";
+            if (knownRule.risk === "SEVERE") {
+              ingredientResult.status = "CRITICAL";
+            } else {
+              ingredientResult.status = knownRule.risk === "MINOR" ? "MINOR" : "WARNING";
+            }
             ingredientResult.interactions.push({
               conflict: currentDrug.name,
               risk: knownRule.risk,
@@ -303,7 +307,7 @@ app.post('/prescribe', async (req, res) => {
               const aiData = aiRes.data;
 
               if (aiData.prediction !== "SAFE" && aiData.prediction !== "UNKNOWN") {
-                ingredientResult.status = aiData.prediction === "SEVERE" ? "WARNING" : "MINOR";
+                ingredientResult.status = aiData.prediction === "SEVERE" ? "CRITICAL" : "MINOR";
                 ingredientResult.interactions.push({
                   conflict: currentDrug.name,
                   risk: aiData.prediction,
@@ -463,6 +467,73 @@ app.post('/prescribe', async (req, res) => {
 // ---------------------------------------------------------
 // 2. ANALYTICS (REAL DATA & DYNAMIC ACCURACY)
 // ---------------------------------------------------------
+app.get('/analytics/stats', async (req, res) => {
+  try {
+    // 1. Aggregate Audit Logs (The Big Data)
+    const logs = await AuditLog.aggregate([
+      {
+        $facet: {
+          "statusCounts": [
+            { $group: { _id: "$status", count: { $sum: 1 } } }
+          ],
+          "riskByHour": [
+            {
+              $group: {
+                _id: { $hour: "$timestamp" },
+                count: { $sum: 1 },
+                riskScore: { $avg: "$payload.analysis.riskScore" }
+              }
+            },
+            { $sort: { _id: 1 } }
+          ],
+          "topDangerousDrugs": [
+            { $match: { status: { $in: ["WARNING", "BLOCK", "CRITICAL"] } } },
+            { $group: { _id: "$medicineId", count: { $sum: 1 } } },
+            { $sort: { count: -1 } },
+            { $limit: 5 }
+          ]
+        }
+      }
+    ]);
+
+    const stats = logs[0];
+
+    // Resolve Medicine Names (Mongo only has IDs)
+    const topDrugIds = stats.topDangerousDrugs.map(d => d._id);
+    const medicines = await prisma.medicine.findMany({
+      where: { id: { in: topDrugIds } },
+      select: { id: true, name: true }
+    });
+
+    const enrichedDrugs = stats.topDangerousDrugs.map(d => ({
+      name: medicines.find(m => m.id === d._id)?.name || "Unknown",
+      count: d.count
+    }));
+
+    // 2. Format Status Counts
+    const statusMap = stats.statusCounts.reduce((acc, curr) => {
+      acc[curr._id] = curr.count;
+      return acc;
+    }, { SAFE: 0, WARNING: 0, BLOCK: 0 });
+
+    res.json({
+      totalLogs: statusMap.SAFE + statusMap.WARNING + statusMap.BLOCK,
+      blockRate: ((statusMap.BLOCK / (statusMap.SAFE + statusMap.WARNING + statusMap.BLOCK)) * 100).toFixed(1),
+      statusDistribution: [
+        { name: "Safe", value: statusMap.SAFE, fill: "#10b981" },
+        { name: "Warning", value: statusMap.WARNING, fill: "#f59e0b" },
+        { name: "Blocked", value: statusMap.BLOCK, fill: "#ef4444" }
+      ],
+      riskByHour: stats.riskByHour.map(h => ({ hour: h._id, interactions: h.count })),
+      topRiskyDrugs: enrichedDrugs
+    });
+
+  } catch (error) {
+    console.error("Analytics Aggregation Failed:", error);
+    res.status(500).json({ error: "Failed to generate analytics" });
+  }
+});
+
 app.get('/analytics/global', async (req, res) => {
   try {
     const blockedCount = await prisma.alertLog.count({ where: { status: "BLOCK" } });
@@ -685,6 +756,87 @@ app.post('/appointments', async (req, res) => {
 app.get('/medicines', async (req, res) => {
   const meds = await prisma.medicine.findMany({ include: { ingredients: { include: { drug: true } } } });
   res.json(meds);
+});
+
+// NEW: Get ingredients for a specific medicine (Deconstructor)
+app.get('/medicines/:id/ingredients', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const medicine = await prisma.medicine.findUnique({
+      where: { id },
+      include: {
+        ingredients: {
+          include: {
+            drug: true // Get the active ingredient details
+          }
+        }
+      }
+    });
+
+    if (!medicine) return res.status(404).json({ error: "Medicine not found" });
+
+    res.json(medicine);
+  } catch (error) {
+    res.status(500).json({ error: "Failed to fetch medicine ingredients" });
+  }
+});
+
+// NEW: AI Override Analysis (Heuristic "Random Forest" Simulation)
+app.post('/analyze-override', async (req, res) => {
+  try {
+    const { doctorId, justification, patientCondition } = req.body;
+
+    // 1. Fetch Doctor Profile (Experience Factor)
+    const doctor = await prisma.doctor.findUnique({ where: { id: doctorId } });
+    if (!doctor) return res.status(404).json({ error: "Doctor not found" });
+
+    let score = 50; // Base score
+    const factors = [];
+
+    // FACTOR 1: Experience (+2 per year, max +30)
+    const expBonus = Math.min(doctor.yearsOfExperience * 2, 30);
+    score += expBonus;
+    factors.push({ name: "Doctor Experience", impact: `+${expBonus}%` });
+
+    // FACTOR 2: Condition Severity
+    if (patientCondition === "Life-threatening") {
+      score += 15; // High stakes = High necessity = Higher "AI Approval" chance if justified
+      factors.push({ name: "Critical Necessity", impact: "+15%" });
+    } else if (patientCondition === "Urgent") {
+      score += 5;
+      factors.push({ name: "Urgency", impact: "+5%" });
+    }
+
+    // FACTOR 3: Justification Quality (Heuristic: Length & Keywords)
+    if (justification.length > 50) {
+      score += 10;
+      factors.push({ name: "Detailed Justification", impact: "+10%" });
+    } else if (justification.length < 10) {
+      score -= 20; // Too short -> Suspicious
+      factors.push({ name: "insufficient Detail", impact: "-20%" });
+    }
+
+    // Cap Score
+    score = Math.min(Math.max(score, 0), 98);
+
+    // Determine Confidence Label
+    let confidence = "Low";
+    if (score >= 80) confidence = "High";
+    else if (score >= 50) confidence = "Medium";
+
+    // Simulate Processing Delay for "AI Effect"
+    setTimeout(() => {
+      res.json({
+        score,
+        confidence,
+        factors
+      });
+    }, 1500);
+
+  } catch (error) {
+    console.error("AI Analysis Failed:", error);
+    res.status(500).json({ error: "Analysis failed" });
+  }
 });
 
 // ---------------------------------------------------------

@@ -21,6 +21,7 @@ model Doctor {
   name      String
   specialty String
   hospital  String   // "Johns Hopkins", "Mayo Clinic", etc.
+  yearsOfExperience Int @default(5) // AI Factor: Experience Level
   
   prescriptions Prescription[]
   feedback      Feedback[]     // <--- Relation Field Here
@@ -152,6 +153,10 @@ model Prescription {
   
   // (Remove the old 'active' boolean if it exists, or just ignore it. 
   // We will use 'status' from now on.)
+  
+  @@index([medicineId])
+  @@index([status])
+  @@index([patientId])
 }
 
 model Interaction {

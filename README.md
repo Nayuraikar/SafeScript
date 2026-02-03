@@ -50,12 +50,12 @@ npx prisma generate
 npx prisma db push
 
 # (Optional) Seed Initial Data
-npm run seed
+npx prisma db seed
 ```
 
 **Start the Backend:**
 ```bash
-npm start
+npx nodemon src/index.js
 # Server runs on http://localhost:3000
 ```
 
