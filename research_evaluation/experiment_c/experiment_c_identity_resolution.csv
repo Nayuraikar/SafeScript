@@ -1,0 +1,2 @@
+status,scenario,expected_status,observed_status,notes
+SOFTWARE_TEST,ambiguous product,AMBIGUOUS,AMBIGUOUS,Existing backend unit test

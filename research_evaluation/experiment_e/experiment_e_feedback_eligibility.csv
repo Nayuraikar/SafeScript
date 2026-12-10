@@ -1,0 +1,3 @@
+source,status,eligible_count,training_use,reason
+ai_service/feedback_data.csv,INELIGIBLE,0,NO,Legacy CSV has no governance review status or compatible verified context-observation contract
+Operational database,NOT_QUERIED,UNKNOWN,NO,User-modified DB excluded from research workspace

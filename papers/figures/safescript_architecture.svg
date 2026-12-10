@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" role="img" aria-labelledby="title desc">
+  <title id="title">SafeScript layered medication safety architecture</title>
+  <desc id="desc">A clinical workflow enters through the React user interface and Express backend, resolves identities, combines deterministic interaction evidence with a restricted machine learning severity estimate, evaluates patient context, aggregates decisions, records audit evidence, and sends clinician feedback through review and controlled model governance.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#486581"/></marker>
+    <style>
+      .bg{fill:#f7fafc}.title{font:700 32px system-ui,sans-serif;fill:#102a43}.sub{font:16px system-ui,sans-serif;fill:#486581}
+      .box{fill:#fff;stroke:#829ab1;stroke-width:2;rx:15}.blue{fill:#e8f1fb;stroke:#3973ac}.gold{fill:#fff4d6;stroke:#c28a1a}.green{fill:#e5f5ed;stroke:#34845a}.rose{fill:#fce8e6;stroke:#bd5148}.gray{fill:#eef2f5;stroke:#829ab1}
+      .h{font:700 18px system-ui,sans-serif;fill:#102a43}.t{font:15px system-ui,sans-serif;fill:#243b53}.s{font:13px system-ui,sans-serif;fill:#486581}.line{fill:none;stroke:#486581;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#829ab1;stroke-width:2.5;stroke-dasharray:8 7;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1500" height="900"/>
+  <text class="title" x="70" y="62">SafeScript: layered medication-safety decision support</text>
+  <text class="sub" x="70" y="92">Implementation architecture from audited source paths; model and context outputs do not establish safety or clinical effectiveness.</text>
+  <rect class="box blue" x="70" y="150" width="250" height="110"/>
+  <text class="h" x="95" y="188">Prescribing UI</text><text class="t" x="95" y="218">React / Vite</text><text class="s" x="95" y="242">Review, evidence, clinician action</text>
+  <rect class="box blue" x="390" y="150" width="280" height="110"/>
+  <text class="h" x="415" y="188">Application backend</text><text class="t" x="415" y="218">Express / Prisma</text><text class="s" x="415" y="242">Prescription workflow orchestration</text>
+  <path class="line" d="M320 205 H385"/><path class="line" d="M670 205 H725"/>
+  <rect class="box gold" x="735" y="140" width="300" height="130"/>
+  <text class="h" x="760" y="178">Identity resolution</text><text class="t" x="760" y="208">Product → ingredients → canonical drugs</text><text class="s" x="760" y="237">Unknown / ambiguous remains explicit</text>
+  <path class="line" d="M1035 205 H1085"/>
+  <rect class="box green" x="1095" y="140" width="335" height="130"/>
+  <text class="h" x="1120" y="178">Deterministic interaction evidence</text><text class="t" x="1120" y="208">Local catalogue + DDInter lookup</text><text class="s" x="1120" y="237">Evidence and severity provenance retained</text>
+  <rect class="box gold" x="1095" y="330" width="335" height="130"/>
+  <text class="h" x="1120" y="368">Restricted DDI ML service</text><text class="t" x="1120" y="398">LightGBM: MINOR / MODERATE / MAJOR</text><text class="s" x="1120" y="427">Only listed pairs; no SAFE class</text>
+  <path class="dash" d="M1260 270 V325"/>
+  <rect class="box blue" x="735" y="330" width="300" height="130"/>
+  <text class="h" x="760" y="368">Patient-specific checks</text><text class="t" x="760" y="398">Allergy, duplicate, dose/pathway rules</text><text class="s" x="760" y="427">Only supported data/rules are applied</text>
+  <path class="line" d="M900 270 V325"/>
+  <rect class="box gold" x="390" y="330" width="280" height="130"/>
+  <text class="h" x="415" y="368">Patient-context advisory</text><text class="t" x="415" y="398">Synthetic-trained context classifier</text><text class="s" x="415" y="427">Advisory; not a DDI grade</text>
+  <path class="dash" d="M530 260 V325"/>
+  <rect class="box rose" x="70" y="330" width="250" height="130"/>
+  <text class="h" x="95" y="368">Decision aggregation</text><text class="t" x="95" y="398">Severity floor + review precedence</text><text class="s" x="95" y="427">ML cannot downgrade deterministic evidence</text>
+  <path class="line" d="M1095 395 H1040"/><path class="line" d="M735 395 H675"/><path class="line" d="M390 395 H325"/>
+  <path class="line" d="M195 330 V270"/>
+  <rect class="box gray" x="70" y="560" width="620" height="145"/>
+  <text class="h" x="95" y="598">Audit and operational records</text><text class="t" x="95" y="630">SQLite / Prisma records and audit logs</text><text class="s" x="95" y="661">Decision findings, source paths, review actions, model lifecycle events</text>
+  <rect class="box gray" x="810" y="560" width="620" height="145"/>
+  <text class="h" x="835" y="598">Feedback governance</text><text class="t" x="835" y="630">Pending feedback → admin adjudication → eligible context rows</text><text class="s" x="835" y="661">Isolated candidate → evaluation gate → explicit admin deploy / rollback</text>
+  <path class="dash" d="M195 460 V555"/><path class="dash" d="M1130 460 V555"/><path class="dash" d="M690 632 H805"/>
+  <text class="s" x="70" y="790">Solid arrows: request/decision flow. Dashed arrows: advisory, audit, or governed feedback flows.</text>
+  <text class="s" x="70" y="820">Scope note: implementation and selected software tests are documented; end-to-end clinical effectiveness has not been measured.</text>
+</svg>

@@ -1,0 +1,2 @@
+status,case_type,input,result,expected,notes
+SOFTWARE_TEST,unseen drug,guaifenesin + warfarin,UNKNOWN,UNKNOWN,Existing DDI unit test; not performance evidence

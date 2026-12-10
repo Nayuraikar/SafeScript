@@ -1,0 +1,2 @@
+status,variant,n_cases,major_sensitivity,major_specificity,major_fnr,macro_f1,unknown_rate,unverified_rate,median_latency_ms,notes
+NOT_EVALUATED,,,,,,,,,,No fixed adjudicated cases

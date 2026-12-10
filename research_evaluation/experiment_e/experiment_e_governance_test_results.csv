@@ -1,0 +1,16 @@
+test,status,evidence_type,notes
+Feedback eligibility label mapping,PASSED,SOFTWARE_UNIT_TEST,Approved compatible context label mapping exercised; DDI MINOR excluded from context target
+Unauthenticated request protection,PASSED,ISOLATED_INTEGRATION,Protected feedback/API route rejects unauthenticated request
+Doctor/admin review authorization,PASSED,ISOLATED_INTEGRATION,Doctor denied review; admin review recorded in copied temporary database
+Pending feedback and review state,PASSED,ISOLATED_INTEGRATION,Submission remains pending until authorized adjudication
+Eligible feedback selection,PASSED,ISOLATED_INTEGRATION,Compatible approved context observation eligible in temporary test database
+Minimum training threshold,PASSED,ISOLATED_INTEGRATION,Configured minimum blocks candidate before enough synthetic fixture rows
+Candidate creation and non-activation,PASSED,ISOLATED_INTEGRATION,Candidate written in temporary artifact directory; not automatically activated
+Admin deployment and history,PASSED,ISOLATED_INTEGRATION,Admin deployment recorded through test runtime stub
+Rollback,PASSED,ISOLATED_INTEGRATION,Rollback restored prior model pointer in test runtime stub
+Idempotency and duplicate processing,NOT_EVALUATED,,No explicit duplicate request test identified
+Patient role request authorization,NOT_EVALUATED,,No explicit patient login/request case identified
+Rejected/pending/ineligible exclusion permutations,NOT_EVALUATED,,Complete matrix of exclusion states not separately tested
+Cross-target DDI/context isolation,PARTIAL,SOFTWARE_UNIT_TEST,DDI MINOR exclusion checked; all cross-target paths need explicit request-level assertions
+Evaluation failure blocks deployment,NOT_EVALUATED,,No explicit failing candidate evaluation integration case
+Unauthorized deployment and rollback,NOT_EVALUATED,,No explicit request-level negative cases identified

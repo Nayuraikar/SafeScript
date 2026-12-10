@@ -1,0 +1,5 @@
+endpoint,unauthenticated,doctor,patient,admin,status
+feedback submit,EXPECTED_DENY_401,TESTED_ALLOW,NOT_TESTED,NOT_APPLICABLE,Integration verifies unauthenticated rejection and doctor workflow
+feedback review,EXPECTED_DENY_401,TESTED_DENY_403,NOT_TESTED,TESTED_ALLOW,Integration verifies role boundary and recorded admin review
+candidate deploy,EXPECTED_DENY_401,NOT_TESTED,NOT_TESTED,TESTED_ALLOW,Temporary runtime stub; production deployment not performed
+candidate rollback,EXPECTED_DENY_401,NOT_TESTED,NOT_TESTED,TESTED_ALLOW,Temporary runtime stub; restores test baseline only

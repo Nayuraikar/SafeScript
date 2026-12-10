@@ -9,7 +9,7 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
   const hasReview = breakdown.some(item => item.status === "REVIEW_REQUIRED");
 
   return (
-    <div className={`bg-white rounded-2xl shadow-xl overflow-hidden border animate-fade-in my-6 ${
+    <div className={`my-6 flex max-h-[calc(100vh-2rem)] max-h-[calc(100dvh-2rem)] min-h-0 flex-col overflow-hidden rounded-2xl border bg-white shadow-xl animate-fade-in ${
       hasCritical ? "border-red-200 shadow-red-100" :
       hasReview ? "border-violet-200 shadow-violet-100" :
       hasWarnings ? "border-orange-200" : "border-gray-100"
@@ -73,7 +73,7 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
       </div>
 
       {/* BODY */}
-      <div className="p-6 space-y-6">
+      <div className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain p-6">
         {breakdown.map((item, idx) => (
           <div key={idx} className="flex items-start gap-4">
             {/* Status Icon */}
@@ -153,7 +153,7 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
       </div>
 
       {/* FOOTER ACTIONS */}
-      <div className="p-4 bg-white/50 border-t border-tan/20 flex justify-between items-center gap-3">
+      <div className="sticky bottom-0 z-10 flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-tan/20 bg-white p-4">
         <button
           onClick={onCancel}
           className="px-5 py-2.5 text-navy/60 font-bold hover:bg-tan/20 hover:text-navy rounded-xl transition-all"
@@ -162,12 +162,12 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
         </button>
 
         {hasWarnings ? (
-          <div className="flex gap-3">
+          <div className="flex min-w-0 flex-1 flex-wrap justify-end gap-2 sm:gap-3">
             {/* Give Feedback - for false positives */}
             {onFeedback && (
               <button
                 onClick={onFeedback}
-                className="px-5 py-2.5 bg-coastal text-navy font-bold rounded-xl hover:bg-coastal/80 shadow-lg shadow-coastal/20 transition-all transform active:scale-95 flex items-center gap-2"
+                className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-coastal px-3 py-2.5 text-sm font-bold text-navy shadow-lg shadow-coastal/20 transition-all hover:bg-coastal/80 active:scale-95 sm:flex-none sm:px-5 sm:text-base"
               >
                 <CheckCircle size={18} /> Give Feedback
               </button>
@@ -176,14 +176,14 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
             {onEmergency && (
               <button
                 onClick={onEmergency}
-                className="px-5 py-2.5 bg-blush text-white font-bold rounded-xl hover:bg-blush/80 shadow-lg shadow-blush/20 transition-all transform active:scale-95 flex items-center gap-2"
+                className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-blush px-3 py-2.5 text-sm font-bold text-white shadow-lg shadow-blush/20 transition-all hover:bg-blush/80 active:scale-95 sm:flex-none sm:px-5 sm:text-base"
               >
                 <AlertTriangle size={18} /> Emergency Override
               </button>
             )}
             <button
               onClick={onOverride}
-              className="px-5 py-2.5 bg-navy text-white font-bold rounded-xl hover:bg-black shadow-lg shadow-navy/20 transition-all transform active:scale-95 flex items-center gap-2"
+              className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-3 py-2.5 text-sm font-bold text-white shadow-lg shadow-navy/20 transition-all hover:bg-black active:scale-95 sm:flex-none sm:px-5 sm:text-base"
             >
               Prescribe Anyway <span className="text-white/40">→</span>
             </button>

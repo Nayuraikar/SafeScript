@@ -1,0 +1,11 @@
+stage,implementation_status,execution_status,evidence
+Feedback submission,IMPLEMENTED,TESTED_ISOLATED,Integration API test; temporary database copy
+Pending review defaults,IMPLEMENTED,TESTED_ISOLATED,Submission state asserted before adjudication
+Admin adjudication,IMPLEMENTED,TESTED_ISOLATED,Doctor denied; admin review recorded
+Target/eligibility filtering,IMPLEMENTED,PARTIAL_TESTED,Eligible compatible context observation and DDI MINOR exclusion tested
+Minimum threshold,IMPLEMENTED,TESTED_ISOLATED,Configured minimum blocked insufficient fixture count
+Isolated candidate,IMPLEMENTED,TESTED_ISOLATED,Candidate files confined to temporary artifact directory
+Candidate evaluation gate,IMPLEMENTED,PARTIAL_TESTED,Threshold/gate behavior exercised; explicit failing-evaluation case pending
+Explicit admin deployment,IMPLEMENTED,TESTED_ISOLATED,Admin approval route exercised against stub AI runtime
+Deployment history and rollback,IMPLEMENTED,TESTED_ISOLATED,History and restoration exercised in temporary test setup
+Idempotent duplicate processing,IMPLEMENTED,NOT_TESTED,Explicit duplicate submission test pending

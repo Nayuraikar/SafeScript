@@ -1,0 +1,45 @@
+/Users/nayana/Desktop/projects/SafeScript/ai_service/ddi_model/ddi-20261208-ed1d56da32967755/ddi_service.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/nayana/Desktop/projects/SafeScript/ai_service/ddi_model/ddi-20261208-ed1d56da32967755/manifest.json' mode='r' encoding='UTF-8'>
+  man = json.load(open(os.path.join(art_dir, "manifest.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/nayana/Desktop/projects/SafeScript/ai_service/venv/lib/python3.12/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator IsotonicRegression from version 1.6.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/Users/nayana/Desktop/projects/SafeScript/ai_service/ddi_model/ddi-20261208-ed1d56da32967755/ddi_service.py:21: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/nayana/Desktop/projects/SafeScript/ai_service/ddi_model/ddi-20261208-ed1d56da32967755/thresholds.json' mode='r' encoding='UTF-8'>
+  th = json.load(open(os.path.join(art_dir, "thresholds.json"))); self.thr, self.classes = th["major_threshold"], th["classes"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_feature_dimensions_match_exported_booster (test_ddi.DDIModelTests.test_feature_dimensions_match_exported_booster) ... ok
+test_known_major_pair (test_ddi.DDIModelTests.test_known_major_pair) ... ok
+test_model_has_no_safe_class (test_ddi.DDIModelTests.test_model_has_no_safe_class) ... ok
+test_unknown_drug_is_never_safe (test_ddi.DDIModelTests.test_unknown_drug_is_never_safe) ... ok
+test_version_and_vocabulary (test_ddi.DDIModelTests.test_version_and_vocabulary) ... ok
+test_every_manifest_artifact_matches_sha256 (test_ddi.ManifestIntegrityTests.test_every_manifest_artifact_matches_sha256) ... ok
+/Users/nayana/Desktop/projects/SafeScript/ai_service/ddi_model/ddi-20261208-ed1d56da32967755/ddi_service.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/nayana/Desktop/projects/SafeScript/ai_service/ddi_model/ddi-20261208-ed1d56da32967755/manifest.json' mode='r' encoding='UTF-8'>
+  man = json.load(open(os.path.join(art_dir, "manifest.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/nayana/Desktop/projects/SafeScript/ai_service/venv/lib/python3.12/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator IsotonicRegression from version 1.6.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/Users/nayana/Desktop/projects/SafeScript/ai_service/ddi_model/ddi-20261208-ed1d56da32967755/ddi_service.py:21: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/nayana/Desktop/projects/SafeScript/ai_service/ddi_model/ddi-20261208-ed1d56da32967755/thresholds.json' mode='r' encoding='UTF-8'>
+  th = json.load(open(os.path.join(art_dir, "thresholds.json"))); self.thr, self.classes = th["major_threshold"], th["classes"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_alias_aspirin_is_normalised (test_ddi.ServiceEndpointTests.test_alias_aspirin_is_normalised) ... ok
+test_alias_paracetamol_is_normalised (test_ddi.ServiceEndpointTests.test_alias_paracetamol_is_normalised) ... ok
+test_authorised_context_reload_uses_separate_candidate_and_pointer (test_ddi.ServiceEndpointTests.test_authorised_context_reload_uses_separate_candidate_and_pointer) ... ok
+test_batch_preserves_order (test_ddi.ServiceEndpointTests.test_batch_preserves_order) ... ok
+test_context_endpoint_contract (test_ddi.ServiceEndpointTests.test_context_endpoint_contract) ... ok
+test_health_reports_bundle (test_ddi.ServiceEndpointTests.test_health_reports_bundle) ... ok
+test_inference_exception_returns_unknown (test_ddi.ServiceEndpointTests.test_inference_exception_returns_unknown) ... ok
+test_model_failure_returns_unknown_and_unavailable_health (test_ddi.ServiceEndpointTests.test_model_failure_returns_unknown_and_unavailable_health) ... ok
+test_order_invariance_matches_exported_self_test (test_ddi.ServiceEndpointTests.test_order_invariance_matches_exported_self_test) ... ok
+test_uncovered_drug_returns_unknown (test_ddi.ServiceEndpointTests.test_uncovered_drug_returns_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.333s
+
+OK
+⏳ Loading context AI brain...
+✅ Context AI model loaded: ai_brain.pkl
+⏳ Loading DDI LightGBM bundle...
+✅ DDI model loaded: ddi-20261208-ed1d56da32967755 (1412 drugs, threshold=0.15)
+❌ DDI inference error for warfarin+ibuprofen: internal diagnostic
+DDI_EXIT=0

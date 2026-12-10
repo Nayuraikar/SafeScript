@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc">
+  <title id="title">Macro-F1 results by study and split definition</title>
+  <desc id="desc">A contextual comparison of published KITE-DDI values and SafeScript's fresh research candidate. The benchmarks use different datasets and label taxonomies, so the plotted values are not a head-to-head comparison.</desc>
+  <rect width="1200" height="690" fill="#ffffff"/>
+  <text x="80" y="48" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#14213d">Macro-F1 across reported split settings</text>
+  <text x="80" y="78" font-family="Arial, sans-serif" font-size="15" fill="#4b5563">Cross-study context only: DrugBank event classes (KITE-DDI) versus DDInter severity classes (SafeScript)</text>
+  <g stroke="#d7dde5" stroke-width="1">
+    <line x1="120" y1="560" x2="1110" y2="560"/><line x1="120" y1="464" x2="1110" y2="464"/><line x1="120" y1="368" x2="1110" y2="368"/><line x1="120" y1="272" x2="1110" y2="272"/><line x1="120" y1="176" x2="1110" y2="176"/><line x1="120" y1="80" x2="1110" y2="80"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="end">
+    <text x="108" y="565">0.0</text><text x="108" y="469">0.2</text><text x="108" y="373">0.4</text><text x="108" y="277">0.6</text><text x="108" y="181">0.8</text><text x="108" y="85">1.0</text>
+  </g>
+  <text x="35" y="330" transform="rotate(-90 35 330)" font-family="Arial, sans-serif" font-size="15" fill="#334155">Macro-F1</text>
+  <g stroke="#fff" stroke-width="2">
+    <rect x="245" y="236.3" width="92" height="323.7" rx="6" fill="#1769aa"/><rect x="444" y="314.3" width="92" height="245.7" rx="6" fill="#1769aa"/><rect x="643" y="528.5" width="92" height="31.5" rx="6" fill="#1769aa"/>
+    <rect x="337" y="232.0" width="92" height="328.0" rx="6" fill="#d97706"/><rect x="536" y="265.6" width="92" height="294.4" rx="6" fill="#d97706"/><rect x="735" y="311.2" width="92" height="248.8" rx="6" fill="#d97706"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#14213d" text-anchor="middle">
+    <text x="291" y="225">0.6744</text><text x="490" y="303">0.5118</text><text x="689" y="517">0.0657</text>
+    <text x="383" y="221">0.6826</text><text x="582" y="254">0.6133</text><text x="781" y="300">0.5184</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="14" fill="#334155" text-anchor="middle">
+    <text x="337" y="590">Evaluation / random*</text><text x="536" y="590">U1 / one unseen*</text><text x="735" y="590">U2 / both unseen*</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#475569">
+    <rect x="850" y="150" width="17" height="17" rx="3" fill="#1769aa"/><text x="877" y="164">KITE-DDI, published (Table 5)</text>
+    <rect x="850" y="181" width="17" height="17" rx="3" fill="#d97706"/><text x="877" y="195">SafeScript, fresh LightGBM candidate</text>
+  </g>
+  <text x="120" y="625" font-family="Arial, sans-serif" font-size="13" fill="#475569">* Labels are visually paired for orientation only. KITE Evaluation is not established as a random 80/20 split. U1/U2 share broad unseen-drug concepts,</text>
+  <text x="120" y="646" font-family="Arial, sans-serif" font-size="13" fill="#475569">but the datasets, event/severity labels, split construction and sample composition differ. Do not interpret these bars as relative performance.</text>
+</svg>

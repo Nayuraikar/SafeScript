@@ -789,8 +789,8 @@ function App() {
 
                                     {/* Action Panel (Right - Floating Glass) */}
                                     <div className="col-span-12 lg:col-span-5 relative">
-                                        <div className="sticky top-8">
-                                            <div className="bg-white/80 backdrop-blur-xl p-8 rounded-[2rem] shadow-2xl shadow-cyan-900/10 border border-white/50 relative overflow-hidden">
+                                        <div className="sticky top-4 max-h-[calc(100vh-2rem)] max-h-[calc(100dvh-2rem)] min-h-0 overflow-y-auto overscroll-contain">
+                                            <div className="bg-white/80 backdrop-blur-xl p-5 sm:p-8 rounded-[2rem] shadow-2xl shadow-cyan-900/10 border border-white/50 relative overflow-hidden">
                                                 {/* Decor */}
                                                 <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-400/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
 

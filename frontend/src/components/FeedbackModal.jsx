@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 
 export default function FeedbackModal({ alert, onClose, onSubmit }) {
   const isSafeOverride = alert?.isSafeOverride;
@@ -27,11 +28,12 @@ export default function FeedbackModal({ alert, onClose, onSubmit }) {
       ? "Report False Positive"
       : "Teach the AI";
 
-  return (
-    <div className="fixed inset-0 bg-navy/20 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-      <div className="bg-white rounded-2xl shadow-xl max-w-lg w-full p-8 border border-white/50">
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-navy/20 p-3 backdrop-blur-sm animate-fade-in sm:p-4" style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))', paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
+      <div role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title" className="flex w-full max-w-lg min-h-0 max-h-[calc(100vh-1.5rem)] max-h-[calc(100dvh-1.5rem)] flex-col overflow-hidden rounded-2xl border border-white/50 bg-white shadow-xl sm:max-h-[calc(100vh-2rem)] sm:max-h-[calc(100dvh-2rem)]">
+        <div className="shrink-0 px-5 pt-6 sm:px-8 sm:pt-8">
         <h2 className="text-2xl font-bold text-navy mb-2 tracking-tight">
-          {title}
+          <span id="feedback-modal-title">{title}</span>
         </h2>
 
         <p className="text-navy/60 mb-8 text-sm leading-relaxed">
@@ -53,7 +55,9 @@ export default function FeedbackModal({ alert, onClose, onSubmit }) {
             </>
           )}
         </p>
+        </div>
 
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4 sm:px-8">
         {/* Correction Selection */}
         <div className="mb-4">
           <label className="block text-sm font-bold text-gray-700 mb-2">What is the ACTUAL risk?</label>
@@ -85,8 +89,10 @@ export default function FeedbackModal({ alert, onClose, onSubmit }) {
           ></textarea>
         </div>
 
+        </div>
+
         {/* Buttons */}
-        <div className="flex justify-end gap-3">
+        <div className="sticky bottom-0 z-10 flex shrink-0 flex-wrap justify-end gap-3 border-t border-tan/20 bg-white px-5 py-4 sm:px-8">
           <button
             onClick={onClose}
             className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium"
@@ -102,6 +108,7 @@ export default function FeedbackModal({ alert, onClose, onSubmit }) {
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

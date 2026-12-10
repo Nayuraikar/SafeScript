@@ -1,0 +1,2 @@
+property,deterministic_severity,model_severity,expected,verified_by,clinical_evidence
+Preserve deterministic MAJOR,MAJOR,MINOR,MAJOR,backend/test/engine.test.js,NOT_APPLICABLE_SOFTWARE_TEST

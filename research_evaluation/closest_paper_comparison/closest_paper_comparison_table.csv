@@ -1,0 +1,15 @@
+capability,KITE_DDI,SafeScript_status,evidence_level,comparison
+DDI prediction architecture,Transformer plus convolutional block plus KG self-attention plus MLP,LightGBM severity candidate,Research candidate measured,Distinct standalone prediction architectures
+Molecular representation,Canonicalized and randomized paired SMILES token sequences,"Physicochemical descriptors; SVD fingerprint and ATC pair features",Source and artifact audited,No representation equivalence
+Knowledge graph usage,DRKG TransE embeddings are integrated,No KG feature in DDI classifier,Verified absent from current DDI pipeline,Method difference
+Drug identity resolution,Dataset-level SMILES/drug entity handling,Brand/product ingredient resolution and ambiguity states,Source inspected and unit-tested,Workflow-level capability not represented in KITE benchmark
+Deterministic interaction lookup,Not part of described KITE model,DDInter/local deterministic lookup in safety orchestration,Implemented and source audited,Not a classifier metric
+Patient-context awareness,None in KITE DDI task,Advisory classifier plus deterministic context checks,Implemented; model trained on synthetic labels,Unvalidated for clinical accuracy
+Severity-preserving decision logic,Event-class prediction,Deterministic severity floor; ML cannot downgrade,Source and regression behavior verified,No end-to-end adjudicated outcome measure
+Unknown/unverified handling,Not reported as a workflow capability,"Explicit UNKNOWN/UNVERIFIED states; no interaction absence treated as safe",Source inspected,No clinical impact estimate
+Clinician feedback,Not reported,Review and adjudication workflow,Backend tests cover core path,Software capability only
+Controlled candidate retraining,Not described,Eligible feedback gate and isolated candidate path,Core paths tested; negative matrix partly incomplete,No claim of model improvement
+Model approval and rollback,Not described,Explicit admin deployment and rollback controls,Tested against temporary test database/artifact path,Governance behavior not comparative efficacy
+Prescribing workflow integration,Standalone event prediction pipeline,Integrated into prescribing safety orchestration,"Source audit; no full clinician case evaluation",Integration claimed as implementation; benefit unmeasured
+Explainability and evidence traceability,SMILES/KG model inputs; no prescribing evidence trail comparable to SafeScript described,Deterministic evidence/source retained in interaction response paths,Source inspected,Traceability completeness not independently adjudicated
+Generalization to unseen drugs,U1 and U2 inductive splits reported,"Random; one-unseen; both-unseen candidate benchmarks",Research-only measured,"High-level cold-start concepts overlap; datasets and protocols differ"

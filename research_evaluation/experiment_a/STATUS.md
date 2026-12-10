@@ -1,0 +1,7 @@
+# Experiment A status: DDI benchmark
+
+**Status: active bundle not reproducible; isolated candidate benchmark executed separately.** The eight DDInter exports reconcile to the bundle's 90,350 unique pairs. Manifest pair count indicates the active model trained on the full table, so applying it to any newly sampled rows would be contaminated. Its exact historical split IDs and original training recipe are absent. The separate runner fits fresh research candidates on explicit test splits; results are for those candidates only and are recorded in the CSV files.
+
+Split rules: stratified 80/20 unordered-pair split (seed 20261211); 20% held-out vocabulary for one-unseen cases, with train pairs containing neither held-out drug and test pairs containing exactly one; both-unseen test pairs contain two held-out drugs while training pairs contain neither. Cross-boundary pairs are excluded in the latter setting. Checks assert no unordered-pair overlap and verify unseen-drug counts. The saved feature representation includes unsupervised SVD over the full drug vocabulary, a transductive exposure limitation. Candidate probabilities are uncalibrated, and multiclass decisions use argmax. Pair-bootstrap intervals are descriptive and do not capture drug clustering.
+
+The active model's requested external/generalization scores remain unavailable. Fresh candidate scores are not labeled as active-model results. See `../limitations/EXPERIMENT_BLOCKERS.md`.

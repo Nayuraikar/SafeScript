@@ -1,0 +1,21 @@
+dimension,KITE-DDI,SafeScript,alignment_assessment,evidence_or_caveat
+Dataset source,DrugBank DDI datasets db1/db2,DDInter-derived CSV exports,No,Distinct data collection and interaction curation
+Drug count,572 db1; 1258 prose/1254 Table 1 db2,1402 drugs in labeled pairs; artifact vocabulary 1412,No,Paper has internal db2 drug-count discrepancy
+Pairs,37264 db1; 325539 db2,90350 unique supported-severity unordered pairs,No,Published KITE split counts do not fully reconcile to totals
+Labels,65 or 100 interaction event classes,3 severity classes MINOR MODERATE MAJOR,No,No safe event-to-severity mapping; labels must not be invented
+Random/evaluation,"Table 5 Evaluation; paper discusses validation but does not specify random holdout recipe",Explicit random pair 80/20,No,Evaluation label is not enough to claim split equivalence
+U1,One member of each test pair is unseen from training,One unseen drug holdout; 1065 drug identity overlap at pair endpoints overall and 280 heldout drugs,Partial concept only,"Same broad cold-start idea; partitions; dataset; class space and construction differ"
+U2,Both members of each test pair are unseen from training,Both unseen holdout; zero train/test drug overlap,Partial concept only,Same broad cold-start idea; SafeScript excludes 27331 cross-boundary pairs
+Training set and test size,"Paper Table 1 reports training/U1/U2 counts but protocol and arithmetic are unclear; evaluation size absent",Exact candidate train/test counts recorded for each split,No,Not possible to align sample count/aggregation reliably
+Molecular features,Canonicalized/randomized paired SMILES tokens,10 drug descriptors + 64 SVD fingerprint components + 8 ATC features per drug; symmetric 246 pair features,No,Different representation and learning assumptions
+Knowledge graph,DRKG triples embedded with PyKEEN TransE,No KG in current DDI classifier,No,KITE uses graph-derived 400D per drug vectors
+Model architecture,Transformer encoder + residual CNN + DRKG embedding self-attention + MLP,LightGBM multiclass candidate,No,Fresh research candidate only
+Evaluation metrics,"Accuracy; F1 (Table 4 averaging unspecified); AUPR; ROC-AUC; Table 5 macro/weighted precision/recall/F1 and MCC","Accuracy; macro-F1; weighted-F1; precision/recall; one-vs-rest ROC-AUC/AUPR",Not directly rankable,Metric names overlap but label sets and prevalence differ
+Per-class recall,Not reported in cited summary tables,Available for SafeScript Minor Moderate Major,No,No class-to-class recall mapping
+Calibration/decision policy,Softmax output; paper describes automatic thresholding in parts,Research candidate uncalibrated argmax; deployed model uses separate calibrated threshold behavior,No,Do not mix candidate metrics with deployed policy
+Identity resolution,DrugBank molecule/SMILES matching for dataset preparation; no prescribing product resolver described,Name/alias/catalogue/product ingredient resolution,No,Workflow identity task differs from benchmark entity representation
+Deterministic interaction lookup,Not a stated architecture layer,Implemented DDInter/local deterministic lookup,No,SafeScript implementation feature; case-level benefit not measured
+Patient context,Not modeled,Advisory model plus deterministic checks; classifier data synthetic,No,No clinical context accuracy evidence
+Severity-preserving logic,Event classifier,Deterministic maximum severity cannot be downgraded by model,No,Source/regression property; not a comparable model metric
+Unknown/unverified drug handling,Not evaluated as a prescribing workflow behavior,Unknown and unverified states; absence not treated as safe,No,Requires adjudicated workflow cases to quantify
+Clinician feedback and governance,Not described,"Review/adjudication; eligibility filters; isolated candidate training; explicit approval and rollback paths; selected software tests",No,Operational governance capability; not DDI model accuracy

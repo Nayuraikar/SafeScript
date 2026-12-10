@@ -1,0 +1,47 @@
+{
+  "seed": 20261211,
+  "unique_pairs": 90350,
+  "class_counts": {
+    "Moderate": 66840,
+    "Major": 19131,
+    "Minor": 4379
+  },
+  "n_drugs": 1402,
+  "source_files": [
+    {
+      "path": "Dataset/ddinter_downloads_code_A.csv",
+      "sha256": "a22ca451d2b755ca2331886f7e00540c86f555f9f55704a59a19c691251f52e0"
+    },
+    {
+      "path": "Dataset/ddinter_downloads_code_B.csv",
+      "sha256": "76de5115a55587f0e822e1096b684fd3ddde058fbefcbb19896df58820ace130"
+    },
+    {
+      "path": "Dataset/ddinter_downloads_code_D.csv",
+      "sha256": "c0627ec39965dbe27829e4934cd20d71eb079f4e373287678737bba9423a306a"
+    },
+    {
+      "path": "Dataset/ddinter_downloads_code_H.csv",
+      "sha256": "f0f925f0ba1ee68c4668d3e7a6732719b34623b22a0f5d017f9090e59f63c88e"
+    },
+    {
+      "path": "Dataset/ddinter_downloads_code_L.csv",
+      "sha256": "f54f4486cc00344f8c86508c31c2ca3fad6d1d37ec3af5bcf609b4bbda5507ef"
+    },
+    {
+      "path": "Dataset/ddinter_downloads_code_P.csv",
+      "sha256": "83f8c0edb20d09ef29b8500b48f9623e208379525688ade9e70a7df2d8749d55"
+    },
+    {
+      "path": "Dataset/ddinter_downloads_code_R.csv",
+      "sha256": "1c39c3d4a6e41659b7a988538d7f363867592abc6f41a815de8746f6e2150574"
+    },
+    {
+      "path": "Dataset/ddinter_downloads_code_V.csv",
+      "sha256": "353973fb300453946aea95733e8fb52338e4b59426d2ce6ca318363d4f84f10a"
+    }
+  ],
+  "label_conflicts": 0,
+  "reverse_duplicates_removed": 31060,
+  "candidate_note": "Fresh research-only models fitted on disjoint train splits. Deployed bundle is excluded because manifest indicates training on these same 90,350 labeled pairs; it cannot be scored on them without leakage."
+}

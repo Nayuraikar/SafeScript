@@ -1,0 +1,4 @@
+split,seed,train_pairs,test_pairs,unordered_pair_overlap,train_drugs,test_drugs,drug_overlap,class_distribution_train,class_distribution_test,heldout_drug_count,excluded_cross_boundary_pairs
+random_pair_80_20,20261211,72280,18070,0,1396,1334,1328,"{""Minor"": 3503, ""Moderate"": 53472, ""Major"": 15305}","{""Minor"": 876, ""Moderate"": 13368, ""Major"": 3826}",NA,0
+one_unseen_drug_20pct_holdout,20261211,59928,27326,0,1118,1344,1065,"{""Minor"": 2834, ""Moderate"": 44029, ""Major"": 13065}","{""Minor"": 1381, ""Moderate"": 20427, ""Major"": 5518}",280,0
+both_unseen_drugs_20pct_holdout,20261211,59928,3091,0,1118,263,0,"{""Minor"": 2834, ""Moderate"": 44029, ""Major"": 13065}","{""Minor"": 164, ""Moderate"": 2379, ""Major"": 548}",280,27331
