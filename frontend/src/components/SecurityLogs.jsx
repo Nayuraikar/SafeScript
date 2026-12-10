@@ -6,10 +6,6 @@ export default function SecurityLogs() {
     const [loading, setLoading] = useState(true);
     const [filter, setFilter] = useState('ALL'); // ALL, ALERT, OVERRIDE
 
-    useEffect(() => {
-        fetchLogs();
-    }, []);
-
     const fetchLogs = async () => {
         try {
             const res = await fetch('http://localhost:3000/admin/logs');
@@ -21,6 +17,11 @@ export default function SecurityLogs() {
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        fetchLogs();
+    }, []);
 
     const filteredLogs = logs.filter(log => filter === 'ALL' || log.type === filter);
 

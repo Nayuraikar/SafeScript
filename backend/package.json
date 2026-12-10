@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/*.test.js",
+    "test:integration": "node --test test/integration/*.test.js",
+    "lint": "node --check src/index.js && node --check src/safety/identity.js && node --check src/safety/ddiLookup.js && node --check src/safety/ddiClient.js && node --check src/safety/engine.js && node --check src/scheduler.js",
+    "refresh:demo-dates": "node scripts/refresh_demo_dates.js"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.js"
@@ -31,5 +34,10 @@
     "prisma": "^5.10.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.3.3"
+  },
+  "allowScripts": {
+    "@prisma/client@5.22.0": true,
+    "prisma@5.22.0": true,
+    "@prisma/engines@5.22.0": true
   }
 }

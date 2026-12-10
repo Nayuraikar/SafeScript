@@ -1,0 +1,17 @@
+{
+  "classes": [
+    "Minor",
+    "Moderate",
+    "Major"
+  ],
+  "calibration": "isotonic_ovr",
+  "major_threshold": 0.15,
+  "recall_floor": 0.9,
+  "val_n": 9035,
+  "class_weighting": "sqrt",
+  "label_map_to_safescript": {
+    "Minor": "MINOR",
+    "Moderate": "MODERATE",
+    "Major": "MAJOR"
+  }
+}

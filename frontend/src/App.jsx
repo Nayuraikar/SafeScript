@@ -90,6 +90,7 @@ function App() {
     // 4. FETCH DATA (DOCTOR & PATIENT)
     useEffect(() => {
         refreshData();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [role]); // Dependency on role to trigger on login
 
     // 5. AUTH HANDLERS
@@ -136,12 +137,20 @@ function App() {
 
         const result = await res.json();
 
-        if (result.status === "ALLERGY_BLOCK") {
-            setAlerts(result.alerts); // Keep using simple alerts for hard blocks
-        }
-        else if (result.status === "WARNING" || result.status === "SAFE_CHECK") {
-            setSafetyBreakdown(result.breakdown); // <--- STORE THE DETAILED DATA
-            if (result.status === "SAFE_CHECK") setSuccessMsg("Safe to Prescribe");
+        if (result.breakdown) {
+            setSafetyBreakdown(result.breakdown);
+            setAlerts(null);
+            if (result.status === "SAFE_CHECK") {
+                setSuccessMsg("Safe to Prescribe");
+            } else if (result.status === "ALLERGY_BLOCK") {
+                setSuccessMsg("Blocked: documented allergy");
+            } else if (result.status === "CRITICAL") {
+                setSuccessMsg("Blocked: critical interaction");
+            } else if (result.status === "REVIEW_REQUIRED") {
+                setSuccessMsg("Review required: unverified pair");
+            }
+        } else if (result.alerts) {
+            setAlerts(result.alerts);
         }
     };
 
@@ -168,6 +177,10 @@ function App() {
             setSafetyBreakdown(null); // Clear the safety card
             setAlerts(null); // Clear any hard alerts
             fetch('http://localhost:3000/patients').then(res => res.json()).then(setPatients);
+        } else {
+            if (result.breakdown) setSafetyBreakdown(result.breakdown);
+            setSuccessMsg("");
+            alert(result.error || `Prescription was not saved (${result.status || res.status}).`);
         }
     };
 
@@ -836,7 +849,7 @@ function App() {
                                                         />
                                                     </div>
 
-                                                    {successMsg.includes("Safe!") ? (
+                                                    {successMsg === "Safe to Prescribe" ? (
                                                         <button
                                                             onClick={() => handleConfirmPrescribe(false)}
                                                             className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-2xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 transform hover:scale-[1.02] active:scale-[0.98]"
@@ -875,7 +888,8 @@ function App() {
                                                                 onFeedback={() => {
                                                                     setActiveAlert({
                                                                         medicine: medicines.find(m => m.id === selectedMedicineId)?.name,
-                                                                        isSafeOverride: true,
+                                                                        isSafeOverride: safetyBreakdown.every(i => i.status !== "REVIEW_REQUIRED"),
+                                                                        isUnverified: safetyBreakdown.some(i => i.status === "REVIEW_REQUIRED"),
                                                                         severity: safetyBreakdown[0]?.status || "WARNING"
                                                                     });
                                                                     setShowFeedbackModal(true);
@@ -883,6 +897,7 @@ function App() {
                                                                 onOverride={() => {
                                                                     setActiveAlert({
                                                                         medicine: medicines.find(m => m.id === selectedMedicineId)?.name,
+                                                                        isUnverified: safetyBreakdown.some(i => i.status === "REVIEW_REQUIRED"),
                                                                         severity: safetyBreakdown[0]?.status || "WARNING"
                                                                     });
                                                                     setShowFeedbackModal(true);
@@ -955,7 +970,6 @@ function App() {
                         <EmergencyOverrideModal
                             patient={selectedPatient}
                             medicine={medicines.find(m => m.id === selectedMedicineId)?.name}
-                            safetyBreakdown={safetyBreakdown}
                             doctorId={user.id}
                             onClose={() => setShowEmergencyModal(false)}
                             onSubmit={handleEmergencyOverride}

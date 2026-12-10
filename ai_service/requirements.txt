@@ -7,3 +7,5 @@ joblib
 pydantic
 requests
 python-multipart
+lightgbm==4.6.0
+scipy

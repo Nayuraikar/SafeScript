@@ -1,25 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { AlertTriangle, ShieldCheck, Activity, BrainCircuit } from 'lucide-react';
 
-export default function EmergencyOverrideModal({ patient, medicine, safetyBreakdown, doctorId, onClose, onSubmit }) {
+export default function EmergencyOverrideModal({ patient, medicine, doctorId, onClose, onSubmit }) {
     const [justification, setJustification] = useState('');
     const [patientCondition, setPatientCondition] = useState('Life-threatening');
-    const [alternatives, setAlternatives] = useState('');
+    const alternatives = '';
 
     // AI Analysis State
     const [analyzing, setAnalyzing] = useState(false);
     const [aiResult, setAiResult] = useState(null); // { score, confidence, factors }
 
-    // Debounced Analysis Trigger
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            runAiAnalysis();
-        }, 800);
-
-        return () => clearTimeout(timer);
-    }, [justification, patientCondition]);
-
-    const runAiAnalysis = async () => {
+    const runAiAnalysis = useCallback(async () => {
         setAnalyzing(true);
         try {
             const res = await fetch('http://localhost:3000/analyze-override', {
@@ -34,7 +25,16 @@ export default function EmergencyOverrideModal({ patient, medicine, safetyBreakd
         } finally {
             setAnalyzing(false);
         }
-    };
+    }, [doctorId, justification, patientCondition]);
+
+    // Debounced Analysis Trigger
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            runAiAnalysis();
+        }, 800);
+
+        return () => clearTimeout(timer);
+    }, [runAiAnalysis]);
 
     const handleSubmit = () => {
         if (!justification.trim()) {

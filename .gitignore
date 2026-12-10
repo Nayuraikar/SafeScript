@@ -25,3 +25,10 @@ error.log
 # Database
 *.sqlite
 *.sqlite-journal
+
+# SafeScript local database
+backend/prisma/dev.db
+
+# Python generated files
+**/__pycache__/
+*.py[cod]

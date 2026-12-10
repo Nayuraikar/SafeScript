@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Bell, X, AlertTriangle, FileText, MessageSquare, AlertCircle, Calendar } from 'lucide-react';
 
 export default function NotificationBell({ doctorId }) {
@@ -8,7 +8,7 @@ export default function NotificationBell({ doctorId }) {
     const panelRef = useRef(null);
 
     // Fetch notifications
-    const fetchNotifications = async () => {
+    const fetchNotifications = useCallback(async () => {
         try {
             const res = await fetch(`http://localhost:3000/notifications/${doctorId}`);
             const data = await res.json();
@@ -16,10 +16,10 @@ export default function NotificationBell({ doctorId }) {
         } catch (error) {
             console.error("Failed to fetch notifications", error);
         }
-    };
+    }, [doctorId]);
 
     // Fetch unread count
-    const fetchUnreadCount = async () => {
+    const fetchUnreadCount = useCallback(async () => {
         try {
             const res = await fetch(`http://localhost:3000/notifications/${doctorId}/unread-count`);
             const data = await res.json();
@@ -27,21 +27,23 @@ export default function NotificationBell({ doctorId }) {
         } catch (error) {
             console.error("Failed to fetch unread count", error);
         }
-    };
+    }, [doctorId]);
 
     // Poll for updates every 30 seconds
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         fetchUnreadCount();
         const interval = setInterval(fetchUnreadCount, 30000);
         return () => clearInterval(interval);
-    }, [doctorId]);
+    }, [fetchUnreadCount]);
 
     // Load notifications when panel opens
     useEffect(() => {
         if (showPanel) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             fetchNotifications();
         }
-    }, [showPanel]);
+    }, [showPanel, fetchNotifications]);
 
     // Close panel when clicking outside
     useEffect(() => {

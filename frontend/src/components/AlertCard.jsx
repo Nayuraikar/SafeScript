@@ -1,56 +1,71 @@
 import React from 'react';
-import { AlertTriangle, CheckCircle, ShieldAlert, Info, XCircle, Check } from 'lucide-react';
+import { AlertTriangle, CheckCircle, ShieldAlert, ShieldQuestion, Info, XCircle, Check } from 'lucide-react';
 
 export default function AlertCard({ breakdown, medicineName, onCancel, onOverride, onEmergency, onConfirm, onFeedback }) {
   if (!breakdown) return null;
 
   const hasWarnings = breakdown.some(item => item.status !== "SAFE");
   const hasCritical = breakdown.some(item => item.status === "CRITICAL");
+  const hasReview = breakdown.some(item => item.status === "REVIEW_REQUIRED");
 
   return (
-    <div className={`bg-white rounded-2xl shadow-xl overflow-hidden border animate-fade-in my-6 ${hasCritical ? "border-red-200 shadow-red-100" : "border-gray-100"}`}>
+    <div className={`bg-white rounded-2xl shadow-xl overflow-hidden border animate-fade-in my-6 ${
+      hasCritical ? "border-red-200 shadow-red-100" :
+      hasReview ? "border-violet-200 shadow-violet-100" :
+      hasWarnings ? "border-orange-200" : "border-gray-100"
+    }`}>
 
       {/* HEADER */}
-      <div className={`p-5 flex items-center justify-between ${hasCritical ? "bg-red-50/80 border-b border-red-100" :
+      <div className={`p-5 flex items-center justify-between ${
+        hasCritical ? "bg-red-50/80 border-b border-red-100" :
+        hasReview ? "bg-violet-50/80 border-b border-violet-100" :
         hasWarnings ? "bg-orange-50/80 border-b border-orange-100" :
-          "bg-emerald-50/80 border-b border-emerald-100"
-        }`}>
+        "bg-emerald-50/80 border-b border-emerald-100"
+      }`}>
         <div className="flex items-center gap-4">
-          <div className={`p-2 rounded-full ${hasCritical ? "bg-red-100 text-red-600" :
+          <div className={`p-2 rounded-full ${
+            hasCritical ? "bg-red-100 text-red-600" :
+            hasReview ? "bg-violet-100 text-violet-600" :
             hasWarnings ? "bg-orange-100 text-orange-600" :
-              "bg-emerald-100 text-emerald-600"
-            }`}>
-            {hasCritical || hasWarnings ? <AlertTriangle size={24} /> : <CheckCircle size={24} />}
+            "bg-emerald-100 text-emerald-600"
+          }`}>
+            {hasCritical ? <ShieldAlert size={24} /> :
+              hasReview ? <ShieldQuestion size={24} /> :
+                hasWarnings ? <AlertTriangle size={24} /> : <CheckCircle size={24} />}
           </div>
           <div>
-            <h3 className={`font-bold text-lg ${hasCritical ? "text-red-900" :
-              hasWarnings ? "text-orange-900" :
-                "text-emerald-900"
-              }`}>
-              {hasCritical ? "CRITICAL SAFETY ALERT" : hasWarnings ? `Safety Analysis: ${medicineName}` : `Safety Analysis: ${medicineName}`}
+            <h3 className={`font-bold text-lg ${
+              hasCritical ? "text-red-900" :
+              hasReview ? "text-violet-900" :
+              hasWarnings ? "text-orange-900" : "text-emerald-900"
+            }`}>
+              {hasCritical ? "CRITICAL SAFETY ALERT" :
+                hasReview ? "REVIEW REQUIRED — UNVERIFIED PAIR" :
+                  `Safety Analysis: ${medicineName}`}
             </h3>
-            <p className="text-sm text-gray-500 font-medium">
+            <p className={`text-sm font-medium ${hasReview ? "text-violet-700" : "text-gray-500"}`}>
               {hasCritical ? "Dangerous interaction detected. Override required." :
-                hasWarnings ? "Potential interactions detected." : "No known interactions found."}
+                hasReview ? "No verified interaction record for at least one pair. Absence of a record is not evidence of safety." :
+                  hasWarnings ? "Potential interactions detected." :
+                    "No verified finding for the evaluated pairs. This is not a guarantee of safety."}
             </p>
           </div>
         </div>
-        {/* AI Confidence - show only if AI was involved */}
+        {/* Advisory confidence — only for the synthetic context model (Layer D) */}
         {hasWarnings && (() => {
-          const aiInteractions = breakdown.flatMap(item =>
-            item.interactions.filter(i => i.source === "AI Service" || i.source === "AI Prediction")
+          const advisory = breakdown.flatMap(item =>
+            item.interactions.filter(i => i.layer === "D")
           );
 
-          if (aiInteractions.length === 0) return null;
+          if (advisory.length === 0) return null;
 
-          const allConfidences = aiInteractions.map(i => i.confidence).filter(c => c !== undefined);
-          const displayConfidence = allConfidences.length > 0
-            ? Math.round(Math.max(...allConfidences))
-            : 85; // Better default if AI but missing score
+          const allConfidences = advisory.map(i => i.confidence).filter(c => typeof c === "number");
+          if (allConfidences.length === 0) return null;
+          const displayConfidence = Math.round(Math.max(...allConfidences));
 
           return (
             <div className="bg-white/60 px-3 py-1.5 rounded-full">
-              <span className="text-xs font-bold text-gray-600">AI Confidence: </span>
+              <span className="text-xs font-bold text-gray-600">Advisory confidence: </span>
               <span className="text-xs font-bold text-orange-600">~{displayConfidence}%</span>
             </div>
           );
@@ -66,6 +81,7 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
               {item.status === "SAFE" && <CheckCircle size={20} className="text-emerald-500" />}
               {item.status === "MINOR" && <Info size={20} className="text-orange-400" />}
               {item.status === "WARNING" && <AlertTriangle size={20} className="text-orange-500" />}
+              {item.status === "REVIEW_REQUIRED" && <ShieldQuestion size={20} className="text-violet-500" />}
               {item.status === "CRITICAL" && <ShieldAlert size={20} className="text-red-500 animate-pulse" />}
             </div>
 
@@ -73,12 +89,14 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
             <div className="flex-1">
               <div className="flex justify-between items-center mb-2">
                 <span className="font-bold text-gray-900 text-[15px]">{item.name}</span>
-                <span className={`text-[10px] font-bold px-2 py-1 rounded-full tracking-wide uppercase ${item.status === "SAFE" ? "bg-emerald-100 text-emerald-700" :
+                <span className={`text-[10px] font-bold px-2 py-1 rounded-full tracking-wide uppercase ${
+                  item.status === "SAFE" ? "bg-emerald-100 text-emerald-700" :
                   item.status === "MINOR" ? "bg-orange-100 text-orange-700" :
-                    item.status === "WARNING" ? "bg-orange-100 text-orange-700" :
-                      "bg-red-100 text-red-700"
-                  }`}>
-                  {item.status}
+                  item.status === "WARNING" ? "bg-orange-100 text-orange-700" :
+                  item.status === "REVIEW_REQUIRED" ? "bg-violet-100 text-violet-700" :
+                  "bg-red-100 text-red-700"
+                }`}>
+                  {item.status === "REVIEW_REQUIRED" ? "REVIEW REQUIRED" : item.status}
                 </span>
               </div>
 
@@ -86,8 +104,15 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
               {item.interactions.length > 0 ? (
                 <div className="space-y-3">
                   {item.interactions.map((interaction, i) => (
-                    <div key={i} className={`bg-gray-50 p-3 rounded-xl border relative overflow-hidden group transition-colors ${item.status === "CRITICAL" ? "border-red-100/80 hover:border-red-200" : "border-gray-100/80 hover:border-orange-200"}`}>
-                      <div className={`absolute left-0 top-0 bottom-0 w-1 ${item.status === "CRITICAL" ? "bg-red-400" : "bg-orange-300"}`}></div>
+                    <div key={i} className={`bg-gray-50 p-3 rounded-xl border relative overflow-hidden group transition-colors ${
+                      item.status === "CRITICAL" ? "border-red-100/80 hover:border-red-200" :
+                      item.status === "REVIEW_REQUIRED" ? "border-violet-100/80 hover:border-violet-200" :
+                      "border-gray-100/80 hover:border-orange-200"
+                    }`}>
+                      <div className={`absolute left-0 top-0 bottom-0 w-1 ${
+                        item.status === "CRITICAL" ? "bg-red-400" :
+                        item.status === "REVIEW_REQUIRED" ? "bg-violet-400" : "bg-orange-300"
+                      }`}></div>
 
                       <div className="flex items-baseline gap-2 mb-1">
                         {interaction.conflict === item.name ? (
@@ -108,11 +133,11 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
                           <Info size={10} /> Source: {interaction.source}
                         </div>
                         {interaction.confidence !== undefined && (
-                          <div className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${(interaction.source === "AI Service" || interaction.source === "AI Prediction")
+                          <div className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${interaction.layer === "D"
                             ? "bg-orange-50 text-orange-600"
                             : "bg-emerald-50 text-emerald-600"
                             }`}>
-                            {(interaction.source === "AI Service" || interaction.source === "AI Prediction") ? "AI Confidence" : "Certainty"}: {interaction.confidence}%
+                            {interaction.layer === "D" ? "Advisory confidence" : "Certainty"}: {interaction.confidence}%
                           </div>
                         )}
                       </div>
@@ -120,7 +145,7 @@ export default function AlertCard({ breakdown, medicineName, onCancel, onOverrid
                   ))}
                 </div>
               ) : (
-                <div className="text-xs text-gray-400 font-medium italic pl-1">No interactions detected in current regimen.</div>
+                <div className="text-xs text-gray-400 font-medium italic pl-1">No verified finding for this ingredient. This is not a guarantee of safety.</div>
               )}
             </div>
           </div>

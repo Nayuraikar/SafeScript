@@ -1,0 +1,4291 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-10",
+  "source": "DDInter (Xiong et al. 2022; Tian et al. 2025). Distilled for the SafeScript catalogue only.",
+  "license": "CC BY-NC-SA 4.0",
+  "source_files": [
+    "ddinter_downloads_code_A.csv",
+    "ddinter_downloads_code_B.csv",
+    "ddinter_downloads_code_D.csv",
+    "ddinter_downloads_code_H.csv",
+    "ddinter_downloads_code_L.csv",
+    "ddinter_downloads_code_P.csv",
+    "ddinter_downloads_code_R.csv",
+    "ddinter_downloads_code_V.csv"
+  ],
+  "aliases": {
+    "aspirin": "acetylsalicylic acid",
+    "paracetamol": "acetaminophen",
+    "insulin": "insulin glargine"
+  },
+  "catalogue_canonical_drugs": [
+    "acetaminophen",
+    "acetylsalicylic acid",
+    "alprazolam",
+    "amlodipine",
+    "amoxicillin",
+    "amphetamine",
+    "atorvastatin",
+    "azithromycin",
+    "buprenorphine",
+    "caffeine",
+    "celecoxib",
+    "ciprofloxacin",
+    "clavulanic acid",
+    "clopidogrel",
+    "dextroamphetamine",
+    "dextromethorphan",
+    "diphenhydramine",
+    "doxycycline",
+    "doxylamine",
+    "escitalopram",
+    "fluoxetine",
+    "furosemide",
+    "glipizide",
+    "guaifenesin",
+    "hydrochlorothiazide",
+    "hydrocodone",
+    "ibuprofen",
+    "insulin glargine",
+    "levothyroxine",
+    "lisinopril",
+    "loratadine",
+    "lorazepam",
+    "losartan",
+    "metformin",
+    "metoprolol",
+    "naloxone",
+    "naproxen",
+    "omeprazole",
+    "oxycodone",
+    "pantoprazole",
+    "phenylephrine",
+    "pseudoephedrine",
+    "ranitidine",
+    "rosuvastatin",
+    "sertraline",
+    "simvastatin",
+    "tramadol",
+    "warfarin"
+  ],
+  "uncovered_catalogue_drugs": [
+    "Guaifenesin"
+  ],
+  "pair_count": 526,
+  "level_counts": {
+    "Unknown": 303,
+    "Moderate": 185,
+    "Major": 20,
+    "Minor": 18
+  },
+  "pairs": {
+    "acetaminophen|acetylsalicylic acid": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|amoxicillin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|caffeine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter263",
+      "ddinter_id_b": "DDInter14",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|celecoxib": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|clopidogrel": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|doxycycline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter14",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|glipizide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|ibuprofen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter1091",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter1164",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|naloxone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter1340",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter14",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|ranitidine": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "acetaminophen|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter14",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|alprazolam": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|amlodipine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|amoxicillin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter20",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|atorvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter20",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|azithromycin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|buprenorphine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter251",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|caffeine": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter263",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|celecoxib": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|ciprofloxacin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter384",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|clopidogrel": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|doxycycline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|escitalopram": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter20",
+      "ddinter_id_b": "DDInter672",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|fluoxetine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|furosemide": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter790",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|glipizide": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter20",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|hydrochlorothiazide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter20",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|ibuprofen": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter20",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|insulin glargine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|lisinopril": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1079",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|lorazepam": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|losartan": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1095",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|metoprolol": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|naproxen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1266",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|omeprazole": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|oxycodone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|pantoprazole": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1568",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter20",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|sertraline": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter20",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "acetylsalicylic acid|warfarin": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter20",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|amoxicillin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|celecoxib": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|clopidogrel": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|dextromethorphan": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter527",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|diphenhydramine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|doxycycline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter54",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|doxylamine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter600",
+      "ddinter_id_b": "DDInter54",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|glipizide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|hydrocodone": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|ibuprofen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter1091",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter54",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|omeprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter54",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter54",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "alprazolam|warfarin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter54",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|amoxicillin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|celecoxib": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|clopidogrel": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|doxycycline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter79",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|glipizide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|hydrocodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|ibuprofen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter1091",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter79",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter79",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter79",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|simvastatin": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amlodipine|warfarin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter79",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|atorvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter83",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|azithromycin": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|celecoxib": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|ciprofloxacin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter384",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|clopidogrel": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|doxycycline": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|fluoxetine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|furosemide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter790",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|glipizide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter83",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|hydrochlorothiazide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter883",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|ibuprofen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter900",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|lisinopril": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1079",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|lorazepam": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|losartan": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1095",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|metoprolol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|naproxen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1266",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|oxycodone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1568",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter83",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|sertraline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter83",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amoxicillin|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter83",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "amphetamine|celecoxib": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter84",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "amphetamine|dextromethorphan": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter84",
+      "ddinter_id_b": "DDInter527",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "amphetamine|ibuprofen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter84",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "amphetamine|levothyroxine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter84",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "amphetamine|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter84",
+      "ddinter_id_b": "DDInter1164",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amphetamine|omeprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter84",
+      "ddinter_id_b": "DDInter1340",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amphetamine|pantoprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter84",
+      "ddinter_id_b": "DDInter1388",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amphetamine|phenylephrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter84",
+      "ddinter_id_b": "DDInter1453",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "amphetamine|pseudoephedrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter84",
+      "ddinter_id_b": "DDInter1545",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "amphetamine|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter84",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "amphetamine|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter84",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|celecoxib": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|clopidogrel": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|doxycycline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|glipizide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter826",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|ibuprofen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter900",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|omeprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|pantoprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1568",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|rosuvastatin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter133",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|simvastatin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "atorvastatin|warfarin": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter133",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|celecoxib": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|clopidogrel": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|doxycycline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter598",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|glipizide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|ibuprofen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter1091",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter1164",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter1340",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter1388",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|simvastatin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "azithromycin|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter157",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|celecoxib": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter251",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|clopidogrel": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter251",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|dextromethorphan": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter527",
+      "ddinter_id_b": "DDInter251",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|diphenhydramine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter251",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|doxylamine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter600",
+      "ddinter_id_b": "DDInter251",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|hydrocodone": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter251",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|ibuprofen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter251",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter251",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|naloxone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter251",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter251",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter251",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1568",
+      "ddinter_id_b": "DDInter251",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter251",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "buprenorphine|warfarin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter251",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "caffeine|ciprofloxacin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter263",
+      "ddinter_id_b": "DDInter384",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "caffeine|ibuprofen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter263",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "caffeine|naproxen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter263",
+      "ddinter_id_b": "DDInter1266",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "caffeine|oxycodone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter263",
+      "ddinter_id_b": "DDInter1366",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "caffeine|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter263",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|ciprofloxacin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter384",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|clopidogrel": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|dextromethorphan": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter527",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|doxycycline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|fluoxetine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|furosemide": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter790",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|glipizide": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|hydrochlorothiazide": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|hydrocodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|ibuprofen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|lisinopril": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter1079",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|loratadine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|lorazepam": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|losartan": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter1095",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|metformin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|metoprolol": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|naproxen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter1266",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|oxycodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter1366",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|sertraline": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|tramadol": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter336",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "celecoxib|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter336",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_L.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|clopidogrel": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter384",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|doxycycline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter384",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|glipizide": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter384",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|hydrocodone": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter384",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|ibuprofen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter384",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|insulin glargine": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter384",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|levothyroxine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter384",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter384",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|metformin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter384",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|omeprazole": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter384",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter384",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter384",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter384",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|simvastatin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter384",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ciprofloxacin|warfarin": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter384",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|doxycycline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|escitalopram": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter672",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|fluoxetine": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|furosemide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter790",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|glipizide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|hydrochlorothiazide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|hydrocodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|ibuprofen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|lisinopril": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1079",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|lorazepam": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|losartan": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1095",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|metoprolol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|naloxone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|naproxen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter1266",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|omeprazole": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|oxycodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|pantoprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|sertraline": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter413",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|tramadol": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "clopidogrel|warfarin": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter413",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "dextroamphetamine|dextromethorphan": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter527",
+      "ddinter_id_b": "DDInter526",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextroamphetamine|levothyroxine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter526",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "dextroamphetamine|phenylephrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1453",
+      "ddinter_id_b": "DDInter526",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextroamphetamine|pseudoephedrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1545",
+      "ddinter_id_b": "DDInter526",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|diphenhydramine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter527",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|doxylamine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter600",
+      "ddinter_id_b": "DDInter527",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|escitalopram": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter527",
+      "ddinter_id_b": "DDInter672",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|fluoxetine": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter527",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|furosemide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter527",
+      "ddinter_id_b": "DDInter790",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|hydrocodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter527",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|ibuprofen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter527",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter527",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|lorazepam": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter527",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter527",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|oxycodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter527",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter527",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter527",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|sertraline": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter527",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "dextromethorphan|warfarin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter527",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "diphenhydramine|doxylamine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter600",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "diphenhydramine|escitalopram": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter569",
+      "ddinter_id_b": "DDInter672",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "diphenhydramine|fluoxetine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "diphenhydramine|furosemide": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter790",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "diphenhydramine|hydrocodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter884",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "diphenhydramine|lisinopril": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1079",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "diphenhydramine|lorazepam": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "diphenhydramine|losartan": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1095",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "diphenhydramine|metoprolol": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "diphenhydramine|oxycodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "diphenhydramine|sertraline": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter569",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "diphenhydramine|tramadol": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter569",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|fluoxetine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter758",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|furosemide": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter790",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|glipizide": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|hydrochlorothiazide": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|ibuprofen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|insulin glargine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter598",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|lisinopril": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1079",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1091",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|lorazepam": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter598",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|losartan": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1095",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1164",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|metoprolol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1200",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|naproxen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1266",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1340",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|oxycodone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1366",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter598",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|sertraline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter598",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "doxycycline|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter598",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "doxylamine|escitalopram": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter600",
+      "ddinter_id_b": "DDInter672",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "doxylamine|fluoxetine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter600",
+      "ddinter_id_b": "DDInter758",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "doxylamine|hydrocodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter600",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "doxylamine|lorazepam": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter600",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "doxylamine|oxycodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter600",
+      "ddinter_id_b": "DDInter1366",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "doxylamine|sertraline": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter600",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "doxylamine|tramadol": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter600",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "escitalopram|glipizide": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter826",
+      "ddinter_id_b": "DDInter672",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "escitalopram|hydrocodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter884",
+      "ddinter_id_b": "DDInter672",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "escitalopram|ibuprofen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter900",
+      "ddinter_id_b": "DDInter672",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "escitalopram|insulin glargine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter672",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "escitalopram|omeprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter672",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "escitalopram|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter672",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|glipizide": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|hydrocodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|ibuprofen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|insulin glargine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter758",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|levothyroxine": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter758",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter758",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter758",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter758",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter758",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "fluoxetine|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter758",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "furosemide|glipizide": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter790",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "furosemide|hydrocodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter790",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "furosemide|ibuprofen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter790",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "furosemide|insulin glargine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter790",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "furosemide|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter790",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "furosemide|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter790",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "furosemide|metformin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter790",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "furosemide|naloxone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter790",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "furosemide|omeprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter790",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "furosemide|pantoprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter790",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "furosemide|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter790",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "furosemide|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter790",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "furosemide|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter790",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "furosemide|warfarin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter790",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "glipizide|hydrochlorothiazide": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter883",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|ibuprofen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter900",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "glipizide|insulin glargine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|levothyroxine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|lisinopril": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1079",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "glipizide|lorazepam": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|losartan": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1095",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|metformin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|metoprolol": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|naproxen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1266",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|omeprazole": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|oxycodone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|phenylephrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1453",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "glipizide|pseudoephedrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1545",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "glipizide|ranitidine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1568",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter826",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|sertraline": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter826",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "glipizide|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter826",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "hydrochlorothiazide|hydrocodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter884",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "hydrochlorothiazide|ibuprofen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter883",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "hydrochlorothiazide|insulin glargine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "hydrochlorothiazide|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "hydrochlorothiazide|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "hydrochlorothiazide|metformin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "hydrochlorothiazide|omeprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "hydrochlorothiazide|pantoprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "hydrochlorothiazide|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1568",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "hydrochlorothiazide|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter883",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "hydrochlorothiazide|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "hydrochlorothiazide|warfarin": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter883",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "hydrocodone|lisinopril": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1079",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "hydrocodone|lorazepam": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "hydrocodone|losartan": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1095",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "hydrocodone|metoprolol": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "hydrocodone|naloxone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter884",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "hydrocodone|oxycodone": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "hydrocodone|sertraline": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter884",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "hydrocodone|tramadol": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter884",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|levothyroxine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|lisinopril": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1079",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|lorazepam": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|losartan": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1095",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|metformin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|metoprolol": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|naproxen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1266",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|oxycodone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|ranitidine": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter1568",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter900",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|sertraline": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter900",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "ibuprofen|warfarin": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter900",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "insulin glargine|levothyroxine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "insulin glargine|lisinopril": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter1079",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "insulin glargine|losartan": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter1095",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "insulin glargine|metformin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter1164",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "insulin glargine|metoprolol": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter1200",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "insulin glargine|phenylephrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter1453",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "insulin glargine|pseudoephedrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter1545",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "insulin glargine|sertraline": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter932",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|lisinopril": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter1079",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter1091",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|lorazepam": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|losartan": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter1095",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|metformin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|metoprolol": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|naloxone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|naproxen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter1266",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|omeprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|oxycodone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter1366",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|pantoprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|phenylephrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1453",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|pseudoephedrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter1545",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|sertraline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|simvastatin": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter1064",
+      "source_file": "ddinter_downloads_code_H.csv",
+      "source": "DDInter"
+    },
+    "levothyroxine|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1064",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "lisinopril|loratadine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter1079",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "lisinopril|metformin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1079",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "lisinopril|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter1079",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "lisinopril|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1079",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "lisinopril|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1079",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "lisinopril|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1079",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "lisinopril|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter1079",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "lisinopril|warfarin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter1079",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "loratadine|lorazepam": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter1091",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|losartan": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter1095",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1091",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|metoprolol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter1091",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|naproxen": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter1266",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter1091",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|oxycodone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter1366",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1091",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|sertraline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter1091",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "loratadine|warfarin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1091",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "lorazepam|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter1164",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "lorazepam|naloxone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "lorazepam|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter1340",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "lorazepam|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter1388",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "lorazepam|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "lorazepam|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "lorazepam|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "lorazepam|warfarin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1092",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "losartan|metformin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1095",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "losartan|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter1095",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "losartan|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1095",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "losartan|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1095",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "losartan|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1095",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "losartan|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter1095",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "losartan|warfarin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1095",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "metformin|metoprolol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter1164",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metformin|naproxen": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1266",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metformin|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1340",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metformin|oxycodone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1366",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metformin|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1164",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metformin|phenylephrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1453",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "metformin|pseudoephedrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1545",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "metformin|ranitidine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metformin|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metformin|sertraline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metformin|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metformin|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter1164",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metformin|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1164",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "metoprolol|naloxone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "metoprolol|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter1340",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metoprolol|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1200",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metoprolol|phenylephrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter1453",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "metoprolol|pseudoephedrine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter1545",
+      "source_file": "ddinter_downloads_code_R.csv",
+      "source": "DDInter"
+    },
+    "metoprolol|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metoprolol|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metoprolol|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "metoprolol|warfarin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1200",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "naloxone|omeprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "naloxone|oxycodone": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "naloxone|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "naloxone|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1568",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "naloxone|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "naloxone|tramadol": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "naloxone|warfarin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter1262",
+      "source_file": "ddinter_downloads_code_V.csv",
+      "source": "DDInter"
+    },
+    "naproxen|omeprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter1266",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "naproxen|pantoprazole": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1266",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "naproxen|ranitidine": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1266",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "naproxen|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1266",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "naproxen|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter1266",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "naproxen|warfarin": {
+      "severity": "MAJOR",
+      "level": "Major",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter1266",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "omeprazole|oxycodone": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter1366",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "omeprazole|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1340",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "omeprazole|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "omeprazole|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "omeprazole|sertraline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "omeprazole|simvastatin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "omeprazole|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter1340",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "omeprazole|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1340",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "oxycodone|pantoprazole": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1366",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "oxycodone|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "oxycodone|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "oxycodone|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "oxycodone|warfarin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1366",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "pantoprazole|ranitidine": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "pantoprazole|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "pantoprazole|sertraline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "pantoprazole|simvastatin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "pantoprazole|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter1388",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "pantoprazole|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1388",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "ranitidine|rosuvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1568",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ranitidine|sertraline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1568",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ranitidine|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ranitidine|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "ranitidine|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter1568",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "rosuvastatin|sertraline": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1622",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "rosuvastatin|simvastatin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "rosuvastatin|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "rosuvastatin|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter1622",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "sertraline|simvastatin": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "sertraline|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1951",
+      "ddinter_id_b": "DDInter1662",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    },
+    "simvastatin|tramadol": {
+      "severity": "UNKNOWN",
+      "level": "Unknown",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter1675",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "simvastatin|warfarin": {
+      "severity": "MINOR",
+      "level": "Minor",
+      "ddinter_id_a": "DDInter1675",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_A.csv",
+      "source": "DDInter"
+    },
+    "tramadol|warfarin": {
+      "severity": "MODERATE",
+      "level": "Moderate",
+      "ddinter_id_a": "DDInter1841",
+      "ddinter_id_b": "DDInter1951",
+      "source_file": "ddinter_downloads_code_B.csv",
+      "source": "DDInter"
+    }
+  }
+}

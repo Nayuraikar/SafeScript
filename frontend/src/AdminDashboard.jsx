@@ -2,14 +2,13 @@ import React, { useState, useEffect } from 'react';
 import {
   Activity,
   ShieldCheck,
-  Server,
   AlertTriangle,
   RefreshCw,
   Database,
   BrainCircuit,
-  HeartPulse,
   TrendingUp,
-  ShieldAlert
+  ShieldAlert,
+  ShieldQuestion
 } from 'lucide-react';
 import './AdminDashboard.css';
 
@@ -42,7 +41,18 @@ export default function AdminDashboard() {
     </div>
   );
 
-  const totalEvents = data.totalPrescriptions + data.alertsGenerated + data.blockedCount;
+  const totalEvents = Math.max(
+    1,
+    (data.totalPrescriptions || 0) +
+      Math.max(0, (data.alertsGenerated || 0) - (data.blockedCount || 0)) +
+      (data.blockedCount || 0)
+  );
+  const nextRetrain = (() => {
+    const d = new Date();
+    d.setUTCMonth(d.getUTCMonth() + 1, 1);
+    d.setUTCHours(0, 0, 0, 0);
+    return d;
+  })();
 
   return (
     <div className="max-w-7xl mx-auto p-10 lg:p-14 mb-20">
@@ -63,9 +73,9 @@ export default function AdminDashboard() {
 
         <div className="flex items-center gap-4">
           <div className="text-right mr-4">
-            <div className="text-xs font-bold text-navy/60 uppercase tracking-widest">Next Optimization</div>
+            <div className="text-xs font-bold text-navy/60 uppercase tracking-widest">Next Scheduled Retrain</div>
             <div className="font-bold text-navy">
-              {new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+              {nextRetrain.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} 00:00 UTC
             </div>
           </div>
           <button
@@ -98,7 +108,7 @@ export default function AdminDashboard() {
               <AlertTriangle size={20} />
             </div>
             <div className="text-2xl font-extrabold text-navy mb-1">{data.alertsGenerated}</div>
-            <div className="text-[10px] font-bold text-navy/40 uppercase tracking-wide">AI Warnings</div>
+            <div className="text-[10px] font-bold text-navy/40 uppercase tracking-wide">Safety Alerts</div>
           </div>
         </div>
 
@@ -127,10 +137,10 @@ export default function AdminDashboard() {
         <div className="bg-gradient-to-br from-navy to-gray-800 text-white p-5 rounded-[2rem] shadow-lg shadow-navy/20 relative overflow-hidden group hover:shadow-xl transition-all col-span-1">
           <div className="relative z-10">
             <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center text-white mb-3 backdrop-blur-sm border border-white/10">
-              <HeartPulse size={20} />
+              <ShieldQuestion size={20} />
             </div>
-            <div className="text-2xl font-extrabold text-white mb-1">{data.estimatedLivesSaved}</div>
-            <div className="text-[10px] font-bold text-coastal uppercase tracking-wide">Est. Lives Protected</div>
+            <div className="text-2xl font-extrabold text-white mb-1">{data.reviewRequiredCount ?? 0}</div>
+            <div className="text-[10px] font-bold text-coastal uppercase tracking-wide">Unverified / Review</div>
           </div>
         </div>
       </div>
@@ -206,7 +216,7 @@ export default function AdminDashboard() {
 
           <footer className="mt-10 pt-6 border-t border-white/10 relative z-10">
             <p className="text-xs font-medium text-gray-500">
-              <span className="text-coastal">*</span> Accuracy determined via real-time Doctor Override Ratios.
+              <span className="text-coastal">*</span> Values are training-time validation metrics from the ModelVersion table, not live clinical accuracy.
             </p>
           </footer>
         </section>
@@ -223,7 +233,7 @@ export default function AdminDashboard() {
             <h4 className="font-bold text-navy text-lg">AI Evolution & Versioning</h4>
           </div>
           <div className="px-4 py-1.5 bg-emerald-50 text-emerald-700 rounded-full text-[10px] font-bold uppercase tracking-wider">
-            Clinical Proof: ACTIVE
+            Training-Time Metrics
           </div>
         </div>
 
@@ -255,7 +265,7 @@ export default function AdminDashboard() {
                   </td>
                   <td className="py-5">
                     <div className="text-sm font-bold text-navy">
-                      {(v.trainingSize || 500) + (v.feedbackCount || 0)} <span className="text-[10px] text-navy/40 font-medium ml-1">datapoints</span>
+                      {v.trainingSize != null ? (v.trainingSize + (v.feedbackCount || 0)).toLocaleString() : 'n/a'} <span className="text-[10px] text-navy/40 font-medium ml-1">datapoints</span>
                     </div>
                   </td>
                   <td className="py-5">

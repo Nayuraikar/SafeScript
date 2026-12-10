@@ -15,452 +15,327 @@ const prisma = new PrismaClient();
 app.use(cors());
 app.use(express.json());
 
-// Initialize AI retraining scheduler
-startScheduler();
-// Initialize MongoDB
-connectDB();
+// Side effects are disabled in tests so the app can be imported safely.
+const SIDE_EFFECTS_DISABLED = process.env.SAFESCRIPT_DISABLE_SIDE_EFFECTS === '1';
+if (!SIDE_EFFECTS_DISABLED) {
+  startScheduler();
+  connectDB();
+}
 
 // ---------------------------------------------------------
-// 📚 INTERACTION DATABASE (Critical Known Rules)
+// 🛡️ LAYERED SAFETY ENGINE (A-F)
 // ---------------------------------------------------------
-// Real-world medical interactions for safety checking
-const KNOWN_INTERACTIONS = [
-  // === Blood Pressure Medications ===
-  {
-    drugA: "Phenylephrine",
-    drugB: "Lisinopril",
-    risk: "MODERATE",
-    reason: "Decongestant can raise blood pressure and reduce effectiveness of BP medication."
-  },
-  {
-    drugA: "Phenylephrine",
-    drugB: "Atorvastatin",
-    risk: "MODERATE",
-    reason: "Both can increase blood pressure. Monitor closely."
-  },
-  {
-    drugA: "Phenylephrine",
-    drugB: "Warfarin",
-    risk: "MODERATE",
-    reason: "Decongestants may reduce the effect of blood thinners."
-  },
+// Hardcoded, unsourced interaction claims were removed. Interaction severity
+// now comes from the traceable DDInter-derived lookup and the verified
+// LightGBM bundle; anything unverified fails closed in the engine.
+const { evaluatePrescription, ENGINE_VERSION } = require('./safety/engine');
+const ddiClient = require('./safety/ddiClient');
+const ddiLookup = require('./safety/ddiLookup');
 
-  // === SSRI Antidepressants ===
-  {
-    drugA: "Dextromethorphan",
-    drugB: "Escitalopram",
-    risk: "MODERATE",
-    reason: "Risk of serotonin syndrome. Monitor for confusion, agitation, rapid heart rate."
-  },
-  {
-    drugA: "Dextromethorphan",
-    drugB: "Sertraline",
-    risk: "MODERATE",
-    reason: "Risk of serotonin syndrome. Avoid combination if possible."
-  },
-  {
-    drugA: "Tramadol",
-    drugB: "Escitalopram",
-    risk: "SEVERE",
-    reason: "HIGH RISK: Serotonin syndrome. Consider alternative pain relief."
-  },
+const CONTEXT_AI_URL = process.env.SAFESCRIPT_CONTEXT_AI_URL || 'http://localhost:8000/predict';
 
-  // === NSAIDs (Naproxen/Aleve, Ibuprofen) ===
-  {
-    drugA: "Naproxen",
-    drugB: "Warfarin",
-    risk: "SEVERE",
-    reason: "Increased bleeding risk. Monitor INR closely."
-  },
-  {
-    drugA: "Naproxen",
-    drugB: "Lisinopril",
-    risk: "MODERATE",
-    reason: "NSAIDs can reduce effectiveness of blood pressure medications."
-  },
-  {
-    drugA: "Ibuprofen",
-    drugB: "Warfarin",
-    risk: "SEVERE",
-    reason: "Increased bleeding risk. Use with extreme caution."
-  },
-  {
-    drugA: "Ibuprofen",
-    drugB: "Aspirin",
-    risk: "MODERATE",
-    reason: "Increased GI bleeding risk. Consider alternative."
-  },
+async function contextAI(payload) {
+  const res = await axios.post(CONTEXT_AI_URL, payload, {
+    timeout: Number(process.env.SAFESCRIPT_CONTEXT_AI_TIMEOUT_MS || 1500),
+  });
+  return res.data;
+}
 
-  // === Liver Metabolism ===
-  {
-    drugA: "Acetaminophen",
-    drugB: "Isotretinoin",
-    risk: "MINOR",
-    reason: "Both metabolized by liver. Avoid alcohol."
-  },
-  {
-    drugA: "Paracetamol",
-    drugB: "Isotretinoin",
-    risk: "MINOR",
-    reason: "Both metabolized by liver. Monitor liver function."
-  },
+async function lookupLocalInteractions(drugA, drugB) {
+  if (!drugA?.id || !drugB?.id) return [];
+  return prisma.interaction.findMany({
+    where: {
+      OR: [
+        { drugAId: drugA.id, drugBId: drugB.id },
+        { drugAId: drugB.id, drugBId: drugA.id },
+      ],
+    },
+    include: { drugA: true, drugB: true },
+  });
+}
 
-  // === Sedatives & CNS Depressants ===
-  {
-    drugA: "Hydrocodone",
-    drugB: "Alprazolam",
-    risk: "SEVERE",
-    reason: "Dangerous combination. Respiratory depression risk."
-  },
-  {
-    drugA: "Oxycodone",
-    drugB: "Lorazepam",
-    risk: "SEVERE",
-    reason: "Increased sedation and respiratory depression."
-  },
-  {
-    drugA: "Codeine",
-    drugB: "Diphenhydramine",
-    risk: "MODERATE",
-    reason: "Increased drowsiness and sedation."
-  },
+function auditStatus(status) {
+  return status === 'SAFE_CHECK' ? 'SAFE' : status;
+}
 
-  // === Anticoagulants ===
-  {
-    drugA: "Warfarin",
-    drugB: "Aspirin",
-    risk: "SEVERE",
-    reason: "Significantly increased bleeding risk."
-  },
-  {
-    drugA: "Warfarin",
-    drugB: "Clopidogrel",
-    risk: "SEVERE",
-    reason: "Major bleeding risk. Requires specialist monitoring."
-  },
-
-  // === Diabetes Medications ===
-  {
-    drugA: "Insulin",
-    drugB: "Metformin",
-    risk: "MODERATE",
-    reason: "Risk of hypoglycemia. Monitor blood sugar closely."
-  },
-  {
-    drugA: "Glipizide",
-    drugB: "Metformin",
-    risk: "MODERATE",
-    reason: "Combined hypoglycemic effect. Monitor glucose levels."
+/** Recursively remove password hashes from API responses. */
+function sanitizeUser(entity) {
+  if (entity === null || entity === undefined) return entity;
+  if (Array.isArray(entity)) return entity.map(sanitizeUser);
+  if (entity instanceof Date) return entity;
+  if (typeof entity !== 'object') return entity;
+  const out = {};
+  for (const [key, value] of Object.entries(entity)) {
+    if (key === 'password') continue;
+    out[key] = sanitizeUser(value);
   }
-];
+  return out;
+}
 
 // ---------------------------------------------------------
 // 1. THE "MATRIX CHECK" PRESCRIPTION ROUTE
+// ---------------------------------------------------------
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', service: 'safescript-backend', engineVersion: ENGINE_VERSION });
+});
+
+app.get('/safety/ddi/health', async (req, res) => {
+  const h = await ddiClient.health();
+  res.status(h.available ? 200 : 503).json(h);
+});
+
+app.get('/safety/engine-info', (req, res) => {
+  res.json({
+    engineVersion: ENGINE_VERSION,
+    lookup: {
+      version: ddiLookup.lookupVersion,
+      source: ddiLookup.source,
+      license: ddiLookup.license,
+      pairCount: ddiLookup.pairCount,
+      levelCounts: ddiLookup.levelCounts,
+    },
+    layers: {
+      A: 'case-insensitive generic, configured alias and brand-to-ingredient resolution; duplicate/unknown detection',
+      B: 'Prisma Interaction table in both drug orders plus DDInter deterministic lookup for each unique pair',
+      C: 'calibrated LightGBM severity model for DDInter-listed pairs only',
+      D: 'existing context AI with its original input contract; advisory only and skipped for unsupported categories',
+      E: 'documented allergies, duplicate ingredients, stored max dosage, and renal/hepatic pathway review; unsupported checks are reported',
+      F: 'MAJOR > MODERATE > REVIEW REQUIRED > UNVERIFIED > UNKNOWN > MINOR > NO KNOWN INTERACTION FOUND',
+    },
+    failClosed: true,
+  });
+});
+
+// ---------------------------------------------------------
+// 1. LAYERED SAFETY CHECK + PRESCRIPTION ROUTE
 // ---------------------------------------------------------
 app.post('/prescribe', async (req, res) => {
   const { doctorId, patientId, medicineId, checkOnly } = req.body;
 
   try {
-    // 1. FETCH DATA
     const patient = await prisma.patient.findUnique({
       where: { id: patientId },
       include: {
         allergies: true,
         prescriptions: {
-          where: { status: "ACTIVE" }, // Only check active meds
-          include: {
-            medicine: { include: { ingredients: { include: { drug: true } } } }
-          }
-        }
-      }
+          where: { status: 'ACTIVE' },
+          include: { medicine: { include: { ingredients: { include: { drug: true } } } } },
+        },
+      },
     });
 
     const newMedicine = await prisma.medicine.findUnique({
       where: { id: medicineId },
-      include: { ingredients: { include: { drug: true } } }
+      include: { ingredients: { include: { drug: true } } },
     });
 
-    if (!patient || !newMedicine) return res.status(404).json({ error: "Not found" });
-
-    // 2. INITIALIZE ANALYSIS
-    let globalStatus = "SAFE_CHECK";
-    let analysisReport = []; // Stores the per-ingredient breakdown
-
-    // --- 🧪 INITIALIZE REPORT WITH INGREDIENTS ---
-    for (const ingredient of newMedicine.ingredients) {
-      analysisReport.push({
-        name: ingredient.drug.name,
-        status: "SAFE",
-        interactions: []
-      });
+    if (!patient || !newMedicine) {
+      return res.status(404).json({ error: 'Patient or medicine not found' });
     }
 
-    // --- 🛑 ALLERGY CHECK ---
-    for (const ingredient of newMedicine.ingredients) {
-      const drug = ingredient.drug;
-      const reportItem = analysisReport.find(i => i.name === drug.name);
+    const drugCatalog = await prisma.drug.findMany({
+      select: { id: true, name: true, drugClass: true, metabolicPathway: true, maxDailyDosage: true },
+    });
 
-      for (const allergy of patient.allergies) {
-        if (allergy.substance.toLowerCase().includes(drug.name.toLowerCase()) ||
-          allergy.substance.toLowerCase().includes(drug.drugClass.toLowerCase())) {
+    const safety = await evaluatePrescription({
+      patient,
+      newMedicine,
+      gradePairs: ddiClient.gradePairs,
+      contextAI,
+      lookupInteraction: lookupLocalInteractions,
+      prescriptionContext: {
+        dosage: req.body.dosage,
+        frequency: req.body.frequency,
+        route: req.body.route,
+        doseCategoryA: req.body.doseCategoryA,
+        doseCategoryB: req.body.doseCategoryB,
+      },
+      options: { catalogDrugs: drugCatalog },
+    });
 
-          reportItem.status = "WARNING";
-          reportItem.interactions.push({
-            conflict: "Allergy",
-            risk: "CRITICAL",
-            source: "Allergy Database",
-            reason: `Patient has a known allergy to ${allergy.substance}.`,
-            confidence: 100
-          });
-          globalStatus = "WARNING";
-        }
-      }
-    }
+    const eventType = checkOnly
+      ? 'CHECK_ONLY'
+      : req.body.force
+        ? 'FORCED_PRESCRIBE'
+        : 'PRESCRIBE';
 
-    // --- 🧪 THE MATRIX CHECK (Ingredient-specific Checks & AI) ---
-    for (const newIng of newMedicine.ingredients) {
-      const newDrug = newIng.drug;
-      const ingredientResult = analysisReport.find(i => i.name === newDrug.name);
-
-      // A. COMPLIANCE CHECK: Organ Function (Once per Ingredient)
-      // Check if THIS new drug clashes with patient's known physiology
-
-      // Kidney Check
-      if (patient.kidneyFunction !== "NORMAL" && newDrug.metabolicPathway === "Renal") {
-        ingredientResult.status = "WARNING";
-        ingredientResult.interactions.push({
-          conflict: "Renal Function",
-          risk: "MODERATE",
-          source: "Clinical Protocol",
-          reason: `Patient has ${patient.kidneyFunction} kidney function, but ${newDrug.name} requires separate Renal clearance.`,
-          confidence: 100
-        });
-        globalStatus = "WARNING";
-      }
-
-      // Liver Check
-      if (patient.liverFunction !== "NORMAL" && newDrug.metabolicPathway === "Liver") {
-        ingredientResult.status = "WARNING";
-        ingredientResult.interactions.push({
-          conflict: "Liver Function",
-          risk: "MODERATE",
-          source: "Clinical Protocol",
-          reason: `Patient has ${patient.liverFunction} liver function, but ${newDrug.name} requires Liver metabolism.`,
-          confidence: 100
-        });
-        globalStatus = "WARNING";
-      }
-
-      // B. INTERACTION CHECK: Loop Through Active Regimen
-      for (const prescription of patient.prescriptions) {
-
-        // Loop 3: Each Ingredient in the ACTIVE Prescription
-        for (const currentIng of prescription.medicine.ingredients) {
-          const currentDrug = currentIng.drug;
-
-          // A. CHECK DATABASE (Deterministic)
-          const knownRule = KNOWN_INTERACTIONS.find(r =>
-            (r.drugA === newDrug.name && r.drugB === currentDrug.name) ||
-            (r.drugB === newDrug.name && r.drugA === currentDrug.name)
-          );
-
-          if (knownRule) {
-            if (knownRule.risk === "SEVERE") {
-              ingredientResult.status = "CRITICAL";
-            } else {
-              ingredientResult.status = knownRule.risk === "MINOR" ? "MINOR" : "WARNING";
-            }
-            ingredientResult.interactions.push({
-              conflict: currentDrug.name,
-              risk: knownRule.risk,
-              source: "Database",
-              reason: knownRule.reason,
-              confidence: 100
-            });
-            globalStatus = "WARNING";
-          }
-
-          // B. CHECK DETAILED MEDICAL CONDITIONS (Logic + AI)
-          else {
-            // 2. REAL AI Check (Pathway Overload & Clinical Context)
-            try {
-              // Map database labels to AI expected labels
-              const aiLiver = patient.liverFunction === "LOW" ? "FATTY" :
-                (patient.liverFunction === "NORMAL" ? "NORMAL" : "CIRRHOSIS");
-              const aiKidney = patient.kidneyFunction === "LOW" ? "LOW" :
-                (patient.kidneyFunction === "NORMAL" ? "NORMAL" : "FAILURE");
-
-              const aiPayload = {
-                age: Math.floor((new Date() - new Date(patient.dateOfBirth)) / (365.25 * 24 * 60 * 60 * 1000)),
-                kidney: aiKidney,
-                liver: aiLiver,
-                admitted: patient.admissionStatus === "ADMITTED" ? "Admitted" : "Outpatient",
-                drugA_class: newDrug.drugClass,
-                pathwayA: newDrug.metabolicPathway,
-                doseA: "MEDIUM", // Default for now
-                drugB_class: currentDrug.drugClass,
-                pathwayB: currentDrug.metabolicPathway,
-                doseB: "MEDIUM"
-              };
-
-              const aiRes = await axios.post('http://localhost:8000/predict', aiPayload);
-              const aiData = aiRes.data;
-
-              if (aiData.prediction !== "SAFE" && aiData.prediction !== "UNKNOWN") {
-                ingredientResult.status = aiData.prediction === "SEVERE" ? "CRITICAL" : "MINOR";
-                ingredientResult.interactions.push({
-                  conflict: currentDrug.name,
-                  risk: aiData.prediction,
-                  source: "AI Service",
-                  reason: aiData.reason,
-                  confidence: aiData.confidence
-                });
-                globalStatus = "WARNING";
-              }
-            } catch (aiErr) {
-              console.error("AI Service Error:", aiErr.message);
-              // Fallback logic for pathway overload
-              if (newDrug.metabolicPathway === "Liver" && currentDrug.metabolicPathway === "Liver") {
-                ingredientResult.status = ingredientResult.status === "SAFE" ? "MINOR" : ingredientResult.status;
-                ingredientResult.interactions.push({
-                  conflict: currentDrug.name,
-                  risk: "MINOR",
-                  source: "Clinical Protocol (AI Offline)",
-                  reason: "Both drugs burden the liver."
-                });
-              }
-            }
-          }
-        }
-      }
-    }
-
-    // 3. FINALIZE RESPONSE
-
-    // ---------------------------------------------------------
-    // 📝 MONGODB AUDIT LOG (Digital Twin)
-    // ---------------------------------------------------------
-    try {
-      await AuditLog.create({
+    // Persist the decision trace in Mongo (non-blocking if Mongo is down).
+    if (process.env.SAFESCRIPT_DISABLE_AUDIT_LOG !== '1') {
+      try {
+        await AuditLog.create({
         doctorId,
         patientId,
         medicineId,
-        status: globalStatus === "SAFE_CHECK" ? "SAFE" : "WARNING",
+        status: auditStatus(safety.status),
         payload: {
           input: req.body,
-          analysis: analysisReport,
-          forced: !!req.body.force
+          analysis: safety.breakdown,
+          meta: safety.meta,
+          forced: !!req.body.force,
+          overrideReason: req.body.overrideReason || null,
         },
         metadata: {
           clientIp: req.ip,
-          userAgent: req.get('User-Agent')
-        }
-      });
-    } catch (err) {
-      console.error("❌ Failed to create Audit Log:", err.message);
-      // Non-blocking: We continue even if Mongo fails
-    }
-
-    // If checking, return the detailed report.
-    if (checkOnly) {
-      // Log warning if exists
-      if (globalStatus === "WARNING") {
-        await prisma.alertLog.create({
-          data: {
-            doctorId, patientId, medicineId,
-            status: "WARNING",
-            riskType: "INTERACTION",
-            description: "Multi-drug interaction detected"
-          }
+          userAgent: req.get('User-Agent'),
+          eventType,
+        },
         });
-      } else {
-        await prisma.alertLog.create({
-          data: { doctorId, patientId, medicineId, status: "SAFE", riskType: "NONE", description: "Clear" }
-        });
+      } catch (err) {
+        console.error('❌ Failed to create Audit Log:', err.message);
       }
+    }
 
+    if (checkOnly) {
       return res.json({
-        status: globalStatus === "WARNING" ? "WARNING" : "SAFE_CHECK",
-        breakdown: analysisReport,
-        alerts: analysisReport.filter(i => i.status !== "SAFE") // Backwards compatibility for UI
+        status: safety.status,
+        decision: safety.decision,
+        explanation: safety.explanation,
+        checks: safety.checks,
+        sources: safety.sources,
+        models: safety.models,
+        failures: safety.failures,
+        breakdown: safety.breakdown,
+        alerts: safety.alerts,
+        meta: safety.meta,
       });
     }
 
-    // --- SAVE PRESCRIPTION ---
-    const { dosage, frequency, duration } = req.body;
+    // --- WRITE-TIME ENFORCEMENT -----------------------------------------
+    // Any non-SAFE decision requires an explicit clinician override. The
+    // previous implementation silently saved warnings and never blocked.
+    if (safety.status !== 'SAFE_CHECK' && !req.body.force) {
+      await prisma.alertLog
+        .create({
+          data: {
+            doctorId,
+            patientId,
+            medicineId,
+            status: auditStatus(safety.status),
+            riskType: safety.status === 'ALLERGY_BLOCK' ? 'ALLERGY' : 'INTERACTION',
+            description: `Blocked prescription attempt (${safety.status})`,
+          },
+        })
+        .catch((e) => console.error('AlertLog error:', e.message));
 
-    // Calculate end date if duration provided
-    const endDate = duration
-      ? new Date(Date.now() + duration * 24 * 60 * 60 * 1000)
-      : null;
+      return res.status(409).json({
+        status: 'BLOCKED',
+        safetyStatus: safety.status,
+        decision: safety.decision,
+        explanation: safety.explanation,
+        checks: safety.checks,
+        sources: safety.sources,
+        models: safety.models,
+        failures: safety.failures,
+        error: 'Prescription requires explicit clinician override before it can be saved.',
+        breakdown: safety.breakdown,
+        alerts: safety.alerts,
+        meta: safety.meta,
+      });
+    }
+
+    // --- SAVE PRESCRIPTION ----------------------------------------------
+    const { dosage, frequency, duration } = req.body;
+    const durationDays = duration ? Number(duration) : null;
+    const endDate =
+      durationDays && Number.isFinite(durationDays)
+        ? new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000)
+        : null;
 
     const newPrescription = await prisma.prescription.create({
       data: {
-        doctorId, patientId, medicineId,
-        status: "ACTIVE",
+        doctorId,
+        patientId,
+        medicineId,
+        status: 'ACTIVE',
         startDate: new Date(),
         endDate,
-        reason: "Standard treatment",
+        reason: req.body.force ? 'Forced after clinician safety review' : 'Standard treatment',
         dosage: dosage || null,
-        frequency: frequency || "Once daily",
-        duration: duration || null
+        frequency: frequency || 'Once daily',
+        duration: durationDays,
       },
       include: {
         medicine: { include: { ingredients: { include: { drug: true } } } },
         doctor: true,
-        patient: true
-      }
+        patient: true,
+      },
     });
 
-    // ========== CROSS-DOCTOR NOTIFICATIONS ==========
-    // Find other doctors treating this patient
+    await prisma.alertLog
+      .create({
+        data: {
+          doctorId,
+          patientId,
+          medicineId,
+          status: auditStatus(safety.status),
+          riskType:
+            safety.status === 'ALLERGY_BLOCK'
+              ? 'ALLERGY'
+              : safety.status === 'SAFE_CHECK'
+                ? 'NONE'
+                : 'INTERACTION',
+          description:
+            safety.status === 'SAFE_CHECK'
+              ? 'No findings'
+              : `Prescription saved with status ${safety.status}${req.body.force ? ' (forced)' : ''}`,
+        },
+      })
+      .catch((e) => console.error('AlertLog error:', e.message));
+
+    // --- CROSS-DOCTOR NOTIFICATIONS -------------------------------------
     const otherDoctorPrescriptions = await prisma.prescription.findMany({
-      where: {
-        patientId: patientId,
-        doctorId: { not: doctorId },
-        status: "ACTIVE"
+      where: { patientId, doctorId: { not: doctorId }, status: 'ACTIVE' },
+      include: {
+        doctor: true,
+        medicine: { include: { ingredients: { include: { drug: true } } } },
       },
-      include: { doctor: true, medicine: { include: { ingredients: { include: { drug: true } } } } },
-      distinct: ['doctorId']
+      distinct: ['doctorId'],
     });
 
     const notifiedDoctors = new Set();
+    const hasConflict = safety.status !== 'SAFE_CHECK';
 
     for (const otherRx of otherDoctorPrescriptions) {
       if (notifiedDoctors.has(otherRx.doctorId)) continue;
       notifiedDoctors.add(otherRx.doctorId);
 
-      // Check for conflicts between new prescription and existing ones
-      const hasConflict = analysisReport.some(item => item.status !== "SAFE");
-
-      // Create notification
-      await prisma.notification.create({
-        data: {
-          recipientId: otherRx.doctorId,
-          senderId: doctorId,
-          type: hasConflict ? "CONFLICT_WARNING" : "NEW_PRESCRIPTION",
-          priority: hasConflict ? "HIGH" : "NORMAL",
-          title: hasConflict
-            ? `⚠️ Drug Interaction Alert - Shared Patient`
-            : `New Prescription for Shared Patient`,
-          message: hasConflict
-            ? `Your ${otherRx.medicine.name} may interact with the new ${newPrescription.medicine.name} prescribed for ${newPrescription.patient.name}.`
-            : `Dr. ${newPrescription.doctor.name} prescribed ${newPrescription.medicine.name} to ${newPrescription.patient.name}.`,
-          patientId: patientId,
-          prescriptionId: newPrescription.id
-        }
-      });
+      await prisma.notification
+        .create({
+          data: {
+            recipientId: otherRx.doctorId,
+            senderId: doctorId,
+            type: hasConflict ? 'CONFLICT_WARNING' : 'NEW_PRESCRIPTION',
+            priority: hasConflict ? 'HIGH' : 'NORMAL',
+            title: hasConflict
+              ? '⚠️ Drug Interaction Alert - Shared Patient'
+              : 'New Prescription for Shared Patient',
+            message: hasConflict
+              ? `A ${safety.status} safety finding was recorded for the new ${newPrescription.medicine.name} prescribed for ${newPrescription.patient.name}.`
+              : `Dr. ${newPrescription.doctor.name} prescribed ${newPrescription.medicine.name} to ${newPrescription.patient.name}.`,
+            patientId,
+            prescriptionId: newPrescription.id,
+          },
+        })
+        .catch((e) => console.error('Notification error:', e.message));
     }
 
-    return res.json({ status: "SUCCESS", prescription: newPrescription });
-
-  } catch (error) {
-    console.error("❌ PRESCRIPTION ERROR:", error);
-    res.status(500).json({
-      error: error.message || "Server Error",
-      details: error.stack,
-      type: error.name
+    return res.json({
+      status: 'SUCCESS',
+      prescription: sanitizeUser(newPrescription),
+      safety: {
+        status: safety.status,
+        decision: safety.decision,
+        explanation: safety.explanation,
+        checks: safety.checks,
+        sources: safety.sources,
+        models: safety.models,
+        failures: safety.failures,
+        meta: safety.meta,
+      },
     });
+  } catch (error) {
+    console.error('❌ PRESCRIPTION ERROR:', error);
+    res.status(500).json({ error: error.message || 'Server Error' });
   }
 });
 
@@ -469,120 +344,159 @@ app.post('/prescribe', async (req, res) => {
 // ---------------------------------------------------------
 app.get('/analytics/stats', async (req, res) => {
   try {
-    // 1. Aggregate Audit Logs (The Big Data)
     const logs = await AuditLog.aggregate([
       {
         $facet: {
-          "statusCounts": [
-            { $group: { _id: "$status", count: { $sum: 1 } } }
-          ],
-          "riskByHour": [
+          statusCounts: [{ $group: { _id: '$status', count: { $sum: 1 } } }],
+          riskByHour: [
             {
               $group: {
-                _id: { $hour: "$timestamp" },
+                _id: { $hour: '$timestamp' },
                 count: { $sum: 1 },
-                riskScore: { $avg: "$payload.analysis.riskScore" }
-              }
+              },
             },
-            { $sort: { _id: 1 } }
+            { $sort: { _id: 1 } },
           ],
-          "topDangerousDrugs": [
-            { $match: { status: { $in: ["WARNING", "BLOCK", "CRITICAL"] } } },
-            { $group: { _id: "$medicineId", count: { $sum: 1 } } },
+          topDangerousDrugs: [
+            {
+              $match: {
+                status: {
+                  $in: ['WARNING', 'BLOCK', 'CRITICAL', 'ALLERGY_BLOCK', 'REVIEW_REQUIRED'],
+                },
+              },
+            },
+            { $group: { _id: '$medicineId', count: { $sum: 1 } } },
             { $sort: { count: -1 } },
-            { $limit: 5 }
-          ]
-        }
-      }
+            { $limit: 5 },
+          ],
+        },
+      },
     ]);
 
-    const stats = logs[0];
+    const stats = logs[0] || { statusCounts: [], riskByHour: [], topDangerousDrugs: [] };
 
-    // Resolve Medicine Names (Mongo only has IDs)
-    const topDrugIds = stats.topDangerousDrugs.map(d => d._id);
-    const medicines = await prisma.medicine.findMany({
-      where: { id: { in: topDrugIds } },
-      select: { id: true, name: true }
-    });
+    const topDrugIds = stats.topDangerousDrugs.map((d) => d._id).filter(Boolean);
+    const medicines = topDrugIds.length
+      ? await prisma.medicine.findMany({
+          where: { id: { in: topDrugIds } },
+          select: { id: true, name: true },
+        })
+      : [];
 
-    const enrichedDrugs = stats.topDangerousDrugs.map(d => ({
-      name: medicines.find(m => m.id === d._id)?.name || "Unknown",
-      count: d.count
+    const enrichedDrugs = stats.topDangerousDrugs.map((d) => ({
+      name: medicines.find((m) => m.id === d._id)?.name || 'Unknown',
+      count: d.count,
     }));
 
-    // 2. Format Status Counts
     const statusMap = stats.statusCounts.reduce((acc, curr) => {
-      acc[curr._id] = curr.count;
+      acc[curr._id || 'UNKNOWN'] = curr.count;
       return acc;
-    }, { SAFE: 0, WARNING: 0, BLOCK: 0 });
+    }, {});
+
+    const safe = statusMap.SAFE || 0;
+    const minor = statusMap.MINOR || 0;
+    const warning = statusMap.WARNING || 0;
+    const review = statusMap.REVIEW_REQUIRED || 0;
+    const blocked =
+      (statusMap.CRITICAL || 0) + (statusMap.ALLERGY_BLOCK || 0) + (statusMap.BLOCK || 0);
+    const totalLogs = Object.values(statusMap).reduce((a, b) => a + b, 0);
 
     res.json({
-      totalLogs: statusMap.SAFE + statusMap.WARNING + statusMap.BLOCK,
-      blockRate: ((statusMap.BLOCK / (statusMap.SAFE + statusMap.WARNING + statusMap.BLOCK)) * 100).toFixed(1),
+      totalLogs,
+      blockRate: totalLogs > 0 ? ((blocked / totalLogs) * 100).toFixed(1) : '0.0',
       statusDistribution: [
-        { name: "Safe", value: statusMap.SAFE, fill: "#10b981" },
-        { name: "Warning", value: statusMap.WARNING, fill: "#f59e0b" },
-        { name: "Blocked", value: statusMap.BLOCK, fill: "#ef4444" }
+        { name: 'Safe', value: safe, fill: '#10b981' },
+        { name: 'Minor', value: minor, fill: '#a3e635' },
+        { name: 'Warning', value: warning, fill: '#f59e0b' },
+        { name: 'Review Required', value: review, fill: '#8b5cf6' },
+        { name: 'Blocked', value: blocked, fill: '#ef4444' },
       ],
-      riskByHour: stats.riskByHour.map(h => ({ hour: h._id, interactions: h.count })),
-      topRiskyDrugs: enrichedDrugs
+      riskByHour: stats.riskByHour.map((h) => ({ hour: h._id, interactions: h.count })),
+      topRiskyDrugs: enrichedDrugs,
     });
-
   } catch (error) {
-    console.error("Analytics Aggregation Failed:", error);
-    res.status(500).json({ error: "Failed to generate analytics" });
+    console.error('Analytics Aggregation Failed:', error);
+    res.status(500).json({ error: 'Failed to generate analytics' });
   }
 });
 
 app.get('/analytics/global', async (req, res) => {
   try {
-    const blockedCount = await prisma.alertLog.count({ where: { status: "BLOCK" } });
-    const warningCount = await prisma.alertLog.count({ where: { status: "WARNING" } });
+    const counts = await prisma.alertLog.groupBy({
+      by: ['status'],
+      _count: { _all: true },
+    });
+    const byStatus = counts.reduce((acc, row) => {
+      acc[row.status] = row._count._all;
+      return acc;
+    }, {});
+
+    const safeCount = byStatus.SAFE || 0;
+    const minorCount = byStatus.MINOR || 0;
+    const warningCount = byStatus.WARNING || 0;
+    const reviewRequiredCount = byStatus.REVIEW_REQUIRED || 0;
+    const blockedCount =
+      (byStatus.CRITICAL || 0) + (byStatus.ALLERGY_BLOCK || 0) + (byStatus.BLOCK || 0);
+
     const totalPrescriptions = await prisma.prescription.count();
     const totalFeedback = await prisma.feedback.count();
-    const corrections = await prisma.feedback.count({ where: { doctorCorrection: "SAFE" } });
+    const correctionsToSafe = await prisma.feedback.count({
+      where: { doctorCorrection: 'SAFE' },
+    });
 
-    let accuracy = 100;
-    if (warningCount > 0) {
-      const errorRate = (corrections / warningCount) * 100;
-      accuracy = Math.round(100 - errorRate);
-    }
+    // This is a feedback-agreement proxy, NOT a validated model accuracy.
+    const feedbackAgreementRate =
+      totalFeedback > 0
+        ? Math.round(((totalFeedback - correctionsToSafe) / totalFeedback) * 1000) / 10
+        : null;
 
-    // Fetch real historical performance from ModelVersion table
     const versions = await prisma.modelVersion.findMany({
       take: 6,
       orderBy: { createdAt: 'desc' },
-      select: { createdAt: true, accuracy: true, version: true }
+      select: { createdAt: true, accuracy: true, version: true },
     });
 
-    const accuracyTrend = versions.length > 0
-      ? versions.map(v => ({
-        month: `${new Date(v.createdAt).toLocaleDateString('en-US', { month: 'short' })} (${v.version})`,
-        value: Math.round(v.accuracy * 100)
-      })).reverse()
-      : [{
-        month: new Date().toLocaleDateString('en-US', { month: 'short' }),
-        value: accuracy
-      }];
+    const accuracyTrend = versions.map((v) => ({
+      month: `${new Date(v.createdAt).toLocaleDateString('en-US', { month: 'short' })} (${v.version})`,
+      value: Math.round(v.accuracy * 100),
+      source: 'ModelVersion table (validation accuracy reported at training time)',
+    }));
 
     const recentRisks = await prisma.feedback.findMany({
       take: 5,
       orderBy: { createdAt: 'desc' },
-      select: { drugA: true, drugB: true, aiPrediction: true }
+      select: { drugA: true, drugB: true, aiPrediction: true },
     });
 
     res.json({
       totalPrescriptions,
       totalFeedback,
-      alertsGenerated: warningCount,
-      blockedCount: blockedCount,
+      feedbackAgreementRate,
+      alertsGenerated: warningCount + reviewRequiredCount + blockedCount,
+      blockedCount,
+      reviewRequiredCount,
+      warningCount,
+      minorCount,
+      safeCount,
       accuracyTrend,
       recentRisks,
-      estimatedLivesSaved: blockedCount + Math.floor(warningCount * 0.3)
+      ddiLookup: {
+        version: ddiLookup.lookupVersion,
+        source: ddiLookup.source,
+        license: ddiLookup.license,
+        pairCount: ddiLookup.pairCount,
+        levelCounts: ddiLookup.levelCounts,
+        generated: ddiLookup.generated,
+      },
+      disclaimers: [
+        'ModelVersion accuracy values are training-time validation metrics, not live clinical accuracy.',
+        'Feedback agreement is a doctor-correction proxy, not a validated accuracy figure.',
+        'No lives-saved or population-impact metric is computed.',
+      ],
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Analytics Error" });
+    res.status(500).json({ error: 'Analytics Error' });
   }
 });
 
@@ -676,7 +590,7 @@ app.get('/model-versions', async (req, res) => {
 // ---------------------------------------------------------
 app.get('/doctors', async (req, res) => {
   const doctors = await prisma.doctor.findMany();
-  res.json(doctors);
+  res.json(sanitizeUser(doctors));
 });
 
 app.get('/patients/:id', async (req, res) => {
@@ -704,7 +618,7 @@ app.get('/patients/:id', async (req, res) => {
 
     if (!patient) return res.status(404).json({ error: "Patient not found" });
 
-    res.json(patient);
+    res.json(sanitizeUser(patient));
   } catch (error) {
     res.status(500).json({ error: "Failed to fetch patient profile" });
   }
@@ -712,7 +626,7 @@ app.get('/patients/:id', async (req, res) => {
 
 app.get('/patients', async (req, res) => {
   const patients = await prisma.patient.findMany({ include: { prescriptions: { include: { doctor: true, medicine: { include: { ingredients: { include: { drug: true } } } } } } } });
-  res.json(patients);
+  res.json(sanitizeUser(patients));
 });
 
 // ---------------------------------------------------------
@@ -868,7 +782,7 @@ app.post('/manage-patient-status', async (req, res) => {
       where: { id: patientId },
       data: updateData
     });
-    res.json({ status: "SUCCESS", patient: updatedPatient });
+    res.json({ status: "SUCCESS", patient: sanitizeUser(updatedPatient) });
   } catch (error) {
     res.status(500).json({ error: "Failed to update status" });
   }
@@ -903,7 +817,7 @@ app.post('/emergency-override', async (req, res) => {
       }
     });
 
-    res.json({ status: "SUCCESS", override });
+    res.json({ status: "SUCCESS", override: sanitizeUser(override) });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Failed to create emergency override" });
@@ -927,7 +841,7 @@ app.get('/emergency-overrides', async (req, res) => {
       orderBy: { createdAt: 'desc' }
     });
 
-    res.json(overrides);
+    res.json(sanitizeUser(overrides));
   } catch (error) {
     res.status(500).json({ error: "Failed to fetch overrides" });
   }
@@ -963,7 +877,7 @@ app.get('/admin/logs', async (req, res) => {
       }))
     ].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
-    res.json(combined.slice(0, 100));
+    res.json(sanitizeUser(combined.slice(0, 100)));
   } catch (error) {
     res.status(500).json({ error: "Failed to fetch security logs" });
   }
@@ -1010,7 +924,7 @@ app.post('/review-override', async (req, res) => {
       }
     });
 
-    res.json({ status: "SUCCESS", override });
+    res.json({ status: "SUCCESS", override: sanitizeUser(override) });
   } catch (error) {
     res.status(500).json({ error: "Failed to review override" });
   }
@@ -1046,19 +960,19 @@ app.post('/login', async (req, res) => {
   // 1. Check Doctors
   const doctor = await prisma.doctor.findUnique({ where: { email } });
   if (doctor && await bcrypt.compare(password, doctor.password)) {
-    return res.json({ user: doctor, role: "DOCTOR" });
+    return res.json({ user: sanitizeUser(doctor), role: "DOCTOR" });
   }
 
   // 2. Check Patients
   const patient = await prisma.patient.findUnique({ where: { email }, include: { prescriptions: { include: { doctor: true, medicine: true } }, allergies: true } });
   if (patient && await bcrypt.compare(password, patient.password)) {
-    return res.json({ user: patient, role: "PATIENT" });
+    return res.json({ user: sanitizeUser(patient), role: "PATIENT" });
   }
 
   // 3. Check Admin
   const admin = await prisma.admin.findUnique({ where: { email } });
   if (admin && await bcrypt.compare(password, admin.password)) {
-    return res.json({ user: admin, role: "ADMIN" });
+    return res.json({ user: sanitizeUser(admin), role: "ADMIN" });
   }
 
   res.status(401).json({ error: "Invalid credentials" });
@@ -1145,7 +1059,7 @@ app.get('/notifications/:doctorId', async (req, res) => {
       orderBy: { createdAt: 'desc' },
       take: 50
     });
-    res.json(notifications);
+    res.json(sanitizeUser(notifications));
   } catch (error) {
     res.status(500).json({ error: "Failed to fetch notifications" });
   }
@@ -1201,13 +1115,17 @@ app.post('/notifications/send', async (req, res) => {
       }
     });
 
-    res.json({ status: "SUCCESS", notification });
+    res.json({ status: "SUCCESS", notification: sanitizeUser(notification) });
   } catch (error) {
     res.status(500).json({ error: "Failed to send message" });
   }
 });
 
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`🚀 Node Server running on http://localhost:${PORT}`);
-});
+const PORT = process.env.PORT || 3000;
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Node Server running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

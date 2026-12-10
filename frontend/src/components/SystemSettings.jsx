@@ -10,10 +10,6 @@ export default function SystemSettings() {
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
 
-    useEffect(() => {
-        fetchSettings();
-    }, []);
-
     const fetchSettings = async () => {
         try {
             const res = await fetch('http://localhost:3000/admin/settings');
@@ -25,6 +21,11 @@ export default function SystemSettings() {
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        fetchSettings();
+    }, []);
 
     const handleSave = async () => {
         setSaving(true);
