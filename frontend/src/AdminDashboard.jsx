@@ -12,26 +12,61 @@ import {
 } from 'lucide-react';
 import './AdminDashboard.css';
 
-export default function AdminDashboard() {
+export default function AdminDashboard({ token }) {
   const [data, setData] = useState(null);
   const [modelInfo, setModelInfo] = useState(null);
+  const [training, setTraining] = useState(null);
+  const [reviewQueue, setReviewQueue] = useState([]);
+  const [error, setError] = useState('');
+  const authHeaders = { Authorization: `Bearer ${token}` };
+  const refreshGovernance = async () => {
+    const [statusRes, queueRes, versionsRes] = await Promise.all([
+      fetch('http://localhost:3000/admin/training/status', { headers: authHeaders }),
+      fetch('http://localhost:3000/admin/feedback/review-queue', { headers: authHeaders }),
+      fetch('http://localhost:3000/model-versions', { headers: authHeaders }),
+    ]);
+    if (![statusRes, queueRes, versionsRes].every((response) => response.ok)) throw new Error('Admin session expired or governance data is unavailable. Sign in again.');
+    setTraining(await statusRes.json());
+    setReviewQueue(await queueRes.json());
+    setModelInfo(await versionsRes.json());
+  };
 
   useEffect(() => {
-    fetch('http://localhost:3000/analytics/global')
+    fetch('http://localhost:3000/analytics/global', { headers: authHeaders })
       .then(res => res.json())
       .then(setData);
 
-    fetch('http://localhost:3000/model-versions')
-      .then(res => res.json())
-      .then(setModelInfo);
+    refreshGovernance().catch((err) => setError(err.message));
   }, []);
 
   const handleRetrain = async () => {
-    if (!confirm("Initiate AI Neural Retraining?")) return;
-    const res = await fetch('http://localhost:3000/retrain', { method: 'POST' });
+    if (!confirm("Create and evaluate a candidate model from eligible approved feedback? This will not deploy it.")) return;
+    const res = await fetch('http://localhost:3000/retrain', { method: 'POST', headers: authHeaders });
     const result = await res.json();
     alert(result.message);
-    window.location.reload();
+    await refreshGovernance();
+  };
+
+  const reviewFeedback = async (item, status, trainingTarget) => {
+    const note = window.prompt('Reviewer note (optional):') || '';
+    const res = await fetch(`http://localhost:3000/admin/feedback/${item.id}/review`, {
+      method: 'POST', headers: { ...authHeaders, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status, trainingTarget, note }),
+    });
+    const result = await res.json();
+    if (!res.ok) return alert(result.error || 'Review could not be saved');
+    await refreshGovernance();
+  };
+
+  const modelAction = async (model, action) => {
+    const note = window.prompt(`${action === 'deploy' ? 'Approval' : 'Rollback'} note (optional):`) || '';
+    const res = await fetch(`http://localhost:3000/admin/models/${model.id}/${action}`, {
+      method: 'POST', headers: { ...authHeaders, 'Content-Type': 'application/json' }, body: JSON.stringify({ note }),
+    });
+    const result = await res.json();
+    if (!res.ok) return alert(result.error || 'Model action failed');
+    alert(action === 'deploy' ? 'Candidate explicitly approved and deployed.' : 'Previous model restored.');
+    await refreshGovernance();
   };
 
   if (!data) return (
@@ -75,7 +110,7 @@ export default function AdminDashboard() {
           <div className="text-right mr-4">
             <div className="text-xs font-bold text-navy/60 uppercase tracking-widest">Next Scheduled Retrain</div>
             <div className="font-bold text-navy">
-              {nextRetrain.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} 00:00 UTC
+              {training?.nextScheduledTrainingAt ? new Date(training.nextScheduledTrainingAt).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short' }) : nextRetrain.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
             </div>
           </div>
           <button
@@ -83,7 +118,7 @@ export default function AdminDashboard() {
             className="bg-navy hover:bg-black text-white px-6 py-4 rounded-2xl font-bold shadow-xl shadow-navy/20 transition-all flex items-center gap-3 hover:scale-[1.02] active:scale-[0.98]"
           >
             <RefreshCw size={20} />
-            Retrain Neural Net
+            Train Candidate
           </button>
         </div>
       </div>
@@ -144,6 +179,49 @@ export default function AdminDashboard() {
           </div>
         </div>
       </div>
+
+      {error && <div className="mb-8 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-semibold text-rose-800">{error}</div>}
+
+      <section className="mb-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {[
+          ['Feedback awaiting review', training?.pendingFeedback ?? '—'],
+          ['Approved for context training', training?.eligibleFeedback ?? '—'],
+          ['Minimum batch size', training?.minimumEligibleFeedback ?? '—'],
+          ['Next monthly candidate run', training?.nextScheduledTrainingAt ? new Date(training.nextScheduledTrainingAt).toLocaleString() : 'Schedule unavailable'],
+        ].map(([label, value]) => <div key={label} className="rounded-2xl bg-white p-5 border border-tan/30"><div className="text-xs uppercase tracking-wide text-navy/50">{label}</div><div className="mt-2 font-bold text-navy">{value}</div></div>)}
+      </section>
+
+      <section className="mb-10 rounded-[2rem] bg-white p-8 border border-tan/30 shadow-sm">
+        <div className="flex items-center justify-between mb-5">
+          <div><h3 className="text-xl font-bold text-navy">Doctor feedback review</h3><p className="text-sm text-navy/60 mt-1">Only authorised review decisions can make compatible patient-context feedback eligible.</p></div>
+          <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">{reviewQueue.length} pending</span>
+        </div>
+        {!reviewQueue.length && <p className="text-sm text-navy/50">No feedback is waiting for review.</p>}
+        <div className="space-y-4">
+          {reviewQueue.map((item) => <article key={item.id} className="rounded-xl border border-tan/30 p-5">
+            <div className="flex flex-wrap justify-between gap-3"><div><div className="font-bold text-navy">{item.drugA} + {item.drugB}</div><div className="text-xs text-navy/50">Submitted by {item.doctor?.name || 'Doctor'} · {new Date(item.createdAt).toLocaleString()}</div></div><div className="text-xs font-bold text-navy/70">{item.aiPrediction} → {item.doctorCorrection}</div></div>
+            <p className="mt-3 text-sm text-navy/80">{item.reason}</p>
+            {(item.predictionMetadata?.contextObservations || []).map((observation, index) => <div key={index} className="mt-2 text-xs text-navy/60">Context model observed: {observation.drugA || 'ingredient'} + {observation.drugB || 'ingredient'} · {observation.prediction || 'unknown'}</div>)}
+            <div className="mt-3 text-xs text-navy/50">{item.eligibleForContextTraining ? 'Compatible with patient-context labels and features' : 'Record only: incompatible label or missing model features'}</div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button onClick={() => reviewFeedback(item, 'APPROVED', item.eligibleForContextTraining ? 'PATIENT_CONTEXT' : 'NONE')} className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white">Approve {item.eligibleForContextTraining ? 'for training' : 'record only'}</button>
+              <button onClick={() => reviewFeedback(item, 'NEEDS_MORE_INFORMATION', 'NONE')} className="rounded-lg bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900">Request information</button>
+              <button onClick={() => reviewFeedback(item, 'REJECTED', 'NONE')} className="rounded-lg bg-rose-100 px-3 py-2 text-xs font-bold text-rose-900">Reject</button>
+            </div>
+          </article>)}
+        </div>
+      </section>
+
+      <section className="mb-10 rounded-[2rem] bg-white p-8 border border-tan/30 shadow-sm">
+        <div className="mb-5"><h3 className="text-xl font-bold text-navy">Candidate approval and rollback</h3><p className="text-sm text-navy/60 mt-1">Training creates candidates only. Deployment requires an explicit admin action and a passed evaluation gate.</p></div>
+        <div className="space-y-4">
+          {(modelInfo?.allVersions || []).filter((version) => version.lifecycleStatus === 'CANDIDATE').map((version) => {
+            let metrics = {}; try { metrics = JSON.parse(version.metricsJson || '{}'); } catch {}
+            return <div key={version.id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-indigo-100 bg-indigo-50/40 p-5"><div><div className="font-bold text-navy">{version.version} · {metrics.gatePassed ? 'Evaluation gate passed' : 'Evaluation gate failed'}</div><div className="text-xs text-navy/60">{version.feedbackCount} approved feedback examples · macro F1 {metrics.macroF1 == null ? 'n/a' : metrics.macroF1.toFixed(3)} · MAJOR_RISK recall {metrics.majorRiskRecall == null ? 'n/a' : metrics.majorRiskRecall.toFixed(3)}</div><div className="text-xs text-amber-800 mt-1">Research evaluation only; not clinical validation.</div></div><button disabled={!metrics.gatePassed} onClick={() => modelAction(version, 'deploy')} className="rounded-lg bg-navy px-4 py-2 text-sm font-bold text-white disabled:opacity-40">Approve and deploy</button></div>;
+          })}
+          {(modelInfo?.allVersions || []).filter((version) => version.lifecycleStatus === 'SUPERSEDED' || version.lifecycleStatus === 'LEGACY').map((version) => <div key={`rollback-${version.id}`} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-tan/30 p-4"><div><div className="font-semibold text-navy">{version.version} <span className="text-xs text-navy/50">{version.lifecycleStatus}</span></div><div className="text-xs text-navy/50">Patient-context model · prior version available for restoration</div></div><button onClick={() => modelAction(version, 'rollback')} className="rounded-lg border border-navy/20 px-3 py-2 text-xs font-bold text-navy">Restore this model</button></div>)}
+        </div>
+      </section>
 
       {/* DATA VISUALIZATION AREA */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -276,7 +354,7 @@ export default function AdminDashboard() {
                   </td>
                   <td className="py-5">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-extrabold text-navy">{(v.accuracy * 100).toFixed(1)}%</span>
+                      <span className="text-sm font-extrabold text-navy">{v.trainingSize === 0 ? 'n/a' : `${(v.accuracy * 100).toFixed(1)}%`}</span>
                       {i < modelInfo.allVersions.length - 1 && (
                         <span className={`text-[10px] font-bold ${v.accuracy > modelInfo.allVersions[i + 1].accuracy ? "text-emerald-500" : "text-gray-400"}`}>
                           {v.accuracy > modelInfo.allVersions[i + 1].accuracy ? `↑ ${(v.accuracy - modelInfo.allVersions[i + 1].accuracy).toFixed(2)}` : ""}

@@ -18,7 +18,7 @@ export default function Login({ onLogin }) {
 
     const data = await res.json();
     if (res.ok) {
-      onLogin(data.user, data.role);
+      onLogin(data.user, data.role, data.token);
     } else {
       setError("❌ Invalid Credentials. Please try again.");
     }

@@ -23,8 +23,9 @@ function App() {
     const [searchTerm, setSearchTerm] = useState(""); // Added state
 
     // 2. AUTHENTICATION STATE
-    const [user, setUser] = useState(() => JSON.parse(localStorage.getItem("user")));
-    const [role, setRole] = useState(() => localStorage.getItem("role"));
+    const [sessionToken, setSessionToken] = useState(() => localStorage.getItem("sessionToken"));
+    const [user, setUser] = useState(() => localStorage.getItem("sessionToken") ? JSON.parse(localStorage.getItem("user")) : null);
+    const [role, setRole] = useState(() => localStorage.getItem("sessionToken") ? localStorage.getItem("role") : null);
 
     // 3. DOCTOR VIEW STATE
     const [patients, setPatients] = useState([]);
@@ -39,6 +40,7 @@ function App() {
 
     const [alerts, setAlerts] = useState(null);
     const [safetyBreakdown, setSafetyBreakdown] = useState(null);
+    const [safetyMeta, setSafetyMeta] = useState(null);
     const [successMsg, setSuccessMsg] = useState("");
     const [showFeedbackModal, setShowFeedbackModal] = useState(false);
     const [showStats, setShowStats] = useState(false);
@@ -94,11 +96,12 @@ function App() {
     }, [role]); // Dependency on role to trigger on login
 
     // 5. AUTH HANDLERS
-    const handleLogin = (userData, userRole) => {
+    const handleLogin = (userData, userRole, token) => {
         setUser(userData);
         setRole(userRole);
         localStorage.setItem("user", JSON.stringify(userData));
         localStorage.setItem("role", userRole);
+        localStorage.setItem("sessionToken", token);
         window.location.reload();
     };
 
@@ -106,6 +109,7 @@ function App() {
         localStorage.clear();
         setUser(null);
         setRole(null);
+        setSessionToken(null);
         setSelectedPatient(null);
         setShowLogin(false); // Reset to landing page
     };
@@ -123,9 +127,8 @@ function App() {
 
         const res = await fetch('http://localhost:3000/prescribe', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
             body: JSON.stringify({
-                doctorId: user.id,
                 patientId: selectedPatient.id,
                 medicineId: selectedMedicineId,
                 dosage,
@@ -139,6 +142,7 @@ function App() {
 
         if (result.breakdown) {
             setSafetyBreakdown(result.breakdown);
+            setSafetyMeta(result.meta || null);
             setAlerts(null);
             if (result.status === "SAFE_CHECK") {
                 setSuccessMsg("Safe to Prescribe");
@@ -158,9 +162,8 @@ function App() {
         const force = forceArg === true; // Safety check to prevent circular structure errors if an event is passed
         const res = await fetch('http://localhost:3000/prescribe', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
             body: JSON.stringify({
-                doctorId: user.id,
                 patientId: selectedPatient.id,
                 medicineId: selectedMedicineId,
                 dosage,
@@ -188,9 +191,9 @@ function App() {
         // Calculate age
         const age = new Date().getFullYear() - new Date(selectedPatient.dateOfBirth).getFullYear();
 
-        await fetch('http://localhost:3000/feedback', {
+        const feedbackResponse = await fetch('http://localhost:3000/feedback', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
             body: JSON.stringify({
                 doctorId: user.id,
                 drugA: medicines.find(m => m.id === selectedMedicineId)?.name,
@@ -201,16 +204,25 @@ function App() {
                 kidneyFunction: selectedPatient.kidneyFunction,
                 liverFunction: selectedPatient.liverFunction,
                 isAdmitted: selectedPatient.admissionStatus === "ADMITTED",
+                originalModelVersion: safetyMeta?.contextAI?.observations?.[0]?.modelVersion || null,
+                predictionMetadata: { contextObservations: safetyMeta?.contextAI?.observations || [] },
+                safetyFindings: { status: safetyMeta?.decision || null, findings: safetyBreakdown || [] },
+                idempotencyKey: crypto.randomUUID(),
 
                 ...feedbackData
             })
         });
+        if (!feedbackResponse.ok) {
+            const response = await feedbackResponse.json().catch(() => ({}));
+            alert(response.error || 'Feedback could not be saved. Please sign in again and retry.');
+            return;
+        }
 
         // After feedback, actually trigger the prescription
         await handleConfirmPrescribe(true);
 
         setShowFeedbackModal(false);
-        setSuccessMsg("Feedback Saved & Prescription Approved");
+        setSuccessMsg("Feedback submitted for authorised review");
     };
 
     const handleRegisterPatient = async (formData) => {
@@ -279,9 +291,8 @@ function App() {
             // First, create the prescription
             const prescribeResponse = await fetch('http://localhost:3000/prescribe', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
                 body: JSON.stringify({
-                    doctorId: user.id,
                     patientId: selectedPatient.id,
                     medicineId: selectedMedicineId,
                     checkOnly: false,
@@ -295,10 +306,9 @@ function App() {
                 // Then create emergency override record
                 await fetch('http://localhost:3000/emergency-override', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
                     body: JSON.stringify({
                         prescriptionId: prescribeResult.prescription.id,
-                        doctorId: user.id,
                         ...overrideData
                     })
                 });
@@ -417,10 +427,10 @@ function App() {
                     <div className="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-gradient-to-b from-coastal/60 to-transparent rounded-full filter blur-3xl -z-10 opacity-60 pointer-events-none"></div>
 
                     <div className="flex-1 overflow-auto p-12 bg-[#FBF9F6]">
-                        {activeTab === 'DASHBOARD' && <AdminDashboard />}
-                        {activeTab === 'ANALYTICS' && <AnalyticsDashboard />}
-                        {activeTab === 'LOGS' && <SecurityLogs />}
-                        {activeTab === 'SETTINGS' && <SystemSettings />}
+                        {activeTab === 'DASHBOARD' && <AdminDashboard token={sessionToken} />}
+                        {activeTab === 'ANALYTICS' && <AnalyticsDashboard token={sessionToken} />}
+                        {activeTab === 'LOGS' && <SecurityLogs token={sessionToken} />}
+                        {activeTab === 'SETTINGS' && <SystemSettings token={sessionToken} />}
                     </div>
                 </main>
             </div>
@@ -970,7 +980,7 @@ function App() {
                         <EmergencyOverrideModal
                             patient={selectedPatient}
                             medicine={medicines.find(m => m.id === selectedMedicineId)?.name}
-                            doctorId={user.id}
+                            token={sessionToken}
                             onClose={() => setShowEmergencyModal(false)}
                             onSubmit={handleEmergencyOverride}
                         />

@@ -139,6 +139,34 @@ class ServiceEndpointTests(unittest.TestCase):
         self.assertIn("advisory", result)
         self.assertTrue(result["advisory"])
 
+    def test_authorised_context_reload_uses_separate_candidate_and_pointer(self):
+        import shutil
+        import tempfile
+        from unittest.mock import patch
+        from fastapi import HTTPException
+
+        service = self.service
+        original = (service.HERE, service.active_pointer, service.context_model, service.context_model_path, service.context_model_version)
+        with tempfile.TemporaryDirectory(prefix="safescript-model-reload-") as root:
+            candidate_dir = os.path.join(root, "candidate_batches")
+            os.makedirs(candidate_dir)
+            candidate = os.path.join(candidate_dir, "fixture.pkl")
+            shutil.copyfile(os.path.join(HERE, "ai_brain.pkl"), candidate)
+            try:
+                service.HERE = root
+                service.active_pointer = os.path.join(root, "active_context_model.json")
+                with patch.dict(os.environ, {"SAFESCRIPT_MODEL_ADMIN_TOKEN": "test-secret"}):
+                    with self.assertRaises(HTTPException) as denied:
+                        service.reload_context_model(service.ContextReloadRequest(model_path="candidate_batches/fixture.pkl", model_version="fixture"), admin_token="bad")
+                    self.assertEqual(denied.exception.status_code, 403)
+                    result = service.reload_context_model(service.ContextReloadRequest(model_path="candidate_batches/fixture.pkl", model_version="fixture"), admin_token="test-secret")
+                self.assertEqual(result["status"], "RELOADED")
+                with open(service.active_pointer, "r", encoding="utf-8") as fh:
+                    self.assertEqual(json.load(fh), {"modelPath": "candidate_batches/fixture.pkl", "modelVersion": "fixture"})
+                self.assertEqual(service.context_model_version, "fixture")
+            finally:
+                service.HERE, service.active_pointer, service.context_model, service.context_model_path, service.context_model_version = original
+
     def test_order_invariance_matches_exported_self_test(self):
         for drug_a, drug_b in [
             ("warfarin", "ibuprofen"),

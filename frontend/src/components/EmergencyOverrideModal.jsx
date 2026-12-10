@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { AlertTriangle, ShieldCheck, Activity, BrainCircuit } from 'lucide-react';
 
-export default function EmergencyOverrideModal({ patient, medicine, doctorId, onClose, onSubmit }) {
+export default function EmergencyOverrideModal({ patient, medicine, token, onClose, onSubmit }) {
     const [justification, setJustification] = useState('');
     const [patientCondition, setPatientCondition] = useState('Life-threatening');
     const alternatives = '';
@@ -15,8 +15,8 @@ export default function EmergencyOverrideModal({ patient, medicine, doctorId, on
         try {
             const res = await fetch('http://localhost:3000/analyze-override', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ doctorId, justification, patientCondition })
+                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                body: JSON.stringify({ justification, patientCondition })
             });
             const data = await res.json();
             setAiResult(data);
@@ -25,7 +25,7 @@ export default function EmergencyOverrideModal({ patient, medicine, doctorId, on
         } finally {
             setAnalyzing(false);
         }
-    }, [doctorId, justification, patientCondition]);
+    }, [token, justification, patientCondition]);
 
     // Debounced Analysis Trigger
     useEffect(() => {

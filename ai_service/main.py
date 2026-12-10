@@ -1,10 +1,13 @@
 import os
 import sys
+import json
+import secrets
+import tempfile
 
 import joblib
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, constr
 
 app = FastAPI(title="SafeScript AI Service")
@@ -32,10 +35,24 @@ def normalize_ddi_name(name):
 # ---------------------------------------------------------------------------
 print("⏳ Loading context AI brain...")
 context_model = None
-if os.path.exists(os.path.join(HERE, "ai_brain.pkl")):
+context_model_path = os.path.join(HERE, "ai_brain.pkl")
+context_model_version = "ai_brain.pkl"
+active_pointer = os.path.join(HERE, "active_context_model.json")
+if os.path.exists(active_pointer):
     try:
-        context_model = joblib.load(os.path.join(HERE, "ai_brain.pkl"))
-        print("✅ Context AI brain loaded")
+        with open(active_pointer, "r", encoding="utf-8") as handle:
+            pointer = json.load(handle)
+            configured_path = os.path.realpath(os.path.join(HERE, pointer["modelPath"]))
+        if os.path.commonpath([configured_path, os.path.realpath(HERE)]) != os.path.realpath(HERE) or not configured_path.endswith(".pkl"):
+            raise ValueError("Active context model must be a pickle inside the AI service directory")
+        context_model_path = configured_path
+        context_model_version = pointer.get("modelVersion") or os.path.basename(configured_path)
+    except Exception as e:
+        print(f"❌ Invalid active context model pointer; using baseline: {e}")
+if os.path.exists(context_model_path):
+    try:
+        context_model = joblib.load(context_model_path)
+        print(f"✅ Context AI model loaded: {os.path.relpath(context_model_path, HERE)}")
     except Exception as e:
         print(f"❌ ERROR loading context AI brain: {e}")
 else:
@@ -95,6 +112,45 @@ class DDIBatchRequest(BaseModel):
     pairs: list[DDIPair]
 
 
+class ContextReloadRequest(BaseModel):
+    model_path: constr(strip_whitespace=True, min_length=1, max_length=300)
+    model_version: constr(strip_whitespace=True, min_length=1, max_length=120) = "unknown"
+
+
+@app.post("/admin/reload-context-model")
+def reload_context_model(request: ContextReloadRequest, admin_token: str = Header(default="", alias="X-SafeScript-Admin-Token")):
+    global context_model, context_model_path, context_model_version
+    expected = os.environ.get("SAFESCRIPT_MODEL_ADMIN_TOKEN", "")
+    supplied = admin_token
+    if not expected or not secrets.compare_digest(supplied, expected):
+        raise HTTPException(status_code=403, detail="Authorised model reload is not configured")
+    service_root = os.path.realpath(HERE)
+    requested = os.path.realpath(os.path.join(HERE, request.model_path))
+    if os.path.commonpath([service_root, requested]) != service_root or not requested.endswith(".pkl") or not os.path.isfile(requested):
+        raise HTTPException(status_code=400, detail="Patient-context model path is invalid")
+    try:
+        loaded = joblib.load(requested)
+        if not hasattr(loaded, "predict") or not hasattr(loaded, "predict_proba"):
+            raise ValueError("artifact does not implement the expected prediction interface")
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=f"Candidate could not be loaded: {type(exc).__name__}")
+    pointer = {"modelPath": os.path.relpath(requested, service_root), "modelVersion": request.model_version}
+    fd, temp_path = tempfile.mkstemp(prefix="active_context_model.", dir=HERE)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(pointer, handle)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_path, active_pointer)
+    finally:
+        if os.path.exists(temp_path):
+            os.unlink(temp_path)
+    context_model = loaded
+    context_model_path = requested
+    context_model_version = request.model_version
+    return {"status": "RELOADED", "model_path": pointer["modelPath"]}
+
+
 # ---------------------------------------------------------------------------
 # 4. Context AI endpoint (unchanged contract, additive Layer D)
 # ---------------------------------------------------------------------------
@@ -123,6 +179,7 @@ def predict_risk(data: PrescriptionCheck):
         return {
             "prediction": str(prediction_label),
             "confidence": confidence,
+            "model_version": context_model_version,
             "reason": (
                 f"Synthetic context model analyzed {data.doseA} dose "
                 f"{data.drugA_class} and {data.doseB} dose {data.drugB_class}. "
@@ -212,6 +269,8 @@ def health():
     return {
         "status": "ok",
         "context_model_loaded": context_model is not None,
+        "context_model_version": context_model_version,
+        "context_model_path": os.path.relpath(context_model_path, HERE),
         "ddi_model_loaded": ddi_model is not None,
         "ddi_model_version": getattr(ddi_model, "version", None),
     }

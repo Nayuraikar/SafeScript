@@ -4,8 +4,11 @@ const { PrismaClient } = require('@prisma/client');
 const axios = require('axios');
 const { exec } = require('child_process');
 const fs = require('fs');
+const path = require('path');
 const bcrypt = require('bcryptjs');
 const { startScheduler, retrainModel } = require('./scheduler');
+const { issueSession, authenticate, requireRole } = require('./auth/sessions');
+const feedbackService = require('./feedbackService');
 const connectDB = require('./config/mongo');
 const AuditLog = require('./models/AuditLog');
 
@@ -109,8 +112,10 @@ app.get('/safety/engine-info', (req, res) => {
 // ---------------------------------------------------------
 // 1. LAYERED SAFETY CHECK + PRESCRIPTION ROUTE
 // ---------------------------------------------------------
-app.post('/prescribe', async (req, res) => {
-  const { doctorId, patientId, medicineId, checkOnly } = req.body;
+app.post('/prescribe', authenticate, requireRole('DOCTOR'), async (req, res) => {
+  const { patientId, medicineId, checkOnly } = req.body;
+  // The session is authoritative; never accept a doctor identity from the client.
+  const doctorId = req.auth.id;
 
   try {
     const patient = await prisma.patient.findUnique({
@@ -342,7 +347,7 @@ app.post('/prescribe', async (req, res) => {
 // ---------------------------------------------------------
 // 2. ANALYTICS (REAL DATA & DYNAMIC ACCURACY)
 // ---------------------------------------------------------
-app.get('/analytics/stats', async (req, res) => {
+app.get('/analytics/stats', authenticate, requireRole('ADMIN'), async (req, res) => {
   try {
     const logs = await AuditLog.aggregate([
       {
@@ -420,7 +425,7 @@ app.get('/analytics/stats', async (req, res) => {
   }
 });
 
-app.get('/analytics/global', async (req, res) => {
+app.get('/analytics/global', authenticate, requireRole('ADMIN'), async (req, res) => {
   try {
     const counts = await prisma.alertLog.groupBy({
       by: ['status'],
@@ -503,7 +508,7 @@ app.get('/analytics/global', async (req, res) => {
 // ---------------------------------------------------------
 // 3. UTILITIES & RETRAINING (With Versioning)
 // ---------------------------------------------------------
-app.post('/retrain', async (req, res) => {
+app.post('/retrain', authenticate, requireRole('ADMIN'), async (req, res) => {
   console.log("🔄 Manual AI Retraining Requested...");
 
   try {
@@ -511,11 +516,15 @@ app.post('/retrain', async (req, res) => {
 
     if (result.success) {
       res.json({
-        message: `✅ AI Retrained Successfully!`,
+        message: `Candidate ${result.version} evaluated. It remains inactive until an authorised administrator approves deployment.`,
+        status: 'CANDIDATE_CREATED',
+        candidate: true,
+        gatePassed: result.gatePassed,
         version: result.version,
         accuracy: `${(result.accuracy * 100).toFixed(2)}%`,
         trainingSize: result.trainingSize,
-        feedbackCount: result.feedbackCount
+        feedbackCount: result.feedbackCount,
+        metrics: result.metrics,
       });
     } else {
       res.json({
@@ -528,42 +537,196 @@ app.post('/retrain', async (req, res) => {
   }
 });
 
-app.post('/feedback', async (req, res) => {
+app.post('/feedback', authenticate, requireRole('DOCTOR'), async (req, res) => {
   try {
-    const { doctorId, drugA, drugB, aiPrediction, doctorCorrection, reason,
-      patientAge, kidneyFunction, liverFunction, isAdmitted } = req.body;
-
+    const errors = feedbackService.validateFeedback(req.body);
+    if (errors.length) return res.status(400).json({ error: 'Invalid feedback', details: errors });
+    const { drugA, drugB, aiPrediction, doctorCorrection, reason, patientAge, kidneyFunction,
+      liverFunction, isAdmitted, originalModelVersion, predictionMetadata, safetyFindings, idempotencyKey } = req.body;
+    if (idempotencyKey) {
+      const existing = await prisma.feedback.findUnique({ where: { idempotencyKey } });
+      if (existing) {
+        if (existing.doctorId === req.auth.id) return res.status(200).json({ status: 'ALREADY_RECORDED', feedbackId: existing.id });
+        return res.status(409).json({ error: 'Duplicate feedback key' });
+      }
+    }
     const feedback = await prisma.feedback.create({
       data: {
-        doctorId,
+        doctorId: req.auth.id,
         drugA,
         drugB,
         aiPrediction,
         doctorCorrection,
         reason,
-        // Save Context
-        patientAge: patientAge || 0,
+        patientAge: patientAge ?? 0,
         kidneyFunction: kidneyFunction || "UNKNOWN",
         liverFunction: liverFunction || "UNKNOWN",
-        isAdmitted: isAdmitted || false,
-
-        usedForRetraining: false
+        isAdmitted: isAdmitted ?? false,
+        originalModelVersion: typeof originalModelVersion === 'string' ? originalModelVersion.slice(0, 120) : null,
+        predictionMetadata: predictionMetadata ? JSON.stringify(predictionMetadata) : null,
+        safetyFindings: safetyFindings ? JSON.stringify(safetyFindings) : null,
+        reviewStatus: 'PENDING',
+        trainingTarget: 'NONE',
+        idempotencyKey: idempotencyKey || null,
+        usedForRetraining: false,
       }
     });
 
-    res.json({ status: "SUCCESS", feedback });
+    res.status(201).json({ status: "PENDING_REVIEW", feedback: { id: feedback.id, createdAt: feedback.createdAt, reviewStatus: feedback.reviewStatus } });
   } catch (error) {
+    if (error.code === 'P2002') return res.status(409).json({ error: 'Duplicate feedback submission' });
     res.status(500).json({ error: error.message });
   }
 });
 
-app.get('/feedback', async (req, res) => {
-  const feedbacks = await prisma.feedback.findMany();
+app.get('/feedback', authenticate, requireRole('ADMIN'), async (req, res) => {
+  const feedbacks = await prisma.feedback.findMany({ include: { reviews: { orderBy: { createdAt: 'asc' } } }, orderBy: { createdAt: 'desc' } });
   res.json(feedbacks);
 });
 
+app.get('/admin/feedback/review-queue', authenticate, requireRole('ADMIN'), async (req, res) => {
+  const status = ['PENDING', 'NEEDS_MORE_INFORMATION'].includes(req.query.status) ? req.query.status : 'PENDING';
+  const items = await prisma.feedback.findMany({
+    where: { reviewStatus: status }, orderBy: { createdAt: 'asc' },
+    include: { doctor: { select: { id: true, name: true, specialty: true } }, reviews: { orderBy: { createdAt: 'asc' } } },
+  });
+  res.json(items.map((item) => ({ ...item,
+    predictionMetadata: item.predictionMetadata ? JSON.parse(item.predictionMetadata) : null,
+    safetyFindings: item.safetyFindings ? JSON.parse(item.safetyFindings) : null,
+    eligibleForContextTraining: feedbackService.hasCompatibleContextExample(item),
+  })));
+});
+
+app.post('/admin/feedback/:feedbackId/review', authenticate, requireRole('ADMIN'), async (req, res) => {
+  const { status, trainingTarget = 'NONE', note = null } = req.body || {};
+  if (!feedbackService.REVIEW_STATUSES.has(status) || !feedbackService.TRAINING_TARGETS.has(trainingTarget)) {
+    return res.status(400).json({ error: 'Invalid review status or training target' });
+  }
+  if (note !== null && (typeof note !== 'string' || note.length > 4000)) return res.status(400).json({ error: 'Review note must be at most 4000 characters' });
+  const feedback = await prisma.feedback.findUnique({ where: { id: req.params.feedbackId } });
+  if (!feedback) return res.status(404).json({ error: 'Feedback not found' });
+  const merged = { ...feedback, reviewStatus: status, trainingTarget };
+  if (status === 'APPROVED' && trainingTarget === 'PATIENT_CONTEXT' && !feedbackService.hasCompatibleContextExample(merged)) {
+    return res.status(422).json({ error: 'This correction lacks a compatible patient-context prediction and complete model features; approve for record only with trainingTarget NONE.' });
+  }
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      const updated = await tx.feedback.update({ where: { id: feedback.id }, data: { reviewStatus: status, trainingTarget } });
+      const review = await tx.feedbackReview.create({ data: {
+        feedbackId: feedback.id, reviewerId: req.auth.id, status, trainingTarget,
+        note: note?.trim() || null,
+      } });
+      return { updated, review };
+    });
+    res.json({ status: 'REVIEW_RECORDED', feedbackId: result.updated.id, review: result.review });
+  } catch (error) {
+    res.status(500).json({ error: 'Could not save review decision' });
+  }
+});
+
+app.get('/admin/training/status', authenticate, requireRole('ADMIN'), async (req, res) => {
+  try {
+    const [total, pending, approved, rejected, eligible, activeModel, candidates, batches, settings] = await Promise.all([
+      prisma.feedback.count(),
+      prisma.feedback.count({ where: { reviewStatus: 'PENDING' } }),
+      prisma.feedback.count({ where: { reviewStatus: 'APPROVED' } }),
+      prisma.feedback.count({ where: { reviewStatus: 'REJECTED' } }),
+      prisma.feedback.count({ where: feedbackService.eligibleWhere() }),
+      prisma.modelVersion.findFirst({ where: { isActive: true }, orderBy: { createdAt: 'desc' } }),
+      prisma.modelVersion.findMany({ where: { lifecycleStatus: 'CANDIDATE' }, orderBy: { createdAt: 'desc' } }),
+      prisma.trainingBatch.findMany({ take: 10, orderBy: { createdAt: 'desc' } }),
+      require('./config/settings').getSettings(),
+    ]);
+    res.json({ totalFeedback: total, pendingFeedback: pending, approvedFeedback: approved,
+      rejectedFeedback: rejected, eligibleFeedback: eligible, activeModel, candidates,
+      recentBatches: batches, minimumEligibleFeedback: settings.minimumEligibleFeedback,
+      schedule: settings.retrainingFrequency, lastTrainingAt: batches.find((batch) => batch.status === 'COMPLETED')?.completedAt || null,
+      nextScheduledTrainingAt: require('./scheduler').nextScheduledAt(settings.retrainingFrequency),
+    });
+  } catch (error) { console.error('Training status error:', error); res.status(500).json({ error: 'Could not load training status' }); }
+});
+
+async function switchContextModel(model, adminId, action, note) {
+  const aiRoot = path.resolve(process.env.SAFESCRIPT_AI_ARTIFACT_DIR || path.resolve(__dirname, '../..', 'ai_service'));
+  const artifact = path.resolve(aiRoot, model.modelPath);
+  if (!artifact.startsWith(`${aiRoot}${path.sep}`) || !artifact.endsWith('.pkl') || !fs.existsSync(artifact)) {
+    const error = new Error('Model artifact is missing or outside the AI service directory');
+    error.status = 422;
+    throw error;
+  }
+  const secret = process.env.SAFESCRIPT_MODEL_ADMIN_TOKEN;
+  if (!secret) {
+    const error = new Error('SAFESCRIPT_MODEL_ADMIN_TOKEN must be configured before deployment');
+    error.status = 503;
+    throw error;
+  }
+  const aiUrl = (process.env.SAFESCRIPT_CONTEXT_AI_URL || 'http://localhost:8000/predict').replace(/\/predict\/?$/, '');
+  const runtimeBefore = await axios.get(`${aiUrl}/health`, { timeout: 5000 });
+  const previousRuntimePath = runtimeBefore.data?.context_model_path;
+  if (typeof previousRuntimePath !== 'string') throw new Error('AI service did not report its active patient-context artifact path');
+  const previousArtifact = path.resolve(aiRoot, previousRuntimePath);
+  if (!previousArtifact.startsWith(`${aiRoot}${path.sep}`) || !fs.existsSync(previousArtifact)) throw new Error('Current runtime model artifact is missing or outside the AI service directory');
+  await axios.post(`${aiUrl}/admin/reload-context-model`, { model_path: path.relative(aiRoot, artifact), model_version: model.version }, {
+    timeout: 15000, headers: { 'X-SafeScript-Admin-Token': secret },
+  });
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const priorActive = await tx.modelVersion.findFirst({ where: { isActive: true, targetModel: 'PATIENT_CONTEXT' }, orderBy: { createdAt: 'desc' } });
+      if (!priorActive || path.normalize(priorActive.modelPath) !== path.normalize(path.relative(aiRoot, previousArtifact))) {
+        const snapshotVersion = `runtime-baseline-${Date.now()}`;
+        const snapshot = await tx.modelVersion.create({ data: {
+          version: snapshotVersion, createdAt: new Date(), accuracy: 0, trainingSize: 0, feedbackCount: 0,
+          isActive: false, modelPath: path.relative(aiRoot, previousArtifact),
+          notes: `Snapshot of the model actually loaded before ${action.toLowerCase()}; metrics unavailable.`,
+          trainedBy: 'SYSTEM', lifecycleStatus: 'SUPERSEDED', targetModel: 'PATIENT_CONTEXT',
+          baselineVersion: priorActive?.version || null,
+        } });
+        await tx.modelApprovalHistory.create({ data: { modelVersionId: snapshot.id, adminId, action: 'RUNTIME_BASELINE_CAPTURE', note: 'Recorded active inference artifact for precise rollback.' } });
+      }
+      await tx.modelVersion.updateMany({ where: { isActive: true, targetModel: 'PATIENT_CONTEXT' }, data: { isActive: false, lifecycleStatus: 'SUPERSEDED' } });
+      const activated = await tx.modelVersion.update({ where: { id: model.id }, data: { isActive: true, lifecycleStatus: 'ACTIVE' } });
+      await tx.modelApprovalHistory.create({ data: { modelVersionId: model.id, adminId, action, note: note || null } });
+      return activated;
+    });
+  } catch (error) {
+    const old = await prisma.modelVersion.findFirst({ where: { isActive: true, targetModel: 'PATIENT_CONTEXT', id: { not: model.id } }, orderBy: { createdAt: 'desc' } }).catch(() => null);
+    if (old) {
+      const oldArtifact = path.resolve(aiRoot, old.modelPath);
+      if (oldArtifact.startsWith(`${aiRoot}${path.sep}`) && fs.existsSync(oldArtifact)) {
+        await axios.post(`${aiUrl}/admin/reload-context-model`, { model_path: path.relative(aiRoot, oldArtifact), model_version: old.version }, { timeout: 15000, headers: { 'X-SafeScript-Admin-Token': secret } }).catch(() => {});
+      }
+    }
+    throw error;
+  }
+}
+
+app.post('/admin/models/:modelId/deploy', authenticate, requireRole('ADMIN'), async (req, res) => {
+  try {
+    const candidate = await prisma.modelVersion.findUnique({ where: { id: req.params.modelId } });
+    if (!candidate) return res.status(404).json({ error: 'Model version not found' });
+    if (candidate.lifecycleStatus !== 'CANDIDATE' || candidate.targetModel !== 'PATIENT_CONTEXT') return res.status(409).json({ error: 'Only patient-context candidates can be deployed' });
+    let metrics = {};
+    try { metrics = JSON.parse(candidate.metricsJson || '{}'); } catch {}
+    if (metrics.gatePassed !== true) return res.status(422).json({ error: 'Candidate did not pass the configured baseline evaluation gate' });
+    if (req.body?.note !== undefined && (typeof req.body.note !== 'string' || req.body.note.length > 4000)) return res.status(400).json({ error: 'Approval note must be at most 4000 characters' });
+    const model = await switchContextModel(candidate, req.auth.id, 'DEPLOY', req.body?.note?.trim());
+    res.json({ status: 'DEPLOYED', model });
+  } catch (error) { res.status(error.status || 503).json({ error: error.message || 'Could not deploy candidate' }); }
+});
+
+app.post('/admin/models/:modelId/rollback', authenticate, requireRole('ADMIN'), async (req, res) => {
+  try {
+    const model = await prisma.modelVersion.findUnique({ where: { id: req.params.modelId } });
+    if (!model) return res.status(404).json({ error: 'Model version not found' });
+    if (model.targetModel !== 'PATIENT_CONTEXT' || model.lifecycleStatus === 'CANDIDATE') return res.status(409).json({ error: 'Only a previously deployed patient-context model can be restored' });
+    if (req.body?.note !== undefined && (typeof req.body.note !== 'string' || req.body.note.length > 4000)) return res.status(400).json({ error: 'Rollback note must be at most 4000 characters' });
+    const activated = await switchContextModel(model, req.auth.id, 'ROLLBACK', req.body?.note?.trim());
+    res.json({ status: 'ROLLED_BACK', model: activated });
+  } catch (error) { res.status(error.status || 503).json({ error: error.message || 'Could not restore model' }); }
+});
+
 // Get model version info
-app.get('/model-versions', async (req, res) => {
+app.get('/model-versions', authenticate, requireRole('ADMIN'), async (req, res) => {
   try {
     const versions = await prisma.modelVersion.findMany({
       orderBy: { createdAt: 'desc' }
@@ -696,12 +859,12 @@ app.get('/medicines/:id/ingredients', async (req, res) => {
 });
 
 // NEW: AI Override Analysis (Heuristic "Random Forest" Simulation)
-app.post('/analyze-override', async (req, res) => {
+app.post('/analyze-override', authenticate, requireRole('DOCTOR'), async (req, res) => {
   try {
-    const { doctorId, justification, patientCondition } = req.body;
+    const { justification, patientCondition } = req.body;
 
     // 1. Fetch Doctor Profile (Experience Factor)
-    const doctor = await prisma.doctor.findUnique({ where: { id: doctorId } });
+    const doctor = await prisma.doctor.findUnique({ where: { id: req.auth.id } });
     if (!doctor) return res.status(404).json({ error: "Doctor not found" });
 
     let score = 50; // Base score
@@ -793,14 +956,14 @@ app.post('/manage-patient-status', async (req, res) => {
 // ---------------------------------------------------------
 
 // Submit an emergency override request
-app.post('/emergency-override', async (req, res) => {
-  const { prescriptionId, doctorId, justification, patientCondition, alternativesConsidered } = req.body;
+app.post('/emergency-override', authenticate, requireRole('DOCTOR'), async (req, res) => {
+  const { prescriptionId, justification, patientCondition, alternativesConsidered } = req.body;
 
   try {
     const override = await prisma.emergencyOverride.create({
       data: {
         prescriptionId,
-        doctorId,
+        doctorId: req.auth.id,
         justification,
         patientCondition,
         alternativesConsidered: alternativesConsidered || "None documented",
@@ -825,7 +988,7 @@ app.post('/emergency-override', async (req, res) => {
 });
 
 // Get all emergency overrides (for admin review)
-app.get('/emergency-overrides', async (req, res) => {
+app.get('/emergency-overrides', authenticate, requireRole('ADMIN'), async (req, res) => {
   try {
     const overrides = await prisma.emergencyOverride.findMany({
       include: {
@@ -852,7 +1015,7 @@ app.get('/emergency-overrides', async (req, res) => {
 // ---------------------------------------------------------
 
 // Get aggregated security logs
-app.get('/admin/logs', async (req, res) => {
+app.get('/admin/logs', authenticate, requireRole('ADMIN'), async (req, res) => {
   try {
     const alertLogs = await prisma.alertLog.findMany({
       take: 50,
@@ -886,7 +1049,7 @@ app.get('/admin/logs', async (req, res) => {
 // System Settings Management
 const SETTINGS_PATH = './src/config/settings.json';
 
-app.get('/admin/settings', (req, res) => {
+app.get('/admin/settings', authenticate, requireRole('ADMIN'), (req, res) => {
   try {
     const data = fs.readFileSync(SETTINGS_PATH, 'utf8');
     res.json(JSON.parse(data));
@@ -895,10 +1058,16 @@ app.get('/admin/settings', (req, res) => {
   }
 });
 
-app.post('/admin/settings', (req, res) => {
+app.post('/admin/settings', authenticate, requireRole('ADMIN'), (req, res) => {
   try {
-    const newSettings = req.body;
-    fs.writeFileSync(SETTINGS_PATH, JSON.stringify(newSettings, null, 2));
+    const { getSettings, saveSettings } = require('./config/settings');
+    const current = getSettings();
+    const newSettings = { ...current, ...req.body };
+    if (newSettings.minimumEligibleFeedback !== undefined && (!Number.isInteger(newSettings.minimumEligibleFeedback) || newSettings.minimumEligibleFeedback < 2 || newSettings.minimumEligibleFeedback > 10000)) return res.status(400).json({ error: 'minimumEligibleFeedback must be an integer between 2 and 10000' });
+    const cron = require('node-cron');
+    if (!cron.validate(newSettings.retrainingFrequency)) return res.status(400).json({ error: 'retrainingFrequency must be a valid cron expression' });
+    saveSettings(newSettings);
+    require('./scheduler').startScheduler();
     res.json({ status: "SUCCESS", settings: newSettings });
   } catch (error) {
     res.status(500).json({ error: "Failed to update settings" });
@@ -906,14 +1075,16 @@ app.post('/admin/settings', (req, res) => {
 });
 
 // Review an emergency override (approve/reject)
-app.post('/review-override', async (req, res) => {
-  const { overrideId, supervisorId, approvalStatus, reviewNotes } = req.body;
+app.post('/review-override', authenticate, requireRole('DOCTOR'), async (req, res) => {
+  const { overrideId, approvalStatus, reviewNotes } = req.body;
+  if (!['APPROVED', 'REJECTED'].includes(approvalStatus)) return res.status(400).json({ error: 'Invalid approval status' });
+  if (reviewNotes !== undefined && (typeof reviewNotes !== 'string' || reviewNotes.length > 4000)) return res.status(400).json({ error: 'Review notes must be at most 4000 characters' });
 
   try {
     const override = await prisma.emergencyOverride.update({
       where: { id: overrideId },
       data: {
-        supervisorId,
+        supervisorId: req.auth.id,
         approvalStatus, // "APPROVED" or "REJECTED"
         reviewedAt: new Date(),
         reviewNotes
@@ -960,19 +1131,20 @@ app.post('/login', async (req, res) => {
   // 1. Check Doctors
   const doctor = await prisma.doctor.findUnique({ where: { email } });
   if (doctor && await bcrypt.compare(password, doctor.password)) {
-    return res.json({ user: sanitizeUser(doctor), role: "DOCTOR" });
+    return res.json({ user: sanitizeUser(doctor), role: "DOCTOR", ...issueSession(doctor, 'DOCTOR') });
   }
 
   // 2. Check Patients
   const patient = await prisma.patient.findUnique({ where: { email }, include: { prescriptions: { include: { doctor: true, medicine: true } }, allergies: true } });
   if (patient && await bcrypt.compare(password, patient.password)) {
-    return res.json({ user: sanitizeUser(patient), role: "PATIENT" });
+    return res.json({ user: sanitizeUser(patient), role: "PATIENT", ...issueSession(patient, 'PATIENT') });
   }
 
   // 3. Check Admin
   const admin = await prisma.admin.findUnique({ where: { email } });
   if (admin && await bcrypt.compare(password, admin.password)) {
-    return res.json({ user: sanitizeUser(admin), role: "ADMIN" });
+    const canReviewModels = ['HOSPITAL_ADMIN', 'SUPER_ADMIN', 'MODEL_REVIEWER'].includes(String(admin.role || '').toUpperCase());
+    return res.json({ user: sanitizeUser(admin), role: "ADMIN", ...issueSession(admin, canReviewModels ? 'ADMIN' : 'ADMIN_READ_ONLY') });
   }
 
   res.status(401).json({ error: "Invalid credentials" });

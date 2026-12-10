@@ -61,6 +61,8 @@ model Admin {
   password String
   name     String
   role     String @default("HOSPITAL_ADMIN")
+  feedbackReviews FeedbackReview[]
+  modelApprovals ModelApprovalHistory[]
 }
 
 // ... Keep Prescription, Medicine, Allergy, etc. exactly as they were.
@@ -207,6 +209,62 @@ model Feedback {
   isAdmitted        Boolean  @default(false)
   
   usedForRetraining Boolean @default(false)
+
+  // Additive feedback provenance and validation workflow. Existing rows keep
+  // their historical values and receive PENDING/NONE defaults.
+  originalModelVersion String?
+  predictionMetadata  String?
+  safetyFindings      String?
+  reviewStatus        String   @default("PENDING")
+  trainingTarget      String   @default("NONE")
+  idempotencyKey      String?  @unique
+  reviews             FeedbackReview[]
+  trainingBatches     FeedbackTrainingBatch[]
+}
+
+model FeedbackReview {
+  id             String   @id @default(uuid())
+  feedbackId     String
+  reviewerId     String
+  status         String
+  trainingTarget String   @default("NONE")
+  note           String?
+  createdAt      DateTime @default(now())
+  feedback       Feedback @relation(fields: [feedbackId], references: [id])
+  reviewer       Admin    @relation(fields: [reviewerId], references: [id])
+
+  @@index([feedbackId, createdAt])
+}
+
+model TrainingBatch {
+  id             String   @id @default(uuid())
+  targetModel    String
+  status         String
+  trigger        String
+  threshold      Int
+  recordCount    Int      @default(0)
+  createdAt      DateTime @default(now())
+  startedAt      DateTime?
+  completedAt    DateTime?
+  datasetHash    String?
+  metricsJson    String?
+  error          String?
+  feedbackItems  FeedbackTrainingBatch[]
+  modelVersions  ModelVersion[]
+
+  @@index([targetModel, status, createdAt])
+}
+
+model FeedbackTrainingBatch {
+  id             String        @id @default(uuid())
+  feedbackId     String        @unique
+  trainingBatchId String
+  targetModel    String
+  createdAt      DateTime      @default(now())
+  feedback       Feedback      @relation(fields: [feedbackId], references: [id])
+  trainingBatch  TrainingBatch @relation(fields: [trainingBatchId], references: [id])
+
+  @@index([trainingBatchId])
 }
 
 // 📋 NEW: Logs every safety check (Safe, Warning, or Block)
@@ -277,6 +335,26 @@ model ModelVersion {
   // Metadata
   notes         String?  // Training notes, rollback reasons, etc.
   trainedBy     String   @default("SYSTEM")  // "SYSTEM" or "MANUAL"
+  lifecycleStatus String @default("LEGACY")
+  targetModel     String @default("PATIENT_CONTEXT")
+  trainingBatchId String?
+  baselineVersion String?
+  metricsJson     String?
+  trainingBatch   TrainingBatch? @relation(fields: [trainingBatchId], references: [id])
+  approvals       ModelApprovalHistory[]
+}
+
+model ModelApprovalHistory {
+  id             String      @id @default(uuid())
+  modelVersionId String
+  adminId        String
+  action         String
+  note           String?
+  createdAt      DateTime    @default(now())
+  modelVersion   ModelVersion @relation(fields: [modelVersionId], references: [id])
+  admin          Admin       @relation(fields: [adminId], references: [id])
+
+  @@index([modelVersionId, createdAt])
 }
 
 // ==========================================

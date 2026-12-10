@@ -589,7 +589,7 @@ async function evaluatePrescription({
 
   // D. The context model input contract is preserved, but unsupported dose
   // categories are not guessed. Its SAFE output is never clearing evidence.
-  const contextMeta = { enabled: opts.enableContextAI, attempted: 0, succeeded: 0, failed: 0, skippedUnsupportedInput: 0, available: typeof contextAI === 'function' };
+  const contextMeta = { enabled: opts.enableContextAI, attempted: 0, succeeded: 0, failed: 0, skippedUnsupportedInput: 0, available: typeof contextAI === 'function', observations: [] };
   const contextCandidates = pairEvidence.filter((entry) => !entry.ddinter || !entry.ddinter.severity).slice(0, opts.maxContextPairs);
   if (opts.enableContextAI && typeof contextAI !== 'function' && contextCandidates.length) {
     failures.push({ layer: 'D', service: 'Existing patient-context AI', reason: 'Context AI adapter not configured' });
@@ -605,6 +605,9 @@ async function evaluatePrescription({
       try {
         const result = await contextAI(payload);
         contextMeta.succeeded += 1;
+        // Feature-only trace (no patient identifiers) supports later reviewer
+        // adjudication. It is not training eligible until explicitly approved.
+        contextMeta.observations.push({ drugA: evidence.pair.drugA.drug.name, drugB: evidence.pair.drugB.drug.name, features: payload, prediction: String(result?.prediction || 'UNKNOWN'), modelVersion: result?.model_version || null });
         const advisory = mapContextPrediction(result?.prediction);
         if (advisory) {
           // A synthetic risk label is not a deterministic interaction grade.

@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Shield, AlertTriangle, CheckCircle, Clock, Eye, Filter, ArrowRight } from 'lucide-react';
 
-export default function SecurityLogs() {
+export default function SecurityLogs({ token }) {
     const [logs, setLogs] = useState([]);
     const [loading, setLoading] = useState(true);
     const [filter, setFilter] = useState('ALL'); // ALL, ALERT, OVERRIDE
 
     const fetchLogs = async () => {
         try {
-            const res = await fetch('http://localhost:3000/admin/logs');
+            const res = await fetch('http://localhost:3000/admin/logs', { headers: { Authorization: `Bearer ${token}` } });
             const data = await res.json();
-            setLogs(data);
+            if (!res.ok) throw new Error(data.error || 'Could not load security logs');
+            setLogs(Array.isArray(data) ? data : []);
             setLoading(false);
         } catch (err) {
             console.error("Failed to fetch logs:", err);
@@ -21,7 +22,7 @@ export default function SecurityLogs() {
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         fetchLogs();
-    }, []);
+    }, [token]);
 
     const filteredLogs = logs.filter(log => filter === 'ALL' || log.type === filter);
 

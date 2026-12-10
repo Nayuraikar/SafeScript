@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Settings, Save, ShieldAlert, Cpu, RefreshCw, Sliders } from 'lucide-react';
 
-export default function SystemSettings() {
+export default function SystemSettings({ token }) {
     const [settings, setSettings] = useState({
         aiThreshold: 0.7,
         safetyMode: 'STRICT',
@@ -12,7 +12,7 @@ export default function SystemSettings() {
 
     const fetchSettings = async () => {
         try {
-            const res = await fetch('http://localhost:3000/admin/settings');
+            const res = await fetch('http://localhost:3000/admin/settings', { headers: { Authorization: `Bearer ${token}` } });
             const data = await res.json();
             setSettings(data);
             setLoading(false);
@@ -32,7 +32,7 @@ export default function SystemSettings() {
         try {
             await fetch('http://localhost:3000/admin/settings', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
                 body: JSON.stringify(settings)
             });
             setTimeout(() => setSaving(false), 800);

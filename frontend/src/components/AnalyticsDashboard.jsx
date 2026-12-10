@@ -5,19 +5,19 @@ import {
 } from 'recharts';
 import { ShieldCheck, AlertTriangle, Activity, Lock } from 'lucide-react';
 
-const AnalyticsDashboard = () => {
+const AnalyticsDashboard = ({ token }) => {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch('http://localhost:3000/analytics/stats')
+        fetch('http://localhost:3000/analytics/stats', { headers: { Authorization: `Bearer ${token}` } })
             .then(res => res.json())
             .then(d => {
                 setData(d);
                 setLoading(false);
             })
             .catch(err => console.error("Failed to fetch analytics:", err));
-    }, []);
+    }, [token]);
 
     if (loading) return (
         <div className="flex items-center justify-center h-full text-navy/50 animate-pulse font-bold">

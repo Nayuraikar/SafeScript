@@ -2,5 +2,6 @@
     "aiThreshold": 0.7,
     "safetyMode": "STRICT",
     "retrainingFrequency": "0 0 1 * *",
-    "maintenanceMode": false
+    "maintenanceMode": false,
+    "minimumEligibleFeedback": 10
 }
